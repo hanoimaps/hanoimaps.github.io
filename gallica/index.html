@@ -213,19 +213,21 @@
       }
 
       .search-controls {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 24px;
+        display: block;
+        margin-bottom: 20px;
       }
 
       .search-form {
+        position: relative;
         flex: 1;
         min-width: 0;
       }
 
       .search-input {
         width: 100%;
+        height: 44px;
         padding: 10px 14px;
+        padding-right: 64px;
         border: 1px solid rgb(255 255 255 / 42%);
         border-radius: 999px;
         outline: 0;
@@ -244,45 +246,294 @@
         border-color: #ffffff;
       }
 
-      .publication-filter {
+      .search-submit {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #ffffff;
+        cursor: pointer;
+        transform: translateY(-50%);
+      }
+
+      .search-submit::before {
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .search-submit:hover,
+      .search-submit:focus-visible,
+      .search-submit:active {
+        background: transparent;
+      }
+
+      .search-submit:hover::before,
+      .search-submit:focus-visible::before,
+      .search-submit:active::before {
+        background: rgb(255 255 255 / 25%);
+      }
+
+      .search-submit svg {
         position: relative;
-        flex: 0 0 auto;
+        z-index: 1;
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.25;
+      }
+
+      .publication-filter {
+        position: absolute;
+        top: 50%;
+        right: 108px;
+        z-index: 2;
+        transform: translateY(-50%);
+      }
+
+      .issue-year-filter {
+        position: absolute;
+        top: 50%;
+        right: 56px;
+        z-index: 2;
+        transform: translateY(-50%);
       }
 
       .publication-filter summary {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        min-height: 36px;
-        padding: 7px 12px;
-        border: 1px solid rgb(255 255 255 / 42%);
-        border-radius: 999px;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
         color: rgb(255 255 255 / 68%);
         cursor: pointer;
-        font-size: 14px;
         list-style: none;
-        white-space: nowrap;
       }
 
       .publication-filter summary::-webkit-details-marker {
         display: none;
       }
 
-      .publication-filter-chevron {
-        flex: 0 0 14px;
-        width: 14px;
-        height: 14px;
-        margin-left: 8px;
+      .issue-year-filter summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 8px;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: rgb(255 255 255 / 68%);
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .issue-year-filter summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .publication-filter summary:hover,
+      .publication-filter summary:focus-visible,
+      .publication-filter summary:active,
+      .publication-filter[open] summary,
+      .issue-year-filter summary:hover,
+      .issue-year-filter summary:focus-visible,
+      .issue-year-filter summary:active,
+      .issue-year-filter[open] summary {
+        background: rgb(255 255 255 / 16%);
+      }
+
+      .publication-filter-icon {
+        width: 20px;
+        height: 20px;
         fill: none;
         stroke: currentColor;
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke-width: 1.25;
-        transition: transform 140ms ease;
+        stroke-width: 1.6;
       }
 
-      .publication-filter[open] .publication-filter-chevron {
-        transform: rotate(180deg);
+      .issue-year-filter-icon {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2;
+      }
+
+      .publication-filter-count {
+        position: absolute;
+        right: -3px;
+        bottom: -3px;
+        display: grid;
+        width: 17px;
+        height: 17px;
+        place-items: center;
+        border: 2px solid #222222;
+        border-radius: 50%;
+        background: #ffffff;
+        color: #222222;
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .publication-filter-count[hidden] {
+        display: none;
+      }
+
+      .issue-year-count {
+        position: absolute;
+        right: 1px;
+        bottom: 1px;
+        width: 7px;
+        height: 7px;
+        border: 1px solid #222222;
+        border-radius: 50%;
+        background: #ffffff;
+      }
+
+      .issue-year-count[hidden] {
+        display: none;
+      }
+
+      .search-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .search-filters .publication-filter,
+      .search-filters .issue-year-filter,
+      .search-filters .mode-filter {
+        position: relative;
+        top: auto;
+        right: auto;
+        z-index: auto;
+        transform: none;
+      }
+
+      .search-filters .publication-filter summary,
+      .search-filters .issue-year-filter summary,
+      .search-filters .mode-filter summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        height: auto;
+        min-height: 34px;
+        padding: 7px 10px;
+        border: 1px solid rgb(255 255 255 / 28%);
+        border-radius: 999px;
+        background: transparent;
+        color: rgb(255 255 255 / 75%);
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        list-style: none;
+        white-space: nowrap;
+      }
+
+      .search-filters summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .search-filters summary:hover,
+      .search-filters summary:focus-visible,
+      .search-filters summary:active,
+      .search-filters details[open] summary {
+        border-color: rgb(255 255 255 / 42%);
+        background: rgb(255 255 255 / 10%);
+      }
+
+      .search-filters .publication-filter-menu,
+      .search-filters .issue-year-filter-menu,
+      .search-filters .mode-filter-menu {
+        right: auto;
+        left: 0;
+      }
+
+      .search-filters .publication-filter-summary {
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .search-filters .publication-filter-count,
+      .search-filters .issue-year-count {
+        display: none;
+      }
+
+      .mode-filter-menu {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 4px);
+        left: 0;
+        width: 180px;
+        padding: 8px 12px;
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 14px;
+        background: #262626;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+      }
+
+      .mode-option {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 0;
+        color: rgb(255 255 255 / 75%);
+        font-size: 13px;
+      }
+
+      .mode-option input {
+        margin: 0;
+        accent-color: #ffffff;
+      }
+
+      .publication-filter[open] .publication-filter-icon {
+        stroke-width: 1.8;
+      }
+
+      .publication-filter-icon,
+      .publication-filter-count {
+        pointer-events: none;
+      }
+
+      .publication-filter-summary {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
       }
 
       .publication-filter-menu {
@@ -296,6 +547,48 @@
         border-radius: 14px;
         background: #262626;
         box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+      }
+
+      .issue-year-filter-menu {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 4px);
+        right: 0;
+        width: 220px;
+        padding: 12px;
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 14px;
+        background: #262626;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+      }
+
+      .issue-year-range {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
+        color: rgb(255 255 255 / 68%);
+        font-size: 12px;
+      }
+
+      .issue-year-range input {
+        width: 72px;
+        padding: 6px 8px;
+        border: 1px solid rgb(255 255 255 / 42%);
+        border-radius: 8px;
+        outline: 0;
+        background: transparent;
+        color: #ffffff;
+        font: inherit;
+        font-size: 13px;
+        -moz-appearance: textfield;
+      }
+
+      .issue-year-range input::-webkit-inner-spin-button,
+      .issue-year-range input::-webkit-outer-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
       }
 
       .publication-filter-search {
@@ -1001,33 +1294,93 @@
             aria-label="Search Gallica"
             autocomplete="off"
           />
-        </form>
-        <details class="publication-filter" id="publication-filter">
-          <summary>
-            <span id="publication-filter-summary">Select</span>
-            <svg
-              class="publication-filter-chevron"
-              viewBox="0 0 16 16"
-              aria-hidden="true"
-            >
-              <path d="m4 6 4 4 4-4" />
+          <button class="search-submit" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
             </svg>
-          </summary>
-          <div class="publication-filter-menu">
-            <input
-              class="publication-filter-search"
-              id="publication-filter-search"
-              type="search"
-              placeholder="Find a publication..."
-              aria-label="Find a publication"
-            />
-            <div
-              class="publication-options"
-              id="publication-options"
-              aria-label="Filter by publication"
-            ></div>
-          </div>
-        </details>
+          </button>
+        </form>
+        <div class="search-filters">
+          <details class="publication-filter" id="publication-filter">
+            <summary aria-label="Filter publications">
+              <span id="publication-filter-summary">Publications</span>
+            </summary>
+            <div class="publication-filter-menu">
+              <input
+                class="publication-filter-search"
+                id="publication-filter-search"
+                type="search"
+                placeholder="Find a publication..."
+                aria-label="Find a publication"
+              />
+              <div
+                class="publication-options"
+                id="publication-options"
+                aria-label="Filter by publication"
+              ></div>
+            </div>
+          </details>
+          <details class="issue-year-filter" id="issue-year-filter">
+            <summary aria-label="Filter by issue year">
+              <span id="issue-year-summary">Between</span>
+            </summary>
+            <div class="issue-year-filter-menu">
+              <div class="issue-year-range">
+                <input
+                  id="issue-year-start"
+                  type="number"
+                  min="1858"
+                  max="1975"
+                  maxlength="4"
+                  inputmode="numeric"
+                  placeholder="1875"
+                  aria-label="Start year"
+                />
+                <span>to</span>
+                <input
+                  id="issue-year-end"
+                  type="number"
+                  min="1858"
+                  max="1975"
+                  maxlength="4"
+                  inputmode="numeric"
+                  placeholder="1975"
+                  aria-label="End year"
+                />
+              </div>
+            </div>
+          </details>
+          <details class="mode-filter" id="mode-filter">
+            <summary aria-label="Choose search mode">
+              <span id="mode-summary">Mode</span>
+            </summary>
+            <div class="mode-filter-menu">
+              <label class="mode-option">
+                <input
+                  type="radio"
+                  name="search-mode"
+                  value="default"
+                  checked
+                />
+                <span>Default</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="search-mode" value="exact" />
+                <span>Exact search</span>
+              </label>
+              <label class="mode-option">
+                <input
+                  type="radio"
+                  name="search-mode"
+                  value="ai"
+                  disabled
+                />
+                <span>AI search (soon)</span>
+              </label>
+            </div>
+          </details>
+        </div>
       </div>
       <section class="intro" id="intro" aria-labelledby="intro-title">
         <img class="intro-banner" src="/gallica/gallica.svg" alt="" />
@@ -1440,6 +1793,15 @@
         "#publication-filter-search"
       );
       const publicationOptions = document.querySelector("#publication-options");
+      const issueYearFilter = document.querySelector("#issue-year-filter");
+      const issueYearSummary = document.querySelector("#issue-year-summary");
+      const issueYearStart = document.querySelector("#issue-year-start");
+      const issueYearEnd = document.querySelector("#issue-year-end");
+      const modeFilter = document.querySelector("#mode-filter");
+      const modeSummary = document.querySelector("#mode-summary");
+      const modeOptions = document.querySelectorAll(
+        'input[name="search-mode"]'
+      );
       const intro = document.querySelector("#intro");
       const statusElement = document.querySelector("#status");
       const loadMoreButton = document.querySelector("#load-more");
@@ -1473,6 +1835,7 @@
       const detailText = document.querySelector("#detail-text");
       const pageLink = document.querySelector("#page-link");
       let currentQuery = "";
+      let searchMode = "default";
       const selectedPublications = new Set();
       const publications = PUBLICATIONS.filter(
         ({ status }) => status === "processed"
@@ -1512,6 +1875,9 @@
         const ids = selectedPublicationIds();
         if (currentQuery) params.set("q", currentQuery);
         if (ids.length) params.set("p", ids.join(","));
+        if (issueYearStart.value) params.set("from", issueYearStart.value);
+        if (issueYearEnd.value) params.set("to", issueYearEnd.value);
+        if (searchMode !== "default") params.set("mode", searchMode);
         const base = location.pathname.replace(/[^/]*$/, "");
         history.replaceState(
           null,
@@ -1523,8 +1889,11 @@
       function updatePublicationFilter() {
         const count = selectedPublications.size;
         publicationFilterSummary.textContent = count
-          ? `${count} selected`
-          : "Select";
+          ? `Publications (${count})`
+          : "Publications";
+        publicationFilter
+          .querySelector("summary")
+          .setAttribute("aria-label", publicationFilterSummary.textContent);
         publicationOptions.querySelectorAll("button").forEach((option) => {
           const selected = selectedPublications.has(
             option.dataset.publicationId
@@ -1533,6 +1902,43 @@
           option.setAttribute("aria-pressed", String(selected));
           option.disabled = !selected && count === publications.length - 1;
         });
+      }
+
+      function updateIssueYearFilter() {
+        issueYearSummary.textContent =
+          issueYearStart.value || issueYearEnd.value
+            ? `Between ${issueYearStart.value || "1875"} to ${
+                issueYearEnd.value || "1975"
+              }`
+            : "Between";
+      }
+
+      function normalizeIssueYears(changedInput) {
+        const normalize = (input) => {
+          input.value = input.value.replace(/\D/g, "").slice(0, 4);
+          if (input.value.length === 4) {
+            const year = Number(input.value);
+            input.value = String(Math.min(1975, Math.max(1858, year)));
+          }
+        };
+
+        normalize(issueYearStart);
+        normalize(issueYearEnd);
+        if (
+          issueYearStart.value.length === 4 &&
+          issueYearEnd.value.length === 4 &&
+          Number(issueYearEnd.value) < Number(issueYearStart.value)
+        ) {
+          issueYearEnd.value = issueYearStart.value;
+        }
+        if (changedInput) changedInput.setCustomValidity("");
+      }
+
+      function updateModeFilter() {
+        modeSummary.textContent =
+          searchMode === "default"
+            ? "Mode"
+            : `Mode: ${searchMode === "exact" ? "Exact search" : "AI search"}`;
       }
 
       for (const { id, name } of [...publications].sort((a, b) =>
@@ -1549,7 +1955,6 @@
             : selectedPublications.add(id);
           updatePublicationFilter();
           syncSearchUrl();
-          if (currentQuery) search();
         });
         publicationOptions.append(option);
       }
@@ -1557,6 +1962,17 @@
       const sharedSearch = new URLSearchParams(location.search);
       currentQuery = sharedSearch.get("q")?.trim() || "";
       searchInput.value = currentQuery;
+      issueYearStart.value = sharedSearch.get("from") || "";
+      issueYearEnd.value = sharedSearch.get("to") || "";
+      normalizeIssueYears();
+      searchMode = ["exact", "ai"].includes(sharedSearch.get("mode"))
+        ? sharedSearch.get("mode")
+        : "default";
+      modeOptions.forEach((option) => {
+        option.checked = option.value === searchMode;
+      });
+      updateModeFilter();
+      updateIssueYearFilter();
       for (const id of (sharedSearch.get("p") || "").split(",")) {
         if (
           publicationById.has(id) &&
@@ -1566,18 +1982,57 @@
       }
       updatePublicationFilter();
       syncSearchUrl();
-      if (currentQuery) search();
 
       publicationFilter.addEventListener("toggle", () => {
-        if (publicationFilter.open) publicationFilterSearch.focus();
+        if (publicationFilter.open) {
+          issueYearFilter.open = false;
+          modeFilter.open = false;
+          publicationFilterSearch.focus();
+        }
       });
+
+      issueYearFilter.addEventListener("toggle", () => {
+        if (issueYearFilter.open) {
+          publicationFilter.open = false;
+          modeFilter.open = false;
+          issueYearStart.focus();
+        }
+      });
+
+      modeFilter.addEventListener("toggle", () => {
+        if (modeFilter.open) {
+          publicationFilter.open = false;
+          issueYearFilter.open = false;
+        }
+      });
+
+      [issueYearStart, issueYearEnd].forEach((input) =>
+        input.addEventListener("input", () => {
+          normalizeIssueYears(input);
+          updateIssueYearFilter();
+          syncSearchUrl();
+        })
+      );
+
+      modeOptions.forEach((option) =>
+        option.addEventListener("change", () => {
+          searchMode = option.value;
+          updateModeFilter();
+          syncSearchUrl();
+        })
+      );
 
       document.addEventListener("click", (event) => {
         if (
-          publicationFilter.open &&
-          !event.target.closest("#publication-filter")
+          (publicationFilter.open || issueYearFilter.open || modeFilter.open) &&
+          !event.target.closest(
+            "#publication-filter, #issue-year-filter, #mode-filter"
+          )
         )
-          publicationFilter.open = false;
+          publicationFilter.open =
+            issueYearFilter.open =
+            modeFilter.open =
+              false;
       });
 
       publicationFilterSearch.addEventListener("input", () => {
@@ -2057,7 +2512,7 @@
         const summaryText = document.createElement("span");
         summaryText.className = "summary-text collapsed";
         summaryText.textContent = `[${pageLabel(result.sequence)}] ${
-          result.sequence.summary
+          result.sequence.match || result.sequence.summary
         }`;
 
         const toggle = document.createElement("button");
@@ -2104,6 +2559,10 @@
 
         try {
           const params = new URLSearchParams({ q: currentQuery, offset });
+          if (searchMode !== "default") params.set("mode", searchMode);
+          if (issueYearStart.value)
+            params.set("year_from", issueYearStart.value);
+          if (issueYearEnd.value) params.set("year_to", issueYearEnd.value);
           selectedPublicationIds().forEach((id) =>
             params.append("publication", publicationById.get(id).name)
           );
