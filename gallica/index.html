@@ -513,7 +513,19 @@
 
       .mode-option input {
         margin: 0;
-        accent-color: #5eafff;
+        appearance: none;
+        -webkit-appearance: none;
+        width: 15px;
+        height: 15px;
+        flex: 0 0 15px;
+        border: 1.5px solid rgb(255 255 255 / 70%);
+        border-radius: 50%;
+        background: transparent;
+      }
+
+      .mode-option input:checked {
+        border-color: #5eafff;
+        background: radial-gradient(circle, #5eafff 0 4px, transparent 4.5px);
       }
 
       .publication-filter[open] .publication-filter-icon {
@@ -1878,11 +1890,11 @@
         if (issueYearStart.value) params.set("from", issueYearStart.value);
         if (issueYearEnd.value) params.set("to", issueYearEnd.value);
         if (searchMode !== "default") params.set("mode", searchMode);
-        const base = location.pathname.replace(/[^/]*$/, "");
+        const base = location.pathname.replace(/s\/?$/, "");
         history.replaceState(
           null,
           "",
-          params.size ? `${base}s?${params}` : base
+          params.size ? `${base}?${params}` : base
         );
       }
 
