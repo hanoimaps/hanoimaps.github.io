@@ -100,9 +100,8 @@
         left: 0;
       }
 
-      /* MAP/LIST + MONTH FILTER */
-      #view-toggle,
-      #month-toggle {
+      /* MAP/LIST TOGGLE */
+      #view-toggle {
         position: fixed;
         left: 50%;
         transform: translateX(-50%);
@@ -116,15 +115,10 @@
       #view-toggle {
         top: 12px;
       }
-      #month-toggle {
-        top: 64px;
-      }
-      #month-toggle[hidden],
       #list-view[hidden] {
         display: none;
       }
-      #view-toggle button,
-      #month-toggle button {
+      #view-toggle button {
         border: 0;
         background: transparent;
         border-radius: 999px;
@@ -137,12 +131,7 @@
         padding: 8px 18px;
         font-size: 14px;
       }
-      #month-toggle button {
-        padding: 7px 14px;
-        font-size: 13px;
-      }
-      #view-toggle button.active,
-      #month-toggle button.active {
+      #view-toggle button.active {
         background: #1a1a1a;
         color: #fff;
       }
@@ -165,7 +154,7 @@
       }
       #list-view::before {
         top: 0;
-        height: 116px;
+        height: 72px;
         background: linear-gradient(
           #222 28%,
           rgba(34, 34, 34, 0.82) 68%,
@@ -185,7 +174,7 @@
         --card-gap: clamp(12px, 4vw, 20px);
         width: min(460px, calc(100% - 8px));
         margin: 0 auto;
-        padding: 148px 6px 180px;
+        padding: 88px 6px 180px;
         box-sizing: border-box;
         display: flex;
         gap: var(--card-gap);
@@ -565,9 +554,6 @@
       .is-standalone #view-toggle {
         top: var(--controls-top);
       }
-      .is-standalone #month-toggle {
-        top: calc(64px + var(--safe-top));
-      }
       .is-standalone #map :is(.mapboxgl-ctrl-top-left, .mapboxgl-ctrl-top-right) {
         position: fixed;
         top: var(--controls-top);
@@ -586,24 +572,19 @@
         bottom: calc(1.5rem + var(--safe-bottom));
       }
       .is-standalone #list-view::before {
-        height: calc(116px + var(--safe-top));
+        height: calc(72px + var(--safe-top));
       }
       .is-standalone #list-view::after {
         height: calc(92px + var(--safe-bottom));
       }
       .is-standalone #list-container {
-        padding-top: calc(148px + var(--safe-top));
+        padding-top: calc(88px + var(--safe-top));
         padding-bottom: calc(180px + var(--safe-bottom));
       }
     </style>
   </head>
   <body>
     <div id="map"></div>
-    <div id="month-toggle" hidden role="tablist" aria-label="Chọn tháng">
-      <button type="button" data-month="10" role="tab">October</button>
-      <button type="button" data-month="11" role="tab">November</button>
-      <button type="button" data-month="12" role="tab">December</button>
-    </div>
     <div id="view-toggle" role="tablist" aria-label="Chế độ xem">
       <button
         type="button"
@@ -744,8 +725,6 @@
       // --- 1. CONSTANTS ---
       let map;
       let geojsonData = null;
-      let selectedMonth = String(new Date().getMonth() + 1).padStart(2, "0");
-      if (!["10", "11", "12"].includes(selectedMonth)) selectedMonth = "10";
       const DATA_SOURCE_ID = "event-points-source";
       const EVENT_LAYER_ID = "event-circles";
       const isStandalone =
@@ -1086,7 +1065,6 @@
           button.setAttribute("aria-selected", active);
         });
         document.getElementById("list-view").hidden = !list;
-        document.getElementById("month-toggle").hidden = !list;
         document.getElementById("map").style.display = list ? "none" : "";
         if (!list && map) map.resize();
         else renderList();
@@ -1095,21 +1073,12 @@
       function renderList() {
         const box = document.getElementById("list-container");
         if (!box || !geojsonData) return;
-        const year = new Date().getFullYear();
-        const start = `${year}-${selectedMonth}-01`;
-        const end = new Date(year, Number(selectedMonth), 0)
-          .toISOString()
-          .slice(0, 10);
         const features = (geojsonData.features || [])
           .filter(
             (f) =>
               !selectedDate ||
               (f.properties.from_date <= selectedDate &&
                 selectedDate <= f.properties.to_date)
-          )
-          .filter(
-            (f) =>
-              f.properties.from_date <= end && f.properties.to_date >= start
           )
           .sort(compareListEvents);
         if (!features.length) {
@@ -1297,20 +1266,6 @@
           .forEach((button) =>
             button.addEventListener("click", () => setView(button.dataset.view))
           );
-        document.querySelectorAll("#month-toggle button").forEach((button) => {
-          const active = button.dataset.month === selectedMonth;
-          button.classList.toggle("active", active);
-          button.setAttribute("aria-selected", active);
-          button.addEventListener("click", () => {
-            selectedMonth = button.dataset.month;
-            document.querySelectorAll("#month-toggle button").forEach((tab) => {
-              const selected = tab.dataset.month === selectedMonth;
-              tab.classList.toggle("active", selected);
-              tab.setAttribute("aria-selected", selected);
-            });
-            renderList();
-          });
-        });
         const resetButton = document.getElementById("reset-button");
         resetButton.addEventListener("click", () => {
           clearCalendar();
