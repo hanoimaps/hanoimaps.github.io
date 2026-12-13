@@ -838,8 +838,8 @@
       },
       "properties": {
         "name_vn": "VINPALACE: ĐẤT NƯỚC THIÊN HÙNG CA",
-        "from_date": "2026-12-10",
-        "to_date": "2027-01-08",
+        "from_date": "2026-12-13",
+        "to_date": "2026-12-19",
         "start_time": "07:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -863,8 +863,8 @@
       },
       "properties": {
         "name_vn": "TOUR ĐÊM VĂN MIẾU - VAN MIEU NIGHT TOUR",
-        "from_date": "2026-12-12",
-        "to_date": "2026-12-30",
+        "from_date": "2026-12-13",
+        "to_date": "2027-01-31",
         "start_time": "18:30",
         "time": "N/A",
         "isRegister": "Yes",
@@ -2199,6 +2199,342 @@
         "host_name": "lehoithietkesangtao.vn",
         "host_url": "https://lehoithietkesangtao.vn/su-kien/",
         "image_url": "thumbs/631.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "632",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.64009,
+          21.01981
+        ]
+      },
+      "properties": {
+        "name_vn": "Tinh Hoa Bắc Bộ",
+        "from_date": "2026-12-13",
+        "to_date": "2027-01-03",
+        "start_time": "19:30",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/tinh-hoa-bac-bo-s0d5",
+        "address": "Tinh Hoa Bắc Bộ - Baara Land Đình làng, Quốc Oai, Hà Nội 100000, Vietnam",
+        "address_url": "https://www.google.com/maps/place/Tinh%20Hoa%20B%E1%BA%AFc%20B%E1%BB%99/@21.019807835346235,105.64008948493439,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "633",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.85257,
+          21.03086
+        ]
+      },
+      "properties": {
+        "name_vn": "Đêm Huyền Bí Đền Ngọc Sơn",
+        "from_date": "2026-12-19",
+        "to_date": "2027-01-09",
+        "start_time": "19:30",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/dem-huyen-bi-den-ngoc-son-ir0l",
+        "address": "Đền Ngọc Sơn - Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/place/%C4%90%E1%BB%81n%20Ng%E1%BB%8Dc%20S%C6%A1n/@21.030858521423365,105.85256848743326,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "634",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.82392,
+          21.06888
+        ]
+      },
+      "properties": {
+        "name_vn": "CADAO Collective - New Taste Of Heritage",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-26",
+        "start_time": "18:30",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/cadao-collective-new-taste-of-heritage-04ft",
+        "address": "CADAO COLLECTIVE - PUPPETS SHOW, XẨM SHOW, CA TRÙ SHOW, CAFE & CHOCOLATE - 66 Đ. Tô Ngọc Vân, Tây Hồ, Hà Nội, Vietnam",
+        "address_url": "https://www.google.com/maps/place/CADAO%20COLLECTIVE%20-%20PUPPETS%20SHOW%2C%20X%E1%BA%A8M%20SHOW%2C%20CA%20TR%C3%99%20SHOW%2C%20CAFE%20%26%20CHOCOLATE/@21.06887817464916,105.82391676039677,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "635",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8214,
+          21.0017
+        ]
+      },
+      "properties": {
+        "name_vn": "TRẨY HỘI 2026: GỠ RỐI ĐỐI LỜI",
+        "from_date": "2026-12-20",
+        "to_date": "2026-12-20",
+        "start_time": "19:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/tray-hoi-2026-go-roi-doi-loi-sdhp",
+        "address": "Nhà hát Múa rối Việt Nam - 361 Đ. Trường Chinh, Khương Đình, Hà Nội",
+        "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20M%C3%BAa%20r%E1%BB%91i%20Vi%E1%BB%87t%20Nam/@21.0017,105.8214,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "636",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.82727,
+          21.03199
+        ]
+      },
+      "properties": {
+        "name_vn": "Khai Tuồng Mở Tích - Chương trình văn hoá nghệ thuật biểu diễn vở Tuồng \"Thiếu phụ Nam Xương\"",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
+        "start_time": "18:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/khai-tuong-mo-tich-chuong-trinh-van-hoa-nghe-thuat-bieu-dien-vo-tuong-thieu-phu-nam-xuong-2del",
+        "address": "Nhà hát Sân khấu Truyền thống Quốc gia Việt Nam - 1 P. Giang Văn Minh, Giảng Võ, Hà Nội, Vietnam",
+        "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20S%C3%A2n%20kh%E1%BA%A5u%20Truy%E1%BB%81n%20th%E1%BB%91ng%20Qu%E1%BB%91c%20gia%20Vi%E1%BB%87t%20Nam/@21.031987951523387,105.82727324249643,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "637",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.82727,
+          21.03199
+        ]
+      },
+      "properties": {
+        "name_vn": "TẾU! LIVE - DAY 3 (HÀ NỘI)",
+        "from_date": "2026-12-26",
+        "to_date": "2026-12-26",
+        "start_time": "17:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/saigon-teu-den-ha-noi-rsf1",
+        "address": "Nhà hát Sân khấu Truyền thống Quốc gia Việt Nam - 1 P. Giang Văn Minh, Giảng Võ, Hà Nội, Vietnam",
+        "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20S%C3%A2n%20kh%E1%BA%A5u%20Truy%E1%BB%81n%20th%E1%BB%91ng%20Qu%E1%BB%91c%20gia%20Vi%E1%BB%87t%20Nam/@21.031987951523387,105.82727324249643,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "638",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.81228,
+          21.01845
+        ]
+      },
+      "properties": {
+        "name_vn": "TẾU! LIVE - DAY 4 (HÀ NỘI)",
+        "from_date": "2026-12-27",
+        "to_date": "2026-12-27",
+        "start_time": "17:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/saigon-teu-den-ha-noi-2t4d",
+        "address": "Trung tâm Nghệ thuật Âu Cơ - 8 Huỳnh Thúc Kháng, Giảng Võ, Hà Nội",
+        "address_url": "https://www.google.com/maps/place/Au+Co+Art+Center/@21.0184468,105.8122846,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab6417f2224b:0xe9439ddd2b7d6333!8m2!3d21.0184468!4d105.8122846!16s%2Fg%2F11xnq9hr6",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "639",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8214,
+          21.0017
+        ]
+      },
+      "properties": {
+        "name_vn": "Rối Sắc Lưu Duyên",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
+        "start_time": "16:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/roi-sac-luu-duyen-71jq",
+        "address": "Nhà hát Múa rối Việt Nam - 361 Đ. Trường Chinh, Khương Đình, Hà Nội",
+        "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20M%C3%BAa%20r%E1%BB%91i%20Vi%E1%BB%87t%20Nam/@21.0017,105.8214,17z",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "640",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8412,
+          21.02381
+        ]
+      },
+      "properties": {
+        "name_vn": "Tour Tàu Hỏa Thái Nguyên",
+        "from_date": "2026-12-13",
+        "to_date": "2026-12-27",
+        "start_time": "06:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/tour-tau-hoa-thai-nguyen-riv9",
+        "address": "Ga Hà Nội - 120 Đ. Lê Duẩn, Văn Miếu - Quốc Tử Giám, Hà Nội",
+        "address_url": "https://www.google.com/maps/search/Ga+H%C3%A0+N%E1%BB%99i+-+120+%C4%90.+L%C3%AA+Du%E1%BA%A9n,+V%C4%83n+Mi%E1%BA%BFu+-+Qu%E1%BB%91c+T%E1%BB%AD+Gi%C3%A1m,+H%C3%A0+N%E1%BB%99i/@21.0238126,105.8412035,17z/data=!3m1!4b1",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "641",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.7863,
+          21.00992
+        ]
+      },
+      "properties": {
+        "name_vn": "Bảo Tàng Hà Nội",
+        "from_date": "2026-12-13",
+        "to_date": "2027-01-03",
+        "start_time": "09:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/bao-tang-ha-noi-nj1x",
+        "address": "Bảo Tàng Hà Nội - Đường Phạm Hùng, Từ Liêm",
+        "address_url": "https://www.google.com/maps/place/Hanoi+Museum/@21.0099234,105.7863024,17z/data=!3m1!4b1!4m6!3m5!1s0x3135acabcbd609c7:0x6b1fec17e2d8f44b!8m2!3d21.0099234!4d105.7863024!16s%2Fm%2F0gvtbsf",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "642",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.85668,
+          21.01952
+        ]
+      },
+      "properties": {
+        "name_vn": "Zero Gallery",
+        "from_date": "2026-09-07",
+        "to_date": "2027-08-30",
+        "start_time": "10:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/zero-gallery-joaq",
+        "address": "ZERO GALLERY - 15B Trần Hưng Đạo, Cửa Nam, Hà Nội",
+        "address_url": "https://www.google.com/maps/place/Zero+Gallery/@21.019519,105.8566809,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab38b28a4247:0x8b82ba5ec6fae99!8m2!3d21.019519!4d105.8566809!16s%2Fg%2F11zgf9l93n",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "643",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8122,
+          21.07941
+        ]
+      },
+      "properties": {
+        "name_vn": "Van Gogh Timeless - Triển lãm bản quyền - đa giác quan hàng đầu Châu Á",
+        "from_date": "2026-12-13",
+        "to_date": "2026-12-19",
+        "start_time": "11:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/van-gogh-timeless-trien-lam-ban-quyen-da-giac-quan-hang-dau-chau-a-3c9y",
+        "address": "Van Gogh Timeless - Sảnh B2, UDIC Westlake",
+        "address_url": "https://www.google.com/maps/place/Van+Gogh+Timeless+-Th%C3%A1nh+%C4%90%C6%B0%E1%BB%9Dng+%C3%81nh+S%C3%A1ng/@21.0794144,105.8121971,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab8a5f90f7cf:0xba42d3cba50c9e3!8m2!3d21.0794144!4d105.8121971!16s%2Fg%2F11zdgqmcpq",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "644",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.8412,
+          21.02381
+        ]
+      },
+      "properties": {
+        "name_vn": "Tàu 5 Cửa Ô - Hà Nội",
+        "from_date": "2026-12-13",
+        "to_date": "2027-01-03",
+        "start_time": "08:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://veve.com.vn/event/tau-cua-5-o-ha-noi-txxf",
+        "address": "Ga Hà Nội - 120 Đ. Lê Duẩn, Văn Miếu - Quốc Tử Giám, Hà Nội",
+        "address_url": "https://www.google.com/maps/search/Ga+H%C3%A0+N%E1%BB%99i+-+120+%C4%90.+L%C3%AA+Du%E1%BA%A9n,+V%C4%83n+Mi%E1%BA%BFu+-+Qu%E1%BB%91c+T%E1%BB%AD+Gi%C3%A1m,+H%C3%A0+N%E1%BB%99i/@21.0238126,105.8412035,17z/data=!3m1!4b1",
+        "host_name": "Ve vé",
+        "host_url": "https://veve.com.vn/"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "645",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          105.83784,
+          21.02836
+        ]
+      },
+      "properties": {
+        "name_vn": "[ĐẶT VÉ | BOOKING] Đêm diễn Đương đại Tháng 12 |",
+        "from_date": "2026-12-13",
+        "to_date": "2026-12-20",
+        "start_time": "20:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1594364742445386/",
+        "address": "101A Phố Nguyễn Khuyến, Phường Văn Miếu, Quận Đống Đa, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/place/T%C3%B2a+Nh%C3%A0+101A+Nguy%E1%BB%85n+Khuy%E1%BA%BFn/@21.0283643,105.8378393,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab99073eb255:0x108339c0f002d7a4!8m2!3d21.0283643!4d105.8378393!16s%2Fg%2F1hc12vcfd",
+        "host_name": "Kinergie Studio",
+        "host_url": "https://www.facebook.com/KinergieStudio"
       }
     }
   ]
