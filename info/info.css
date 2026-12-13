@@ -25,15 +25,17 @@ h1 {
   margin: 0 auto;
 }
 .yearCol {
-  padding: 8px 0;
+  padding: 10px 0;
 }
 .yearCol a {
   padding: 0;
 }
 .yearCol a[href] {
-  text-decoration: underline;
+  text-decoration: underline dashed rgba(255, 255, 255, 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .infoCol {
-  padding: 8px 0 16px 20px;
+  padding: 10px 0 16px 50px;
   font-style: italic;
 }
