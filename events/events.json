@@ -6,15 +6,12 @@
       "id": "43",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.841384,
-          21.042057
-        ]
+        "coordinates": [105.841384, 21.042057]
       },
       "properties": {
         "name_vn": "Đêm đọc Người Nằm Mộng",
-        "from_date": "2026-09-25",
-        "to_date": "2027-03-26",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-18",
         "start_time": "20:00",
         "time": "150'",
         "isRegister": "No",
@@ -31,10 +28,7 @@
       "id": "88",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82628,
-          21.02276
-        ]
+        "coordinates": [105.82628, 21.02276]
       },
       "properties": {
         "name_vn": "Hòa nhạc đặt vé trước số 189",
@@ -56,10 +50,7 @@
       "id": "90",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82628,
-          21.02276
-        ]
+        "coordinates": [105.82628, 21.02276]
       },
       "properties": {
         "name_vn": "Chùm tác phẩm Haydn",
@@ -81,10 +72,7 @@
       "id": "91",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82628,
-          21.02276
-        ]
+        "coordinates": [105.82628, 21.02276]
       },
       "properties": {
         "name_vn": "Chùm tác phẩm Tchaikovsky",
@@ -103,38 +91,10 @@
     },
     {
       "type": "Feature",
-      "id": "94",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.856375,
-          21.025413
-        ]
-      },
-      "properties": {
-        "name_vn": "Hòa nhạc kỷ niệm 125 năm khách sạn Metropole: Những tác phẩm Mozart vượt thời gian cùng VNSO",
-        "from_date": "2026-12-05",
-        "to_date": "2026-12-05",
-        "start_time": "20:00",
-        "time": "N/A",
-        "isRegister": "Yes",
-        "event_url": "https://www.vnso.org.vn/vi/dat-ve/hoa-nhac-ky-niem-125-nam-khach-san-metropole-nhung-tac-pham-mozart-vuot-thoi-gian-cung-vnso-35",
-        "address": "Khách sạn Metropole, Hà Nội",
-        "address_url": "https://www.google.com/maps/place/Sofitel+Legend+Metropole+Hanoi/@21.0254125,105.856375,17z/data=!4m9!3m8!1s0x3135abeb98f8b54d:0x90d6982234a65f25!5m2!4m1!1i2!8m2!3d21.0254125!4d105.856375!16zL20vMGdzX2Nk",
-        "host_name": "VNSO - Dàn nhạc Giao hưởng Việt Nam",
-        "host_url": "https://www.vnso.org.vn",
-        "image_url": "thumbs/94.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "95",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.848861,
-          21.028596
-        ]
+        "coordinates": [105.848861, 21.028596]
       },
       "properties": {
         "name_vn": "Hòa nhạc từ thiện giáng sinh",
@@ -156,10 +116,7 @@
       "id": "96",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.852173,
-          21.022074
-        ]
+        "coordinates": [105.852173, 21.022074]
       },
       "properties": {
         "name_vn": "Chuỗi hòa nhạc \"Âm nhạc từ thành viên\" I",
@@ -181,10 +138,7 @@
       "id": "169",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.837084,
-          21.030784
-        ]
+        "coordinates": [105.837084, 21.030784]
       },
       "properties": {
         "name_vn": "Chuyên đề đặc biệt: Hoạ sĩ, liệt sĩ Tô Ngọc Vân (1906 – 1954)",
@@ -206,10 +160,7 @@
       "id": "316",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82628,
-          21.02276
-        ]
+        "coordinates": [105.82628, 21.02276]
       },
       "properties": {
         "name_vn": "VYMI Family Concert",
@@ -231,10 +182,7 @@
       "id": "322",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.851957,
-          21.020781
-        ]
+        "coordinates": [105.851957, 21.020781]
       },
       "properties": {
         "name_vn": "Cây Hà Nội – Những bức ảnh về một di sản sống",
@@ -253,38 +201,10 @@
     },
     {
       "type": "Feature",
-      "id": "323",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.856375,
-          21.025413
-        ]
-      },
-      "properties": {
-        "name_vn": "Triển lãm \"Hanoi: Traces of Time\"",
-        "from_date": "2026-10-09",
-        "to_date": "2026-12-09",
-        "start_time": "N/A",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://english.vov.vn/en/culture/british-photographers-lens-brings-hanoi-of-the-early-1990s-back-to-life-post1339569.vov",
-        "address": "Sofitel Legend Metropole Hanoi, 15 Ngô Quyền, Hoàn Kiếm, Hà Nội",
-        "address_url": "https://www.google.com/maps/place/Sofitel+Legend+Metropole+Hanoi/@21.0254125,105.856375,17z/data=!4m9!3m8!1s0x3135abeb98f8b54d:0x90d6982234a65f25!5m2!4m1!1i2!8m2!3d21.0254125!4d105.856375!16zL20vMGdzX2Nk",
-        "host_name": "Sofitel Legend Metropole Hanoi",
-        "host_url": "https://www.sofitel-legend-metropole-hanoi.com/",
-        "image_url": ""
-      }
-    },
-    {
-      "type": "Feature",
       "id": "325",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.831525,
-          21.034763
-        ]
+        "coordinates": [105.831525, 21.034763]
       },
       "properties": {
         "name_vn": "Cùng đọc nhé #16: Nhiếp ảnh, những mối liên hệ",
@@ -306,10 +226,7 @@
       "id": "334",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.787608,
-          21.005626
-        ]
+        "coordinates": [105.787608, 21.005626]
       },
       "properties": {
         "name_vn": "BÁN VÉ XUÂN PHÁT TÀI 17 – VÉ ĐẸP TỪ BAN TỔ CHỨC – GALA GẶP NHAU CUỐI NĂM NGÀY 26/12/2026 TẠI HÀ NỘI",
@@ -331,10 +248,7 @@
       "id": "358",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.787608,
-          21.005626
-        ]
+        "coordinates": [105.787608, 21.005626]
       },
       "properties": {
         "name_vn": "8 the Theatre: Carrying You",
@@ -356,14 +270,11 @@
       "id": "364",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.86316,
-          21.01251
-        ]
+        "coordinates": [105.86316, 21.01251]
       },
       "properties": {
         "name_vn": "TẦM TÃ - KHOÁ THỰC HÀNH NGHỆ THUẬT 2026",
-        "from_date": "2026-12-10",
+        "from_date": "2026-12-24",
         "to_date": "2026-12-31",
         "start_time": "18:00",
         "time": "N/A",
@@ -378,38 +289,10 @@
     },
     {
       "type": "Feature",
-      "id": "381",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.85166,
-          21.02478
-        ]
-      },
-      "properties": {
-        "name_vn": "VYO Grand Concert 2025 — 🎈Nhà hát Hồ Gươm",
-        "from_date": "2026-12-07",
-        "to_date": "2026-12-07",
-        "start_time": "20:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1284269990129523/",
-        "address": "40 Hàng Bài, Hà Nội",
-        "address_url": "https://www.google.com/maps/place/P.+Hai+B%C3%A0+Tr%C6%B0ng%2F40+P.+H%C3%A0ng+B%C3%A0i,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i+100000,+Vietnam/@21.0247833,105.8516618,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab94a7078d15:0xb9d5bd51009ac6af!8m2!3d21.0247833!4d105.8516618!16s%2Fg%2F11ghpslp4r",
-        "host_name": "Vietnam Youth Orchestra - Dàn Nhạc Giao Hưởng Trẻ Việt Nam",
-        "host_url": "https://www.facebook.com/vietnamyouthmusicinstitute",
-        "image_url": "thumbs/381.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "382",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81137,
-          21.09026
-        ]
+        "coordinates": [105.81137, 21.09026]
       },
       "properties": {
         "name_vn": "Sunday Sunset Jams at JamBox, Hanoi",
@@ -431,10 +314,7 @@
       "id": "418",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.88253,
-          21.02462
-        ]
+        "coordinates": [105.88253, 21.02462]
       },
       "properties": {
         "name_vn": "NỮ CHÚA KHÁT VỌNG",
@@ -453,63 +333,10 @@
     },
     {
       "type": "Feature",
-      "id": "427",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.82987,
-          21.0709
-        ]
-      },
-      "properties": {
-        "name_vn": "Limebócx",
-        "from_date": "2026-12-05",
-        "to_date": "2026-12-05",
-        "start_time": "21:00",
-        "time": "N/A",
-        "isRegister": "Yes",
-        "event_url": "https://www.facebook.com/TheHideoutCafeGastroBar",
-        "address": "Hideout, Hà Nội",
-        "address_url": "https://www.google.com/maps/place/The+Hideout+Cafe+Gastro+Bar/@21.0708987,105.8298662,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab277d9deba7:0xa8a01d37ffaa5a74!8m2!3d21.0708987!4d105.8298662!16s%2Fg%2F11fj3n8w4m",
-        "host_name": "Hideout",
-        "host_url": "https://www.facebook.com/TheHideoutCafeGastroBar",
-        "image_url": "thumbs/427.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "429",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.8488,
-          21.02179
-        ]
-      },
-      "properties": {
-        "name_vn": "Huyễn sắc xoay vần – Khi sắc màu, ánh sáng và chuyển động lan khắp không gian",
-        "from_date": "2026-10-09",
-        "to_date": "2026-12-06",
-        "start_time": "09:00",
-        "time": "N/A",
-        "isRegister": "Yes",
-        "event_url": "https://forms.gle/k8Qy9KSm21Y2wAGLA",
-        "address": "27 Quang Trung, Hoàn Kiếm, Hà Nội",
-        "address_url": "https://www.google.com/maps/place/27+P.+Quang+Trung,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i,+Vietnam/@21.021802,105.848772,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab93a5056113:0x3a581698e96ec427!8m2!3d21.0217869!4d105.8487997!16s%2Fg%2F11c2dks0nc",
-        "host_name": "Hanoi Grapevine",
-        "host_url": "https://hanoigrapevine.com/",
-        "image_url": "thumbs/429.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "430",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.83467,
-          21.0369
-        ]
+        "coordinates": [105.83467, 21.0369]
       },
       "properties": {
         "name_vn": "\"33.23.45\"",
@@ -531,10 +358,7 @@
       "id": "448",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.84944,
-          21.02671
-        ]
+        "coordinates": [105.84944, 21.02671]
       },
       "properties": {
         "name_vn": "TRƯNG BÀY \"TRONG MỘT THẾ GIỚI CHUNG\" | \"IN A SHARED WORLD\" EXHIBITION",
@@ -556,10 +380,7 @@
       "id": "449",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85279,
-          21.035588
-        ]
+        "coordinates": [105.85279, 21.035588]
       },
       "properties": {
         "name_vn": "Chuỗi hoạt động giải mã \"Tự tin Chạm Tuồng\"",
@@ -581,10 +402,7 @@
       "id": "488",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85196,
-          21.02078
-        ]
+        "coordinates": [105.85196, 21.02078]
       },
       "properties": {
         "name_vn": "Triển lãm \"Sống cùng dòng sông: Tuyến đường sinh thái sông Hồng\"",
@@ -603,163 +421,10 @@
     },
     {
       "type": "Feature",
-      "id": "543",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.84526,
-          21.0418
-        ]
-      },
-      "properties": {
-        "name_vn": "Nguyễn Trần Nam - Những ghi chép vô nghĩa về hai con nước | Nonsense notes for the two flows",
-        "from_date": "2026-12-10",
-        "to_date": "2026-12-10",
-        "start_time": "11:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1028129826983079/",
-        "address": "Manzi Exhibition Space",
-        "address_url": "https://www.google.com/maps/place/Manzi+Exhibition+Space/@21.0418041,105.8452646,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abba1611b137:0xc011b2a188be79a1!8m2!3d21.0418041!4d105.8452646!16s%2Fg%2F11hbgrv37_",
-        "host_name": "Manzi Art Space",
-        "host_url": "https://www.facebook.com/manzihanoi",
-        "image_url": "thumbs/543.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "547",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.84929,
-          21.02603
-        ]
-      },
-      "properties": {
-        "name_vn": "Gặp gỡ tác giả Mathias Énard | Rencontre avec Mathias Énard - 06.12.2026",
-        "from_date": "2026-12-06",
-        "to_date": "2026-12-06",
-        "start_time": "15:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1162691262949292/",
-        "address": "Thư viện Quốc gia Việt Nam - National Library of Vietnam",
-        "address_url": "https://www.google.com/maps/place/National+Library+of+Vietnam/@21.0260288,105.8492902,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab9461599985:0x38162b524e7439cf!8m2!3d21.0260288!4d105.8492902!16s%2Fm%2F0hgk_jj",
-        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
-        "host_url": "https://www.facebook.com/IFVHanoi",
-        "image_url": "thumbs/547.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "556",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.97953,
-          21.0054
-        ]
-      },
-      "properties": {
-        "name_vn": "Triển lãm Huyễn Sắc Xoay Vần | Spinning Ghost Colors của Kito",
-        "from_date": "2026-11-28",
-        "to_date": "2026-12-03",
-        "start_time": "09:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/2499486973795017/",
-        "address": "27 P. Quang Trung, Cửa Nam, Hà Nội, Hanoi, Vietnam",
-        "address_url": "https://www.google.com/maps/place/27%20P.%20Quang%20Trung%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Hanoi%2C%20Vietnam/@21.005399159782854,105.97953345626593,17z",
-        "host_name": "The Japan Foundation Center for Cultural Exchange in Vietnam",
-        "host_url": "https://www.facebook.com/japanfoundation.vietnam",
-        "image_url": "thumbs/556.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "558",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.81482,
-          21.00311
-        ]
-      },
-      "properties": {
-        "name_vn": "TRIỂN LÃM \"TỎA VI – TỪ THỬ NGHIỆM ĐẾN HIỆN THỰC\" | \"THE FOLIAGE VI – FROM LAB TO LIFE\"",
-        "from_date": "2026-12-04",
-        "to_date": "2026-12-10",
-        "start_time": "10:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1290335809955574/",
-        "address": "VCCA Vincom Center for Contemporary Art",
-        "address_url": "https://www.google.com/maps/place/Vincom+Center+for+Contemporary+Art+(VCCA)/@21.0031121,105.8148156,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ad597553836d:0xba07438658777045!8m2!3d21.0031121!4d105.8148156!16s%2Fg%2F11h585qs6b",
-        "host_name": "VCCA Vincom Center for Contemporary Art",
-        "host_url": "https://www.facebook.com/VCCAVIETNAM",
-        "image_url": "thumbs/558.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "568",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
-      },
-      "properties": {
-        "name_vn": "WATCH PARTY F1 2026 - ABU DHABI GRAND PRIX",
-        "from_date": "2026-12-06",
-        "to_date": "2026-12-06",
-        "start_time": "18:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1485581003516398/",
-        "address": "ONION Gaming Club",
-        "address_url": "https://www.google.com/maps/place/ONION%20Gaming%20Club/@21.02833342352134,105.85404094308615,17z",
-        "host_name": "ONION Gaming Club",
-        "host_url": "https://www.facebook.com/complex01.vn",
-        "image_url": "thumbs/568.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "569",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
-      },
-      "properties": {
-        "name_vn": "Ra mắt sách “Các nguyên tắc sống và làm việc” của tác giả Ray Dalio",
-        "from_date": "2026-12-06",
-        "to_date": "2026-12-06",
-        "start_time": "09:30",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1486729723523928/",
-        "address": "COMPLEX 01",
-        "address_url": "https://www.google.com/maps/place/Complex+01/@21.0105641,105.8267223,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab68dd1984e5:0x3d307d4682570ec7!8m2!3d21.0105641!4d105.8267223!16s%2Fg%2F11fvc4fcl3",
-        "host_name": "Nhã Nam",
-        "host_url": "https://www.facebook.com/nhanampublishing",
-        "image_url": "thumbs/569.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "570",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85196,
-          20.95789
-        ]
+        "coordinates": [105.85196, 20.95789]
       },
       "properties": {
         "name_vn": "KHU VUI CHƠI NHÀ CHEN - ƯỚC MƠ XANH",
@@ -781,15 +446,12 @@
       "id": "572",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81288,
-          21.07746
-        ]
+        "coordinates": [105.81288, 21.07746]
       },
       "properties": {
         "name_vn": "Vé Trải Nghiệm KidZania Hà Nội",
-        "from_date": "2026-12-10",
-        "to_date": "2027-01-01",
+        "from_date": "2026-12-18",
+        "to_date": "2027-01-31",
         "start_time": "00:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -806,15 +468,12 @@
       "id": "573",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.97933,
-          20.95318
-        ]
+        "coordinates": [105.97933, 20.95318]
       },
       "properties": {
         "name_vn": "VinWonders Wave Park & Water Park",
-        "from_date": "2026-12-10",
-        "to_date": "2027-01-08",
+        "from_date": "2026-12-18",
+        "to_date": "2027-01-16",
         "start_time": "07:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -831,15 +490,12 @@
       "id": "574",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.94578,
-          21.00133
-        ]
+        "coordinates": [105.94578, 21.00133]
       },
       "properties": {
         "name_vn": "VINPALACE: ĐẤT NƯỚC THIÊN HÙNG CA",
-        "from_date": "2026-12-13",
-        "to_date": "2026-12-19",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-24",
         "start_time": "07:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -856,15 +512,12 @@
       "id": "578",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.83643,
-          21.02999
-        ]
+        "coordinates": [105.83643, 21.02999]
       },
       "properties": {
         "name_vn": "TOUR ĐÊM VĂN MIẾU - VAN MIEU NIGHT TOUR",
-        "from_date": "2026-12-13",
-        "to_date": "2027-01-31",
+        "from_date": "2026-12-19",
+        "to_date": "2027-02-07",
         "start_time": "18:30",
         "time": "N/A",
         "isRegister": "Yes",
@@ -881,14 +534,11 @@
       "id": "579",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81288,
-          21.07746
-        ]
+        "coordinates": [105.81288, 21.07746]
       },
       "properties": {
         "name_vn": "Vé Trải Nghiệm GenZania 2 tiếng",
-        "from_date": "2026-12-11",
+        "from_date": "2026-12-25",
         "to_date": "2027-02-26",
         "start_time": "17:00",
         "time": "N/A",
@@ -903,38 +553,10 @@
     },
     {
       "type": "Feature",
-      "id": "580",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.95574,
-          20.97611
-        ]
-      },
-      "properties": {
-        "name_vn": "[CONCERT] ANH TRAI VƯỢT NGÀN CHÔNG GAI 2026 - DAY 3 & DAY 4",
-        "from_date": "2026-12-05",
-        "to_date": "2026-12-06",
-        "start_time": "18:30",
-        "time": "N/A",
-        "isRegister": "Yes",
-        "event_url": "https://ticketbox.vn/concert-anh-trai-vuot-ngan-chong-gai-2026-day-3-day-4-26756",
-        "address": "Vinhomes Ocean Park 3, Xã Nghĩa Trụ, Tỉnh Hưng Yên",
-        "address_url": "https://www.google.com/maps/search/Vinhomes+Ocean+Park+2,+H%C3%A0+N%E1%BB%99i/@20.9761079,105.9557378,14z/data=!3m1!4b1",
-        "image_url": "thumbs/580.jpg",
-        "host_name": "CONCERT ATVNCG 2026",
-        "host_url": "https://ticketbox.vn/concert-anh-trai-vuot-ngan-chong-gai-2026-day-3-day-4-26756"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "581",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.86279,
-          21.08656
-        ]
+        "coordinates": [105.86279, 21.08656]
       },
       "properties": {
         "name_vn": "KOSMIK LIVE CONCERT 2026 IN HANOI: HOMECOMING",
@@ -956,10 +578,7 @@
       "id": "582",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.763,
-          21.02898
-        ]
+        "coordinates": [105.763, 21.02898]
       },
       "properties": {
         "name_vn": "HIỆN DIỆN - UPRIZE CONCERT",
@@ -981,10 +600,7 @@
       "id": "583",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81578,
-          21.01703
-        ]
+        "coordinates": [105.81578, 21.01703]
       },
       "properties": {
         "name_vn": "TEDxHanoi Play 2026",
@@ -1006,10 +622,7 @@
       "id": "584",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.95574,
-          20.97611
-        ]
+        "coordinates": [105.95574, 20.97611]
       },
       "properties": {
         "name_vn": "FANMEETING QUÁN NHÀ HAHA - HỘI LÀNG HAHA",
@@ -1031,10 +644,7 @@
       "id": "585",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.84817,
-          21.04213
-        ]
+        "coordinates": [105.84817, 21.04213]
       },
       "properties": {
         "name_vn": "RAVERSE #4: BASSJACKERS | APLUS HANOI | SAT 19.12.26",
@@ -1056,10 +666,7 @@
       "id": "586",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85217,
-          21.02207
-        ]
+        "coordinates": [105.85217, 21.02207]
       },
       "properties": {
         "name_vn": "HA NOI FESTIVAL ORCHESTRA",
@@ -1081,10 +688,7 @@
       "id": "587",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8147,
-          21.02705
-        ]
+        "coordinates": [105.8147, 21.02705]
       },
       "properties": {
         "name_vn": "HBAShow: Giá Như Anh Là Em - Lệ Quyên",
@@ -1106,10 +710,7 @@
       "id": "588",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.763,
-          21.02898
-        ]
+        "coordinates": [105.763, 21.02898]
       },
       "properties": {
         "name_vn": "TÂM CONCERT: NƠI TA GẶP LẠI",
@@ -1131,10 +732,7 @@
       "id": "589",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81243,
-          21.01835
-        ]
+        "coordinates": [105.81243, 21.01835]
       },
       "properties": {
         "name_vn": "STARLIGHT II - QUỐC THIÊN X HÀ AN HUY",
@@ -1156,10 +754,7 @@
       "id": "590",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.86279,
-          21.08656
-        ]
+        "coordinates": [105.86279, 21.08656]
       },
       "properties": {
         "name_vn": "[Hà Nội] Những Thành Phố Mơ Màng Year End 2026",
@@ -1181,15 +776,12 @@
       "id": "591",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.84938,
-          21.01015
-        ]
+        "coordinates": [105.84938, 21.01015]
       },
       "properties": {
         "name_vn": "[VIVIAN VU'S CANDLES] WORKSHOP LÀM NẾN THƠM HANDMADE",
-        "from_date": "2026-12-11",
-        "to_date": "2026-12-12",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
         "start_time": "09:30",
         "time": "N/A",
         "isRegister": "Yes",
@@ -1203,38 +795,10 @@
     },
     {
       "type": "Feature",
-      "id": "592",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.82647,
-          21.01029
-        ]
-      },
-      "properties": {
-        "name_vn": "FRENCH CINEMA RENDEZ-VOUS – THÁNG 11.2026",
-        "from_date": "2026-12-05",
-        "to_date": "2026-12-05",
-        "start_time": "10:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/2427951131365908/",
-        "address": "White Light Cinéhub",
-        "address_url": "https://www.google.com/maps/place/White+Light+Cin%C3%A9hub/@21.0102911,105.8264727,17z/data=!3m1!4b1!4m6!3m5!1s0x3135aba092dd870f:0xa8ebb3959d412c87!8m2!3d21.0102911!4d105.8264727!16s%2Fg%2F11z_v3sz01",
-        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
-        "host_url": "https://www.facebook.com/IFVHanoi",
-        "image_url": "thumbs/592.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "593",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81243,
-          21.02111
-        ]
+        "coordinates": [105.81243, 21.02111]
       },
       "properties": {
         "name_vn": "HOAT ĐỘNG TẠI THƯ VIỆN VIỆN PHÁP TẠI VIỆT NAM - HÀ NỘI | THÁNG 12.2026",
@@ -1253,113 +817,10 @@
     },
     {
       "type": "Feature",
-      "id": "594",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.82647,
-          21.01029
-        ]
-      },
-      "properties": {
-        "name_vn": "FRENCH CINEMA RENDEZ-VOUS – OCTOBRE THÁNG 12.2026",
-        "from_date": "2026-12-05",
-        "to_date": "2026-12-05",
-        "start_time": "19:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1140274368601366/",
-        "address": "White Light Cinéhub",
-        "address_url": "https://www.google.com/maps/place/White+Light+Cin%C3%A9hub/@21.0102911,105.8264727,17z/data=!3m1!4b1!4m6!3m5!1s0x3135aba092dd870f:0xa8ebb3959d412c87!8m2!3d21.0102911!4d105.8264727!16s%2Fg%2F11z_v3sz01",
-        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
-        "host_url": "https://www.facebook.com/IFVHanoi",
-        "image_url": "thumbs/594.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "595",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.868,
-          20.99356
-        ]
-      },
-      "properties": {
-        "name_vn": "CP GG&ĐT: HÀNH TRÌNH KIẾN TẠO HƯƠNG VỊ VIỆT",
-        "from_date": "2026-12-05",
-        "to_date": "2026-12-05",
-        "start_time": "15:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1772202487663391/",
-        "address": "Shop house 09 Park 1, Times City, 458 Minh Khai, quận Hai Bà Trưng, Hà Nội , Hanoi, Vietnam",
-        "address_url": "https://www.google.com/maps/search/Shop+house+09+Park+1,+Times+City,+458+Minh+Khai,+qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i+,+Hanoi,+Vietnam/@20.9935638,105.8680007,17z/data=!3m1!4b1",
-        "host_name": "Cà phê Thứ Bảy Hà Nội",
-        "host_url": "https://www.facebook.com/100063618098892",
-        "image_url": "thumbs/595.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "596",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.868,
-          20.99356
-        ]
-      },
-      "properties": {
-        "name_vn": "CP Giáo dục: ĐỌC ĐỂ GIỮ LẤY CHIỀU SÂU TÂM TRÍ GIỮA THỜI ĐẠI AI VÀ NỘI DUNG NGẮN",
-        "from_date": "2026-12-06",
-        "to_date": "2026-12-06",
-        "start_time": "15:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1145999318021084/",
-        "address": "Shop house 09 Park 1, Times City, 458 Minh Khai, quận Hai Bà Trưng, Hà Nội , Hanoi, Vietnam",
-        "address_url": "https://www.google.com/maps/search/Shop+house+09+Park+1,+Times+City,+458+Minh+Khai,+qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i+,+Hanoi,+Vietnam/@20.9935638,105.8680007,17z/data=!3m1!4b1",
-        "host_name": "Cà phê Thứ Bảy Hà Nội",
-        "host_url": "https://www.facebook.com/100063618098892",
-        "image_url": "thumbs/596.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "597",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.82665,
-          21.01041
-        ]
-      },
-      "properties": {
-        "name_vn": "𝐋𝐔́𝐀𝐕𝐄 𝐖𝐎𝐑𝐊𝐒𝐇𝐎𝐏 𝐒𝐄𝐑𝐈𝐄𝐒 - 𝐒𝐈𝐏 𝐈𝐍𝐓𝐎 𝐒𝐏𝐑𝐈𝐍𝐆 #𝟎𝟒: 𝐇𝐀̀ 𝐍𝐎̣̂𝐈",
-        "from_date": "2026-12-10",
-        "to_date": "2026-12-10",
-        "start_time": "14:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1129204373474934/",
-        "address": "29 ngách 31, ngõ 167 Tây Sơn, Kim Liên, Hà Nội",
-        "address_url": "https://www.google.com/maps/search/29+ng%C3%A1ch+31,+ng%C3%B5+167+T%C3%A2y+S%C6%A1n,+Kim+Li%C3%AAn,+H%C3%A0+N%E1%BB%99i/@21.0104124,105.8266517,17z/data=!3m1!4b1",
-        "host_name": "Lúave Professional",
-        "host_url": "https://www.facebook.com/complex01.vn",
-        "image_url": "thumbs/597.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "598",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8269,
-          21.01102
-        ]
+        "coordinates": [105.8269, 21.01102]
       },
       "properties": {
         "name_vn": "A POLYGON UNPLUGGED SHOW TRIBUTE TO NIRVANA BAND",
@@ -1378,38 +839,10 @@
     },
     {
       "type": "Feature",
-      "id": "599",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
-      },
-      "properties": {
-        "name_vn": "LIVE CONCERT CROSSOVER JAZZ 29: FROM STANDARDS TO CONTEMPORARY JAZZ",
-        "from_date": "2026-12-04",
-        "to_date": "2026-12-05",
-        "start_time": "21:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/2025271778147292/",
-        "address": "Long Waits a modest jazz club",
-        "address_url": "https://www.google.com/maps/place/Long%20Waits%20a%20modest%20jazz%20club/@21.02833342352134,105.85404094308615,17z",
-        "host_name": "Long Waits a modest jazz club",
-        "host_url": "https://www.facebook.com/Longwaitsjazz",
-        "image_url": "thumbs/599.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "600",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.84143,
-          21.04194
-        ]
+        "coordinates": [105.84143, 21.04194]
       },
       "properties": {
         "name_vn": "MỘT GIỜ ĐỌC SÂU: Hồi ký Cô bé nhìn mưa - Giải thưởng Sách Quốc gia 2020",
@@ -1431,10 +864,7 @@
       "id": "601",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.84143,
-          21.04194
-        ]
+        "coordinates": [105.84143, 21.04194]
       },
       "properties": {
         "name_vn": "Một giờ đọc sâu: Những câu chuyện Giáng Sinh dành cho trẻ em",
@@ -1453,88 +883,10 @@
     },
     {
       "type": "Feature",
-      "id": "602",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.88396,
-          21.45233
-        ]
-      },
-      "properties": {
-        "name_vn": "Đêm Cầm Ca số 259 — Cánh chim bay trong sương.",
-        "from_date": "2026-12-04",
-        "to_date": "2026-12-04",
-        "start_time": "19:45",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/2175729937152000/",
-        "address": "Quán Cầm",
-        "address_url": "https://www.google.com/maps/place/Qu%C3%A1n%20C%E1%BA%A7m/@21.452329079003476,105.88396098464727,17z",
-        "host_name": "Quán Cầm",
-        "host_url": "https://www.facebook.com/quannhaccam",
-        "image_url": "thumbs/602.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "603",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.88396,
-          21.45233
-        ]
-      },
-      "properties": {
-        "name_vn": "OPEN MIC: THE BEATLES - Những âm thanh để lại của một thập niên | 19h Chủ Nhật 06/12/2026",
-        "from_date": "2026-12-06",
-        "to_date": "2026-12-06",
-        "start_time": "19:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1190720820137376/",
-        "address": "Quán Cầm",
-        "address_url": "https://www.google.com/maps/place/Qu%C3%A1n%20C%E1%BA%A7m/@21.452329079003476,105.88396098464727,17z",
-        "host_name": "All About Records",
-        "host_url": "https://www.facebook.com/quannhaccam",
-        "image_url": "thumbs/603.jpg"
-      }
-    },
-    {
-      "type": "Feature",
-      "id": "604",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.84877,
-          21.0218
-        ]
-      },
-      "properties": {
-        "name_vn": "Triển lãm Huyễn Sắc Xoay Vần | Spinning Ghost Colors của Kito",
-        "from_date": "2026-12-04",
-        "to_date": "2026-12-06",
-        "start_time": "09:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1625729945773080/",
-        "address": "27 P. Quang Trung, Cửa Nam, Hà Nội, Hanoi, Vietnam",
-        "address_url": "https://www.google.com/maps/place/27+P.+Quang+Trung,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i,+Vietnam/@21.021802,105.848772,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab93a5056113:0x3a581698e96ec427!8m2!3d21.0217869!4d105.8487997!16s%2Fg%2F11c2dks0nc",
-        "host_name": "The Japan Foundation Center for Cultural Exchange in Vietnam",
-        "host_url": "https://www.facebook.com/japanfoundation.vietnam",
-        "image_url": "thumbs/604.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "605",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.84751,
-          20.94106
-        ]
+        "coordinates": [105.84751, 20.94106]
       },
       "properties": {
         "name_vn": "VIETNAM PRO-AM BASKETBALL CHAMPIONSHIP 2026",
@@ -1556,10 +908,7 @@
       "id": "606",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85306,
-          21.01772
-        ]
+        "coordinates": [105.85306, 21.01772]
       },
       "properties": {
         "name_vn": "LỌ LEM - CHIẾC GIÀY THUỶ TINH [Nhà Hát Tuổi Trẻ Việt Nam]",
@@ -1581,10 +930,7 @@
       "id": "607",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.83977,
-          21.03426
-        ]
+        "coordinates": [105.83977, 21.03426]
       },
       "properties": {
         "name_vn": "TINH HOA VƯỢT THỜI GIAN - BẢN SẮC VIỆT TRONG HÀNH TRÌNH ẨM THỰC VÀ NGHỆ THUẬT CỦA 333 (HN)",
@@ -1606,10 +952,7 @@
       "id": "608",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.76392,
-          21.02048
-        ]
+        "coordinates": [105.76392, 21.02048]
       },
       "properties": {
         "name_vn": "SAO NHẬP NGŨ FESTIVAL & CONCERT - DAY 4",
@@ -1631,10 +974,7 @@
       "id": "609",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.86279,
-          21.08656
-        ]
+        "coordinates": [105.86279, 21.08656]
       },
       "properties": {
         "name_vn": "Lễ trao giải Golden Disc Lần thứ 41 - The 41st Golden Disc Awards",
@@ -1656,10 +996,7 @@
       "id": "610",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81243,
-          21.01835
-        ]
+        "coordinates": [105.81243, 21.01835]
       },
       "properties": {
         "name_vn": "LIVESHOW SECRET GARDEN - CHỈ ANH HIỂU EM - Khắc Việt",
@@ -1681,10 +1018,7 @@
       "id": "611",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81482,
-          21.00311
-        ]
+        "coordinates": [105.81482, 21.00311]
       },
       "properties": {
         "name_vn": "TRIỂN LÃM \"TỎA VI – TỪ THỬ NGHIỆM ĐẾN HIỆN THỰC\" | \"THE FOLIAGE VI – FROM LAB TO LIFE\"",
@@ -1706,10 +1040,7 @@
       "id": "612",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81482,
-          21.00311
-        ]
+        "coordinates": [105.81482, 21.00311]
       },
       "properties": {
         "name_vn": "Art tour NƠI CÂY NGHĨ | WHERE THE TREE THINKS",
@@ -1728,38 +1059,10 @@
     },
     {
       "type": "Feature",
-      "id": "613",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.81672,
-          21.02506
-        ]
-      },
-      "properties": {
-        "name_vn": "MỖI TỐI MỘT CÂU CHUYỆN #4 – UN SOIR, UNE HISTOIRE #4",
-        "from_date": "2026-12-10",
-        "to_date": "2026-12-10",
-        "start_time": "N/A",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1514753594094333/",
-        "address": "Viện Pháp tại Việt Nam - Hà Nội",
-        "address_url": "https://www.google.com/maps/search/Vi%E1%BB%87n+Ph%C3%A1p+t%E1%BA%A1i+Vi%E1%BB%87t+Nam+-+H%C3%A0+N%E1%BB%99i/@21.0250593,105.8167165,14z/data=!3m1!4b1",
-        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
-        "host_url": "https://www.facebook.com/IFVHanoi",
-        "image_url": "thumbs/613.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "614",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8126,
-          21.02111
-        ]
+        "coordinates": [105.8126, 21.02111]
       },
       "properties": {
         "name_vn": "HOAT ĐỘNG TẠI THƯ VIỆN VIỆN PHÁP TẠI VIỆT NAM - HÀ NỘI | THÁNG 12.2026",
@@ -1781,10 +1084,7 @@
       "id": "615",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82647,
-          21.01029
-        ]
+        "coordinates": [105.82647, 21.01029]
       },
       "properties": {
         "name_vn": "FRENCH CINEMA RENDEZ-VOUS – DÉCEMBRE THÁNG 12.2026",
@@ -1803,38 +1103,10 @@
     },
     {
       "type": "Feature",
-      "id": "616",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
-      },
-      "properties": {
-        "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: ROSE",
-        "from_date": "2026-12-10",
-        "to_date": "2026-12-10",
-        "start_time": "19:00",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/1153758994054940/",
-        "address": "COMPLEX 01",
-        "address_url": "https://www.google.com/maps/place/Complex+01/@21.0105641,105.8267223,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab68dd1984e5:0x3d307d4682570ec7!8m2!3d21.0105641!4d105.8267223!16s%2Fg%2F11fvc4fcl3",
-        "host_name": "Goethe-Institut Hanoi",
-        "host_url": "https://www.facebook.com/Goethe.Institut.Hanoi",
-        "image_url": "thumbs/616.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "617",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: AMRUM",
@@ -1856,10 +1128,7 @@
       "id": "618",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: TÔI HIỂU SỰ BỨC XÚC CỦA CÁC VỊ",
@@ -1881,10 +1150,7 @@
       "id": "619",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: NGƯỜI BẠN THẦM LẶNG",
@@ -1906,10 +1172,7 @@
       "id": "620",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: MẬT HƯƠNG & OẢI ONG",
@@ -1931,10 +1194,7 @@
       "id": "621",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: PHONG BÌ VÀNG",
@@ -1956,10 +1216,7 @@
       "id": "622",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "KINOFEST 2026 @WHITE LIGHT CINÉHUB: TIẾNG HÁT CÁ VOI",
@@ -1981,10 +1238,7 @@
       "id": "623",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
+        "coordinates": [105.85404, 21.02833]
       },
       "properties": {
         "name_vn": "CP GG&ĐT: TƯ DUY SÁNG TẠO TRONG KHOA HỌC – NGHỆ THUẬT ĐÔNG – TÂY VÀ KỶ NGUYÊN AI",
@@ -2006,10 +1260,7 @@
       "id": "624",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
+        "coordinates": [105.85404, 21.02833]
       },
       "properties": {
         "name_vn": "CP GG&ĐT: ĐẠO GIÁO HOÀNG GIA THỜI TRẦN",
@@ -2031,10 +1282,7 @@
       "id": "625",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
+        "coordinates": [105.85404, 21.02833]
       },
       "properties": {
         "name_vn": "HANOI CLASSICAL GUITAR CONCERT #29 : OBLIVION- SỰ LÃNG QUÊN...",
@@ -2056,15 +1304,12 @@
       "id": "626",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85087,
-          21.02821
-        ]
+        "coordinates": [105.85087, 21.02821]
       },
       "properties": {
         "name_vn": "DỊCH CẢNH | In Transit[ion]",
-        "from_date": "2026-12-13",
-        "to_date": "2026-12-20",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-26",
         "start_time": "09:00",
         "time": "N/A",
         "isRegister": "No",
@@ -2081,10 +1326,7 @@
       "id": "627",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82672,
-          21.01056
-        ]
+        "coordinates": [105.82672, 21.01056]
       },
       "properties": {
         "name_vn": "HANOI SWING OUT in DECEMBER",
@@ -2106,10 +1348,7 @@
       "id": "628",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
+        "coordinates": [105.85404, 21.02833]
       },
       "properties": {
         "name_vn": "LIVE CONCERT CROSSOVER JAZZ 29: FROM STANDARDS TO CONTEMPORARY JAZZ",
@@ -2131,10 +1370,7 @@
       "id": "629",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
+        "coordinates": [105.85404, 21.02833]
       },
       "properties": {
         "name_vn": "JAZZ FUSION NIGHT #8 - JAZZ FUNK REVIVAL BY EDGE OF BREAKUP",
@@ -2153,38 +1389,10 @@
     },
     {
       "type": "Feature",
-      "id": "630",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          105.8437,
-          21.01901
-        ]
-      },
-      "properties": {
-        "name_vn": "✪ OPEN MIC ✪ VUI CA TỰ DO ✪ số 88 ★★",
-        "from_date": "2026-12-10",
-        "to_date": "2026-12-10",
-        "start_time": "19:45",
-        "time": "N/A",
-        "isRegister": "No",
-        "event_url": "https://www.facebook.com/events/2914542498915061/",
-        "address": "Gác 3 - 6 Nguyễn Thượng Hiền, Nguyễn Du, Hai Bà Trưng, Hanoi, Vietnam 10000",
-        "address_url": "https://www.google.com/maps/search/G%C3%A1c+3+-+6+Nguy%E1%BB%85n+Th%C6%B0%E1%BB%A3ng+Hi%E1%BB%81n,+Nguy%E1%BB%85n+Du,+Hai+B%C3%A0+Tr%C6%B0ng,+Hanoi,+Vietnam+10000/@21.019014,105.8437019,17z/data=!3m1!4b1",
-        "host_name": "Quán Cầm",
-        "host_url": "https://www.facebook.com/quannhaccam",
-        "image_url": "thumbs/630.jpg"
-      }
-    },
-    {
-      "type": "Feature",
       "id": "631",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85404,
-          21.02833
-        ]
+        "coordinates": [105.85404, 21.02833]
       },
       "properties": {
         "name_vn": "Trưng bày “Văn hóa Việt Nam: Tinh hoa hội tụ”",
@@ -2206,15 +1414,12 @@
       "id": "632",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.64009,
-          21.01981
-        ]
+        "coordinates": [105.64009, 21.01981]
       },
       "properties": {
         "name_vn": "Tinh Hoa Bắc Bộ",
-        "from_date": "2026-12-13",
-        "to_date": "2027-01-03",
+        "from_date": "2026-12-19",
+        "to_date": "2027-01-10",
         "start_time": "19:30",
         "time": "N/A",
         "isRegister": "Yes",
@@ -2222,7 +1427,8 @@
         "address": "Tinh Hoa Bắc Bộ - Baara Land Đình làng, Quốc Oai, Hà Nội 100000, Vietnam",
         "address_url": "https://www.google.com/maps/place/Tinh%20Hoa%20B%E1%BA%AFc%20B%E1%BB%99/@21.019807835346235,105.64008948493439,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/632.jpg"
       }
     },
     {
@@ -2230,10 +1436,7 @@
       "id": "633",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85257,
-          21.03086
-        ]
+        "coordinates": [105.85257, 21.03086]
       },
       "properties": {
         "name_vn": "Đêm Huyền Bí Đền Ngọc Sơn",
@@ -2246,7 +1449,8 @@
         "address": "Đền Ngọc Sơn - Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội, Việt Nam",
         "address_url": "https://www.google.com/maps/place/%C4%90%E1%BB%81n%20Ng%E1%BB%8Dc%20S%C6%A1n/@21.030858521423365,105.85256848743326,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/633.jpg"
       }
     },
     {
@@ -2254,10 +1458,7 @@
       "id": "634",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82392,
-          21.06888
-        ]
+        "coordinates": [105.82392, 21.06888]
       },
       "properties": {
         "name_vn": "CADAO Collective - New Taste Of Heritage",
@@ -2270,7 +1471,8 @@
         "address": "CADAO COLLECTIVE - PUPPETS SHOW, XẨM SHOW, CA TRÙ SHOW, CAFE & CHOCOLATE - 66 Đ. Tô Ngọc Vân, Tây Hồ, Hà Nội, Vietnam",
         "address_url": "https://www.google.com/maps/place/CADAO%20COLLECTIVE%20-%20PUPPETS%20SHOW%2C%20X%E1%BA%A8M%20SHOW%2C%20CA%20TR%C3%99%20SHOW%2C%20CAFE%20%26%20CHOCOLATE/@21.06887817464916,105.82391676039677,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/634.jpg"
       }
     },
     {
@@ -2278,10 +1480,7 @@
       "id": "635",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8214,
-          21.0017
-        ]
+        "coordinates": [105.8214, 21.0017]
       },
       "properties": {
         "name_vn": "TRẨY HỘI 2026: GỠ RỐI ĐỐI LỜI",
@@ -2294,7 +1493,8 @@
         "address": "Nhà hát Múa rối Việt Nam - 361 Đ. Trường Chinh, Khương Đình, Hà Nội",
         "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20M%C3%BAa%20r%E1%BB%91i%20Vi%E1%BB%87t%20Nam/@21.0017,105.8214,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/635.jpg"
       }
     },
     {
@@ -2302,10 +1502,7 @@
       "id": "636",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82727,
-          21.03199
-        ]
+        "coordinates": [105.82727, 21.03199]
       },
       "properties": {
         "name_vn": "Khai Tuồng Mở Tích - Chương trình văn hoá nghệ thuật biểu diễn vở Tuồng \"Thiếu phụ Nam Xương\"",
@@ -2318,7 +1515,8 @@
         "address": "Nhà hát Sân khấu Truyền thống Quốc gia Việt Nam - 1 P. Giang Văn Minh, Giảng Võ, Hà Nội, Vietnam",
         "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20S%C3%A2n%20kh%E1%BA%A5u%20Truy%E1%BB%81n%20th%E1%BB%91ng%20Qu%E1%BB%91c%20gia%20Vi%E1%BB%87t%20Nam/@21.031987951523387,105.82727324249643,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/636.jpg"
       }
     },
     {
@@ -2326,10 +1524,7 @@
       "id": "637",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.82727,
-          21.03199
-        ]
+        "coordinates": [105.82727, 21.03199]
       },
       "properties": {
         "name_vn": "TẾU! LIVE - DAY 3 (HÀ NỘI)",
@@ -2342,7 +1537,8 @@
         "address": "Nhà hát Sân khấu Truyền thống Quốc gia Việt Nam - 1 P. Giang Văn Minh, Giảng Võ, Hà Nội, Vietnam",
         "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20S%C3%A2n%20kh%E1%BA%A5u%20Truy%E1%BB%81n%20th%E1%BB%91ng%20Qu%E1%BB%91c%20gia%20Vi%E1%BB%87t%20Nam/@21.031987951523387,105.82727324249643,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/637.jpg"
       }
     },
     {
@@ -2350,10 +1546,7 @@
       "id": "638",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.81228,
-          21.01845
-        ]
+        "coordinates": [105.81228, 21.01845]
       },
       "properties": {
         "name_vn": "TẾU! LIVE - DAY 4 (HÀ NỘI)",
@@ -2366,7 +1559,8 @@
         "address": "Trung tâm Nghệ thuật Âu Cơ - 8 Huỳnh Thúc Kháng, Giảng Võ, Hà Nội",
         "address_url": "https://www.google.com/maps/place/Au+Co+Art+Center/@21.0184468,105.8122846,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab6417f2224b:0xe9439ddd2b7d6333!8m2!3d21.0184468!4d105.8122846!16s%2Fg%2F11xnq9hr6",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/638.jpg"
       }
     },
     {
@@ -2374,10 +1568,7 @@
       "id": "639",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8214,
-          21.0017
-        ]
+        "coordinates": [105.8214, 21.0017]
       },
       "properties": {
         "name_vn": "Rối Sắc Lưu Duyên",
@@ -2390,7 +1581,8 @@
         "address": "Nhà hát Múa rối Việt Nam - 361 Đ. Trường Chinh, Khương Đình, Hà Nội",
         "address_url": "https://www.google.com/maps/place/Nh%C3%A0%20h%C3%A1t%20M%C3%BAa%20r%E1%BB%91i%20Vi%E1%BB%87t%20Nam/@21.0017,105.8214,17z",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/639.jpg"
       }
     },
     {
@@ -2398,14 +1590,11 @@
       "id": "640",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8412,
-          21.02381
-        ]
+        "coordinates": [105.8412, 21.02381]
       },
       "properties": {
         "name_vn": "Tour Tàu Hỏa Thái Nguyên",
-        "from_date": "2026-12-13",
+        "from_date": "2026-12-19",
         "to_date": "2026-12-27",
         "start_time": "06:00",
         "time": "N/A",
@@ -2414,7 +1603,8 @@
         "address": "Ga Hà Nội - 120 Đ. Lê Duẩn, Văn Miếu - Quốc Tử Giám, Hà Nội",
         "address_url": "https://www.google.com/maps/search/Ga+H%C3%A0+N%E1%BB%99i+-+120+%C4%90.+L%C3%AA+Du%E1%BA%A9n,+V%C4%83n+Mi%E1%BA%BFu+-+Qu%E1%BB%91c+T%E1%BB%AD+Gi%C3%A1m,+H%C3%A0+N%E1%BB%99i/@21.0238126,105.8412035,17z/data=!3m1!4b1",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/640.jpg"
       }
     },
     {
@@ -2422,15 +1612,12 @@
       "id": "641",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.7863,
-          21.00992
-        ]
+        "coordinates": [105.7863, 21.00992]
       },
       "properties": {
         "name_vn": "Bảo Tàng Hà Nội",
-        "from_date": "2026-12-13",
-        "to_date": "2027-01-03",
+        "from_date": "2026-12-19",
+        "to_date": "2027-01-10",
         "start_time": "09:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -2438,7 +1625,8 @@
         "address": "Bảo Tàng Hà Nội - Đường Phạm Hùng, Từ Liêm",
         "address_url": "https://www.google.com/maps/place/Hanoi+Museum/@21.0099234,105.7863024,17z/data=!3m1!4b1!4m6!3m5!1s0x3135acabcbd609c7:0x6b1fec17e2d8f44b!8m2!3d21.0099234!4d105.7863024!16s%2Fm%2F0gvtbsf",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/641.jpg"
       }
     },
     {
@@ -2446,10 +1634,7 @@
       "id": "642",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.85668,
-          21.01952
-        ]
+        "coordinates": [105.85668, 21.01952]
       },
       "properties": {
         "name_vn": "Zero Gallery",
@@ -2462,7 +1647,8 @@
         "address": "ZERO GALLERY - 15B Trần Hưng Đạo, Cửa Nam, Hà Nội",
         "address_url": "https://www.google.com/maps/place/Zero+Gallery/@21.019519,105.8566809,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab38b28a4247:0x8b82ba5ec6fae99!8m2!3d21.019519!4d105.8566809!16s%2Fg%2F11zgf9l93n",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/642.jpg"
       }
     },
     {
@@ -2470,15 +1656,12 @@
       "id": "643",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8122,
-          21.07941
-        ]
+        "coordinates": [105.8122, 21.07941]
       },
       "properties": {
         "name_vn": "Van Gogh Timeless - Triển lãm bản quyền - đa giác quan hàng đầu Châu Á",
-        "from_date": "2026-12-13",
-        "to_date": "2026-12-19",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-24",
         "start_time": "11:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -2486,7 +1669,8 @@
         "address": "Van Gogh Timeless - Sảnh B2, UDIC Westlake",
         "address_url": "https://www.google.com/maps/place/Van+Gogh+Timeless+-Th%C3%A1nh+%C4%90%C6%B0%E1%BB%9Dng+%C3%81nh+S%C3%A1ng/@21.0794144,105.8121971,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab8a5f90f7cf:0xba42d3cba50c9e3!8m2!3d21.0794144!4d105.8121971!16s%2Fg%2F11zdgqmcpq",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/643.jpg"
       }
     },
     {
@@ -2494,15 +1678,12 @@
       "id": "644",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.8412,
-          21.02381
-        ]
+        "coordinates": [105.8412, 21.02381]
       },
       "properties": {
         "name_vn": "Tàu 5 Cửa Ô - Hà Nội",
-        "from_date": "2026-12-13",
-        "to_date": "2027-01-03",
+        "from_date": "2026-12-19",
+        "to_date": "2027-01-10",
         "start_time": "08:00",
         "time": "N/A",
         "isRegister": "Yes",
@@ -2510,7 +1691,8 @@
         "address": "Ga Hà Nội - 120 Đ. Lê Duẩn, Văn Miếu - Quốc Tử Giám, Hà Nội",
         "address_url": "https://www.google.com/maps/search/Ga+H%C3%A0+N%E1%BB%99i+-+120+%C4%90.+L%C3%AA+Du%E1%BA%A9n,+V%C4%83n+Mi%E1%BA%BFu+-+Qu%E1%BB%91c+T%E1%BB%AD+Gi%C3%A1m,+H%C3%A0+N%E1%BB%99i/@21.0238126,105.8412035,17z/data=!3m1!4b1",
         "host_name": "Ve vé",
-        "host_url": "https://veve.com.vn/"
+        "host_url": "https://veve.com.vn/",
+        "image_url": "thumbs/644.jpg"
       }
     },
     {
@@ -2518,14 +1700,11 @@
       "id": "645",
       "geometry": {
         "type": "Point",
-        "coordinates": [
-          105.83784,
-          21.02836
-        ]
+        "coordinates": [105.83784, 21.02836]
       },
       "properties": {
         "name_vn": "[ĐẶT VÉ | BOOKING] Đêm diễn Đương đại Tháng 12 |",
-        "from_date": "2026-12-13",
+        "from_date": "2026-12-19",
         "to_date": "2026-12-20",
         "start_time": "20:00",
         "time": "N/A",
@@ -2534,7 +1713,426 @@
         "address": "101A Phố Nguyễn Khuyến, Phường Văn Miếu, Quận Đống Đa, Hà Nội, Việt Nam",
         "address_url": "https://www.google.com/maps/place/T%C3%B2a+Nh%C3%A0+101A+Nguy%E1%BB%85n+Khuy%E1%BA%BFn/@21.0283643,105.8378393,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab99073eb255:0x108339c0f002d7a4!8m2!3d21.0283643!4d105.8378393!16s%2Fg%2F1hc12vcfd",
         "host_name": "Kinergie Studio",
-        "host_url": "https://www.facebook.com/KinergieStudio"
+        "host_url": "https://www.facebook.com/KinergieStudio",
+        "image_url": "thumbs/645.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "646",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84751, 20.94106]
+      },
+      "properties": {
+        "name_vn": "VIETNAM PRO-AM BASKETBALL CHAMPIONSHIP 2026 OFFICIAL MERCHANDISE",
+        "from_date": "2026-12-16",
+        "to_date": "2026-12-26",
+        "start_time": "14:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://ticketbox.vn/vbc2026-official-merchandise-26965",
+        "address": "Nhà Thi Đấu Thanh Trì, Ngõ 673, đường Ngọc Hồi, xã Thanh Trì, thành phố Hà Nội, Xã Thanh Trì, Thành phố Hà Nội",
+        "address_url": "https://www.google.com/maps/search/Nh%C3%A0+Thi+%C4%90%E1%BA%A5u+Thanh+Tr%C3%AC,+Ng%C3%B5+673,+%C4%91%C6%B0%E1%BB%9Dng+Ng%E1%BB%8Dc+H%E1%BB%93i,+x%C3%A3+Thanh+Tr%C3%AC,+th%C3%A0nh+ph%E1%BB%91+H%C3%A0+N%E1%BB%99i,+X%C3%A3+Thanh+Tr%C3%AC,+Th%C3%A0nh+ph%E1%BB%91+H%C3%A0+N%E1%BB%99i/@20.9410574,105.8475054,17z/data=!3m1!4b1",
+        "image_url": "thumbs/646.jpg",
+        "host_name": "CÔNG TY CỔ PHẦN NEW SPORTS",
+        "host_url": "https://ticketbox.vn/vbc2026-official-merchandise-26965"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "647",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.85198, 21.03508]
+      },
+      "properties": {
+        "name_vn": "Quái Vật Tí Hon live in Hà Nội - Christmas Edition",
+        "from_date": "2026-12-25",
+        "to_date": "2026-12-25",
+        "start_time": "19:45",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://ticketbox.vn/live-concert-qvth-christmas-edition-26974",
+        "address": "1900, 8B Tạ Hiện, Phường Hoàn Kiếm, Thành phố Hà Nội",
+        "address_url": "https://www.google.com/maps/place/1900+Club+Hanoi/@21.035082,105.8519772,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbf5c6e7ce3:0xcfa017611623993c!8m2!3d21.035082!4d105.8519772!16s%2Fg%2F11c5b1fktl",
+        "image_url": "thumbs/647.jpg",
+        "host_name": "QVTH x 1MORÉ",
+        "host_url": "https://ticketbox.vn/live-concert-qvth-christmas-edition-26974"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "648",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.8147, 21.02705]
+      },
+      "properties": {
+        "name_vn": "HBAShow: Xuân Thì - Nguyễn Đình Tuấn Dũng",
+        "from_date": "2027-02-12",
+        "to_date": "2027-02-12",
+        "start_time": "20:00",
+        "time": "N/A",
+        "isRegister": "Yes",
+        "event_url": "https://ticketbox.vn/hba-nguyen-dinh-tuan-dung-26977",
+        "address": "SOL 8 - LIVE STAGE, Số 8 Nguyễn Công Hoan, Phường Giảng Võ, Thành phố Hà Nội",
+        "address_url": "https://www.google.com/maps/place/SOL%208%20-%20LIVE%20STAGE%2C%20S%E1%BB%91%208%20Nguy%E1%BB%85n%20C%C3%B4ng%20Hoan%2C%20Ph%C6%B0%E1%BB%9Dng%20Gi%E1%BA%A3ng%20V%C3%B5%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%C3%A0%20N%E1%BB%99i/@21.027046889667442,105.81469528377056,17z",
+        "image_url": "thumbs/648.jpg",
+        "host_name": "HBA Show",
+        "host_url": "https://ticketbox.vn/hba-nguyen-dinh-tuan-dung-26977"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "649",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.81035, 21.00109]
+      },
+      "properties": {
+        "name_vn": "Triển lãm | Hanoi Studio Gallery",
+        "from_date": "2024-12-07",
+        "to_date": "2027-01-31",
+        "start_time": "N/A",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.hanoistudiogallery.com/vi/exhibitions",
+        "address": "Hà Nội 100000, Việt Nam",
+        "address_url": "https://www.google.com/maps/place/Thanh+Xuan,+Ha+Noi+100000,+Vietnam/@21.0010879,105.8103487,15z/data=!3m1!4b1!4m6!3m5!1s0x3135aba02135d8b5:0x84144a917a4334bf!8m2!3d21.0010883!4d105.8103487!16s%2Fg%2F11h91b3_ts",
+        "host_name": "hanoistudiogallery.com",
+        "host_url": "https://www.hanoistudiogallery.com/exhibitions",
+        "image_url": "thumbs/649.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "650",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84256, 21.01965]
+      },
+      "properties": {
+        "name_vn": "TRIỂN LÃM \"TỎA VI – TỪ THỬ NGHIỆM ĐẾN HIỆN THỰC\" | \"THE FOLIAGE VI – FROM LAB TO LIFE\"",
+        "from_date": "2026-12-21",
+        "to_date": "2026-12-24",
+        "start_time": "10:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1290335809955574/",
+        "address": "Viện Pháp tại Hà Nội, 15 Thiền Quang, Hai Bà Trưng, Hà Nội, Hanoi, Vietnam 100000",
+        "address_url": "https://www.google.com/maps/place/Vi%E1%BB%87n+Ph%C3%A1p+H%C3%A0+N%E1%BB%99i/@21.0196506,105.8425559,17z/data=!3m1!4b1!4m6!3m5!1s0x3135aba53be38637:0xf1e61a9e6619afb9!8m2!3d21.0196506!4d105.8425559!16s%2Fg%2F11tcyd9px8",
+        "host_name": "VCCA Vincom Center for Contemporary Art",
+        "host_url": "https://www.facebook.com/VCCAVIETNAM",
+        "image_url": "thumbs/650.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "651",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.868, 20.99356]
+      },
+      "properties": {
+        "name_vn": "Workshop PHÒNG THÍ NGHIỆM CỦA KIẾN TẠO | TECTONIC LAB",
+        "from_date": "2026-12-20",
+        "to_date": "2026-12-20",
+        "start_time": "15:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/2300592353885321/",
+        "address": "Shop house 09 Park 1, Times City, 458 Minh Khai, quận Hai Bà Trưng, Hà Nội , Hanoi, Vietnam",
+        "address_url": "https://www.google.com/maps/search/Shop+house+09+Park+1,+Times+City,+458+Minh+Khai,+qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i+,+Hanoi,+Vietnam/@20.9935638,105.8680007,17z/data=!3m1!4b1",
+        "host_name": "VCCA Vincom Center for Contemporary Art",
+        "host_url": "https://www.facebook.com/VCCAVIETNAM",
+        "image_url": "thumbs/651.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "652",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.868, 20.99356]
+      },
+      "properties": {
+        "name_vn": "CP GG&ĐT: Chuyên đề Kiến trúc - KIẾN TRÚC HIỆN ĐẠI VỚI BẢN SẮC HÀ NỘI",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
+        "start_time": "15:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/2384808555258575/",
+        "address": "Shop house 09 Park 1, Times City, 458 Minh Khai, quận Hai Bà Trưng, Hà Nội , Hanoi, Vietnam",
+        "address_url": "https://www.google.com/maps/search/Shop+house+09+Park+1,+Times+City,+458+Minh+Khai,+qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i+,+Hanoi,+Vietnam/@20.9935638,105.8680007,17z/data=!3m1!4b1",
+        "host_name": "Cà phê Thứ Bảy Hà Nội",
+        "host_url": "https://www.facebook.com/100063618098892",
+        "image_url": "thumbs/652.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "653",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.868, 20.99356]
+      },
+      "properties": {
+        "name_vn": "Salon Âm nhạc thính phòng tháng 12 : ĐÊM XANH - Quà tặng âm nhạc Giáng sinh",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
+        "start_time": "19:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1156309923847531/",
+        "address": "Shop house 09 Park 1, Times City, 458 Minh Khai, quận Hai Bà Trưng, Hà Nội , Hanoi, Vietnam",
+        "address_url": "https://www.google.com/maps/search/Shop+house+09+Park+1,+Times+City,+458+Minh+Khai,+qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i+,+Hanoi,+Vietnam/@20.9935638,105.8680007,17z/data=!3m1!4b1",
+        "host_name": "Cà phê Thứ Bảy Hà Nội",
+        "host_url": "https://www.facebook.com/100063618098892",
+        "image_url": "thumbs/653.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "654",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.868, 20.99356]
+      },
+      "properties": {
+        "name_vn": "CP GG&ĐT: THI CA CA THI",
+        "from_date": "2026-12-20",
+        "to_date": "2026-12-20",
+        "start_time": "15:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1210395628000943/",
+        "address": "Shop house 09 Park 1, Times City, 458 Minh Khai, quận Hai Bà Trưng, Hà Nội , Hanoi, Vietnam",
+        "address_url": "https://www.google.com/maps/search/Shop+house+09+Park+1,+Times+City,+458+Minh+Khai,+qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i+,+Hanoi,+Vietnam/@20.9935638,105.8680007,17z/data=!3m1!4b1",
+        "host_name": "Cà phê Thứ Bảy Hà Nội",
+        "host_url": "https://www.facebook.com/100063618098892",
+        "image_url": "thumbs/654.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "655",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84561, 21.01858]
+      },
+      "properties": {
+        "name_vn": "MỖI TỐI MỘT CÂU CHUYỆN #4 – UN SOIR, UNE HISTOIRE #4",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-18",
+        "start_time": "N/A",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1514753594094333/",
+        "address": "10 Phố Thiền Quang, Phường Nguyễn Du, Quận Hai Bà Trưng, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/search/10+Ph%E1%BB%91+Thi%E1%BB%81n+Quang,+Ph%C6%B0%E1%BB%9Dng+Nguy%E1%BB%85n+Du,+Qu%E1%BA%ADn+Hai+B%C3%A0+Tr%C6%B0ng,+H%C3%A0+N%E1%BB%99i,+Vi%E1%BB%87t+Nam/@21.0185829,105.8456127,18z/data=!3m1!4b1",
+        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
+        "host_url": "https://www.facebook.com/IFVHanoi",
+        "image_url": "thumbs/655.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "656",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84256, 21.01965]
+      },
+      "properties": {
+        "name_vn": "BRADERIE THANH LÝ SÁCH TẠI THƯ VIỆN",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-18",
+        "start_time": "N/A",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1466100918452923/",
+        "address": "Viện Pháp tại Hà Nội, 15 Thiền Quang, Hai Bà Trưng, Hà Nội, Hanoi",
+        "address_url": "https://www.google.com/maps/place/Vi%E1%BB%87n+Ph%C3%A1p+H%C3%A0+N%E1%BB%99i/@21.0196506,105.8425559,17z/data=!3m1!4b1!4m6!3m5!1s0x3135aba53be38637:0xf1e61a9e6619afb9!8m2!3d21.0196506!4d105.8425559!16s%2Fg%2F11tcyd9px8",
+        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
+        "host_url": "https://www.facebook.com/IFVHanoi",
+        "image_url": "thumbs/656.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "657",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.82672, 21.01056]
+      },
+      "properties": {
+        "name_vn": "FRENCH CINEMA RENDEZ-VOUS – DÉCEMBRE THÁNG 12.2026",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
+        "start_time": "19:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1140274368601366/",
+        "address": "29 Ngõ 167 Tây Sơn, Phường Quang Trung, Quận Đống Đa, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/place/Complex+01/@21.0105641,105.8267223,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab68dd1984e5:0x3d307d4682570ec7!8m2!3d21.0105641!4d105.8267223!16s%2Fg%2F11fvc4fcl3",
+        "host_name": "Viện Pháp tại Việt Nam - Hà Nội",
+        "host_url": "https://www.facebook.com/IFVHanoi",
+        "image_url": "thumbs/657.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "658",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.8269, 21.01102]
+      },
+      "properties": {
+        "name_vn": "HANOI SWING OUT in DECEMBER",
+        "from_date": "2026-12-30",
+        "to_date": "2026-12-30",
+        "start_time": "19:30",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/2156953719028533/",
+        "address": "29 ngách 31 ngõ 167 Tây Sơn, Hanoi, Vietnam 100000",
+        "address_url": "https://www.google.com/maps/place/29%20ng%C3%A1ch%2031%20ng%C3%B5%20167%20T%C3%A2y%20S%C6%A1n%2C%20Hanoi%2C%20Vietnam%20100000/@21.011021,105.82689900000003,17z",
+        "host_name": "COMPLEX 01",
+        "host_url": "https://www.facebook.com/complex01.vn",
+        "image_url": "thumbs/658.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "659",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84375, 21.019]
+      },
+      "properties": {
+        "name_vn": "Đêm Cầm Ca số 261 — Đêm đông.",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-18",
+        "start_time": "N/A",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/4865192000472015/",
+        "address": "6 Phố Nguyễn Thượng Hiền, Phường Nguyễn Du, Quận Hai Bà Trưng, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/place/S%E1%BB%91+6+Nguy%E1%BB%85n+th%C6%B0%E1%BB%A3ng+hi%E1%BB%81n/@21.0190006,105.8437509,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab3a388284dd:0x9160553d5e30c52c!8m2!3d21.0190006!4d105.8437509!16s%2Fg%2F11k4zb0xn5",
+        "host_name": "Quán Cầm",
+        "host_url": "https://www.facebook.com/quannhaccam",
+        "image_url": "thumbs/659.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "660",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84565, 21.03233]
+      },
+      "properties": {
+        "name_vn": "Tribute #123 - Harold Mabern with the album RAKIN' AND SCRAPIN' 1969",
+        "from_date": "2026-12-20",
+        "to_date": "2026-12-20",
+        "start_time": "21:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/2704907986607588/",
+        "address": "8 Phố Nguyễn Quang Bích, Phường Cửa Đông, Quận Hoàn Kiếm, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/search/8+Ph%E1%BB%91+Nguy%E1%BB%85n+Quang+B%C3%ADch,+Ph%C6%B0%E1%BB%9Dng+C%E1%BB%ADa+%C4%90%C3%B4ng,+Qu%E1%BA%ADn+Ho%C3%A0n+Ki%E1%BA%BFm,+H%C3%A0+N%E1%BB%99i,+Vi%E1%BB%87t+Nam/@21.0323323,105.8456542,17z/data=!3m1!4b1",
+        "host_name": "Long Waits a modest jazz club",
+        "host_url": "https://www.facebook.com/Longwaitsjazz",
+        "image_url": "thumbs/660.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "661",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84565, 21.03233]
+      },
+      "properties": {
+        "name_vn": "[SPECIAL LIVE SESSION] THE ROVIRÓ . ORMEGARD . GOLOB . ZEIMETZ QUARTET LIVE AT LONG WAITS",
+        "from_date": "2026-12-19",
+        "to_date": "2026-12-19",
+        "start_time": "21:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/2595641744236750/",
+        "address": "8 Phố Nguyễn Quang Bích, Phường Cửa Đông, Quận Hoàn Kiếm, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/search/8+Ph%E1%BB%91+Nguy%E1%BB%85n+Quang+B%C3%ADch,+Ph%C6%B0%E1%BB%9Dng+C%E1%BB%ADa+%C4%90%C3%B4ng,+Qu%E1%BA%ADn+Ho%C3%A0n+Ki%E1%BA%BFm,+H%C3%A0+N%E1%BB%99i,+Vi%E1%BB%87t+Nam/@21.0323323,105.8456542,17z/data=!3m1!4b1",
+        "host_name": "Long Waits a modest jazz club",
+        "host_url": "https://www.facebook.com/Longwaitsjazz",
+        "image_url": "thumbs/661.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "662",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84565, 21.03233]
+      },
+      "properties": {
+        "name_vn": "CHRISTMAS NIGHT LIVE AT LONG WAITS NO. \"N\" N=4",
+        "from_date": "2026-12-24",
+        "to_date": "2026-12-24",
+        "start_time": "21:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1778481296547609/",
+        "address": "8 Phố Nguyễn Quang Bích, Phường Cửa Đông, Quận Hoàn Kiếm, Hà Nội, Việt Nam",
+        "address_url": "https://www.google.com/maps/search/8+Ph%E1%BB%91+Nguy%E1%BB%85n+Quang+B%C3%ADch,+Ph%C6%B0%E1%BB%9Dng+C%E1%BB%ADa+%C4%90%C3%B4ng,+Qu%E1%BA%ADn+Ho%C3%A0n+Ki%E1%BA%BFm,+H%C3%A0+N%E1%BB%99i,+Vi%E1%BB%87t+Nam/@21.0323323,105.8456542,17z/data=!3m1!4b1",
+        "host_name": "Long Waits a modest jazz club",
+        "host_url": "https://www.facebook.com/Longwaitsjazz",
+        "image_url": "thumbs/662.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "663",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.89923, 21.02723]
+      },
+      "properties": {
+        "name_vn": "NGÀY HỘI NƯỚNG BBQ",
+        "from_date": "2026-12-18",
+        "to_date": "2026-12-18",
+        "start_time": "N/A",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/1703514801128082/",
+        "address": "27 Cổ Linh, phường Long Biên, quận Long Biên, Hà Nội, Hanoi",
+        "address_url": "https://www.google.com/maps/place/27+%C4%90.+C%E1%BB%95+Linh,+Long+Bi%C3%AAn,+H%C3%A0+N%E1%BB%99i+100000,+Vietnam/@21.0272252,105.899226,18z/data=!3m1!4b1!4m6!3m5!1s0x3135a96ab430c125:0x41fba519c7a31311!8m2!3d21.0270891!4d105.8991285!16s%2Fg%2F11gh07cf62",
+        "host_name": "AEON MALL Long Bien",
+        "host_url": "https://www.facebook.com/aeonmall.longbien.hn",
+        "image_url": "thumbs/663.jpg"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "664",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [105.84788, 21.02503]
+      },
+      "properties": {
+        "name_vn": "Chương trình Giao lưu và ra mắt sách CX5.0: Tái định hình trải nghiệm khách hàng trong kỷ nguyên AI",
+        "from_date": "2026-12-26",
+        "to_date": "2026-12-26",
+        "start_time": "09:00",
+        "time": "N/A",
+        "isRegister": "No",
+        "event_url": "https://www.facebook.com/events/3804015946419291/",
+        "address": "Phố 19-12, Hanoi",
+        "address_url": "https://www.google.com/maps/place/P.+19+Th%C3%A1ng+12,+C%E1%BB%ADa+Nam,+H%C3%A0+N%E1%BB%99i,+Vietnam/@21.0250254,105.847875,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab93f5052b3f:0x5dce071fd3a457b2!8m2!3d21.0250254!4d105.847875!16s%2Fg%2F1w4f5l66",
+        "host_name": "Sách Thái Hà",
+        "host_url": "https://www.facebook.com/thaiha2206",
+        "image_url": "thumbs/664.jpg"
       }
     }
   ]
