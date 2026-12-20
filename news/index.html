@@ -4,10 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hanoi Maps | News</title>
+    <title>NLV Search</title>
     <link rel="preconnect" href="https://baochi-tvqg.vercel.app" />
     <link rel="stylesheet" href="/info/info.css" />
     <style>
+      :root {
+        font-size: 14px;
+      }
+
       .container {
         max-width: 1080px;
       }
@@ -17,29 +21,331 @@
         padding-bottom: 0 !important;
       }
 
+      .home-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        width: fit-content;
+        padding: 8px 0 !important;
+        font-size: 16px;
+        color: #ffffff;
+        text-decoration: none;
+      }
+
       h1 {
-        margin-bottom: 12px;
+        margin: 8px 0 6px;
+        color: #ffffff;
+      }
+
+      .caption {
+        margin: 0 0 18px;
+        color: rgb(255 255 255 / 68%);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .caption a {
+        display: inline;
+        font-size: inherit;
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .caption a:hover,
+      .caption a:focus-visible {
+        color: #ffffff;
+      }
+
+      .nlv-word {
+        font-family: ui-serif, -apple-system-serif, "New York", Georgia, serif;
+      }
+
+      .nlv-word-link {
+        display: inline;
+        font-size: inherit;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .search-controls {
+        margin-bottom: 20px;
       }
 
       #search-form {
-        margin-bottom: 24px;
+        position: relative;
+        margin: 0;
       }
 
       #query {
         width: 100%;
+        height: 44px;
         box-sizing: border-box;
-        padding: 10px 14px;
-        border: 1px solid rgba(255, 255, 255, 0.88);
+        padding: 10px 64px 10px 14px;
+        border: 1px solid rgb(255 255 255 / 42%);
         border-radius: 999px;
         background: transparent;
-        color: inherit;
+        color: #ffffff;
         font: inherit;
         font-size: 16px;
         outline: none;
+        transition: border-color 140ms ease;
       }
 
       #query::placeholder {
-        color: rgba(255, 255, 255, 0.68);
+        color: rgb(255 255 255 / 68%);
+      }
+
+      #query:focus {
+        border-color: #ffffff;
+      }
+
+      .search-submit {
+        position: absolute;
+        top: 50%;
+        right: 4px;
+        display: grid;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #ffffff;
+        cursor: pointer;
+        transform: translateY(-50%);
+      }
+
+      .search-submit::before {
+        position: absolute;
+        inset: 6px;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .search-submit:hover,
+      .search-submit:focus-visible,
+      .search-submit:active {
+        background: transparent;
+      }
+
+      .search-submit:hover::before,
+      .search-submit:focus-visible::before,
+      .search-submit:active::before {
+        background: rgb(255 255 255 / 25%);
+      }
+
+      .search-submit svg {
+        position: relative;
+        z-index: 1;
+        width: 19px;
+        height: 19px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.25;
+      }
+
+      .search-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 12px;
+      }
+
+      .publication-filter,
+      .issue-year-filter {
+        position: relative;
+      }
+
+      .search-filters summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        padding: 7px 10px;
+        border: 1px solid rgb(255 255 255 / 28%);
+        border-radius: 999px;
+        background: transparent;
+        color: rgb(255 255 255 / 75%);
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        list-style: none;
+        white-space: nowrap;
+        box-sizing: border-box;
+        transition: border-color 140ms ease, color 140ms ease,
+          background-color 140ms ease;
+      }
+
+      .search-filters summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .search-filters summary:hover,
+      .search-filters summary:focus-visible,
+      .search-filters summary:active,
+      .search-filters details[open] summary,
+      .search-filters details.has-value summary {
+        border-color: rgb(255 255 255 / 68%);
+        background: rgb(255 255 255 / 10%);
+        color: #ffffff;
+      }
+
+      .search-filters details[open] summary {
+        border-color: #ffffff;
+      }
+
+      .publication-filter-menu,
+      .issue-year-filter-menu {
+        position: absolute;
+        z-index: 5;
+        top: calc(100% + 4px);
+        left: 0;
+        border: 1px solid rgb(255 255 255 / 14%);
+        border-radius: 14px;
+        background: #262626;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+        box-sizing: border-box;
+      }
+
+      .publication-filter-menu {
+        width: min(360px, calc(100vw - 32px));
+        padding: 8px;
+      }
+
+      .issue-year-filter-menu {
+        width: 220px;
+        padding: 12px;
+      }
+
+      .issue-year-range {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 8px;
+        color: rgb(255 255 255 / 68%);
+        font-size: 12px;
+      }
+
+      .issue-year-range input {
+        width: 72px;
+        padding: 6px 8px;
+        border: 1px solid rgb(255 255 255 / 42%);
+        border-radius: 8px;
+        outline: 0;
+        background: transparent;
+        color: #ffffff;
+        font: inherit;
+        font-size: 13px;
+        box-sizing: border-box;
+        transition: border-color 140ms ease;
+        -moz-appearance: textfield;
+      }
+
+      .issue-year-range input::placeholder {
+        color: rgb(255 255 255 / 55%);
+      }
+
+      .issue-year-range input:focus {
+        border-color: #ffffff;
+      }
+
+      .issue-year-range input::-webkit-inner-spin-button,
+      .issue-year-range input::-webkit-outer-spin-button {
+        margin: 0;
+        -webkit-appearance: none;
+      }
+
+      .publication-filter-search {
+        width: 100%;
+        padding: 6px 9px;
+        border: 1px solid rgb(255 255 255 / 42%);
+        border-radius: 999px;
+        outline: 0;
+        background: transparent;
+        color: #ffffff;
+        font: inherit;
+        font-size: 13px;
+        box-sizing: border-box;
+        transition: border-color 140ms ease;
+      }
+
+      .publication-filter-search::placeholder {
+        color: rgb(255 255 255 / 55%);
+      }
+
+      .publication-filter-search:focus {
+        border-color: #ffffff;
+      }
+
+      .publication-filter-search::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .publication-options {
+        display: flex;
+        flex-direction: column;
+        max-height: 196px;
+        margin-top: 6px;
+        overflow-y: auto;
+      }
+
+      .publication-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 6px 2px;
+        border: 0;
+        background: transparent;
+        color: rgb(255 255 255 / 68%);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        font-size: 13px;
+        line-height: 17px;
+        transition: color 140ms ease;
+      }
+
+      .publication-option[hidden] {
+        display: none;
+      }
+
+      .publication-option:hover,
+      .publication-option:focus-visible {
+        color: #ffffff;
+      }
+
+      .publication-option::after {
+        content: "✓";
+        color: inherit;
+        font-weight: 400;
+        font-size: 14px;
+        opacity: 0;
+      }
+
+      .publication-option.selected::after {
+        opacity: 1;
+      }
+
+      .publication-option.selected {
+        color: #ffffff;
+      }
+
+      .publication-option:focus-visible {
+        outline: 1px solid #ffffff;
+        outline-offset: 2px;
+      }
+
+      .publication-option:disabled {
+        cursor: default;
+        opacity: 0.4;
       }
 
       #status {
@@ -104,30 +410,44 @@
         display: none;
         margin: 20px auto 0;
         padding: 10px 14px;
-        border: 1px solid rgba(255, 255, 255, 0.88);
+        border: 1px solid rgb(255 255 255 / 42%);
         border-radius: 999px;
         background: transparent;
-        color: inherit;
+        color: rgb(255 255 255 / 75%);
         font: inherit;
         font-size: 16px;
         cursor: pointer;
         line-height: 1.35;
+        transition: border-color 140ms ease, color 140ms ease,
+          background-color 140ms ease;
+      }
+
+      #load-more:hover,
+      #load-more:focus-visible,
+      #load-more:active {
+        border-color: #ffffff;
+        color: #ffffff;
+        background: rgb(255 255 255 / 10%);
+      }
+
+      #load-more:disabled {
+        opacity: 0.55;
+        cursor: default;
       }
     </style>
   </head>
   <body>
     <div class="container">
-      <a href="/">
+      <a class="home-link" href="/">
         <svg
-          width="20"
-          height="20"
+          width="16"
+          height="16"
           viewBox="0 0 16 16"
           fill="none"
-          style="margin-right: 2px; margin-bottom: 0.5px"
-          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
         >
           <path
-            d="M10 12L6 8L10 4"
+            d="M10 12 6 8l4-4"
             stroke="currentColor"
             stroke-width="2"
             stroke-linecap="round"
@@ -136,15 +456,85 @@
         </svg>
         Home
       </a>
-      <h1>Publications</h1>
-      <form id="search-form">
-        <input
-          id="query"
-          type="text"
-          placeholder="Search anything..."
-          autocomplete="off"
-        />
-      </form>
+      <h1>
+        <a class="nlv-word nlv-word-link" id="nlv-reset" href="/news/">NLV</a>
+        Search
+      </h1>
+      <p class="caption">
+        Browse
+        <a href="http://baochi.nlv.gov.vn" target="_blank" rel="noopener"
+          >baochi.nlv.gov.vn</a
+        >
+        like Pinterest
+      </p>
+      <div class="search-controls">
+        <form id="search-form" role="search">
+          <input
+            id="query"
+            type="text"
+            placeholder="Search keywords..."
+            aria-label="Search NLV"
+            autocomplete="off"
+          />
+          <button class="search-submit" type="submit" aria-label="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+        </form>
+        <div class="search-filters">
+          <details class="publication-filter" id="publication-filter">
+            <summary aria-label="Filter publications">
+              <span id="publication-filter-summary">Publications</span>
+            </summary>
+            <div class="publication-filter-menu">
+              <input
+                class="publication-filter-search"
+                id="publication-filter-search"
+                type="search"
+                placeholder="Find a publication..."
+                aria-label="Find a publication"
+              />
+              <div
+                class="publication-options"
+                id="publication-options"
+                aria-label="Filter by publication"
+              ></div>
+            </div>
+          </details>
+          <details class="issue-year-filter" id="issue-year-filter">
+            <summary aria-label="Filter by issue year">
+              <span id="issue-year-summary">Between</span>
+            </summary>
+            <div class="issue-year-filter-menu">
+              <div class="issue-year-range">
+                <input
+                  id="issue-year-start"
+                  type="number"
+                  min="1890"
+                  max="2013"
+                  maxlength="4"
+                  inputmode="numeric"
+                  placeholder="1890"
+                  aria-label="Start year"
+                />
+                <span>to</span>
+                <input
+                  id="issue-year-end"
+                  type="number"
+                  min="1890"
+                  max="2013"
+                  maxlength="4"
+                  inputmode="numeric"
+                  placeholder="2013"
+                  aria-label="End year"
+                />
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
       <p id="status"></p>
       <div id="results"></div>
       <button id="load-more" type="button">Load more</button>
@@ -152,8 +542,115 @@
     <script>
       const API_URL = "https://baochi-tvqg.vercel.app/api/search";
       const PAGE_SIZE = 24;
+      const MIN_YEAR = 1890;
+      const MAX_YEAR = 2013;
+      const PUBLICATION_NAMES = [
+        "An Hà nhựt báo",
+        "Ánh sáng",
+        "Cậu Ấm",
+        "Công luận báo",
+        "Cờ giải phóng",
+        "Cười",
+        "Cứu Quốc",
+        "Dân báo",
+        "Dân luận",
+        "Dân mới (Sài Gòn)",
+        "Dân quốc",
+        "Dân thanh",
+        "Duy Tân",
+        "Điễn tín",
+        "Đoàn Kết",
+        "Đông Dương tuần báo",
+        "Đông Dương Tạp chí",
+        "Đông Pháp thời báo",
+        "Đông Pháp",
+        "Đông Phương",
+        "Đông Thịnh",
+        "Đồng Thanh",
+        "Độc Lập",
+        "Gia Định báo",
+        "Hà Nội Mới",
+        "Hà Thành ngọ báo",
+        "Journal officiel de l'Indochine Française",
+        "Khoa Học",
+        "Kiến quốc",
+        "Lao Động (1945-1953)",
+        "Lao Động (1954-)",
+        "Loa",
+        "Lục Tỉnh Tân Văn",
+        "Mặt trận kinh tế",
+        "Nam Cường",
+        "Nam Kỳ tuần báo",
+        "Ngày mới",
+        "Ngày Nay",
+        "Nhà giáo",
+        "Nhân Dân",
+        "Nhật Tân",
+        "Nông Công thương (Nhật báo)",
+        "Nước Nam",
+        "Phong Hóa",
+        "Phóng sự",
+        "Phú Thọ công thương",
+        "Phụ Nữ Tân Văn",
+        "Quân Đội Nhân Dân",
+        "Quốc Hội",
+        "Quyết chiến",
+        "Quyết thắng",
+        "Sao mai",
+        "Sài Gòn Giải phóng",
+        "Sài Gòn",
+        "Sài Thành nhật báo",
+        "Sông Hồng",
+        "Sông Hương",
+        "Sự Thật",
+        "Tân tiến (hàng ngày)",
+        "Tân văn",
+        "Thanh niên công giáo",
+        "Thanh Nghệ Tĩnh tân văn",
+        "Thời sự",
+        "Thời vụ",
+        "Thực nghiệp dân báo",
+        "Tia Sáng",
+        "Tiền Phong",
+        "Tiểu Thuyết Thứ Bảy",
+        "Tiếng dân",
+        "Tiếng gọi phụ nữ",
+        "Tin mới",
+        "Tràng An báo",
+        "Trung Bắc Tân Văn",
+        "Trung hòa nhật báo",
+        "Trung lập báo",
+        "Tuần lễ",
+        "Tuổi Trẻ",
+        "Tự Do",
+        "Việt Nam Dân Quốc Công Báo (Ra ngày thứ bẩy)",
+        "Vì nước",
+        "Vịt Đực",
+      ];
+      const publications = PUBLICATION_NAMES.map((name, index) => ({
+        id: `p${index + 1}`,
+        name,
+      }));
+      const publicationById = new Map(
+        publications.map((publication) => [publication.id, publication])
+      );
+      const selectedPublications = new Set();
+
       const form = document.getElementById("search-form");
       const queryInput = document.getElementById("query");
+      const nlvResetLink = document.getElementById("nlv-reset");
+      const publicationFilter = document.getElementById("publication-filter");
+      const publicationFilterSummary = document.getElementById(
+        "publication-filter-summary"
+      );
+      const publicationFilterSearch = document.getElementById(
+        "publication-filter-search"
+      );
+      const publicationOptions = document.getElementById("publication-options");
+      const issueYearFilter = document.getElementById("issue-year-filter");
+      const issueYearSummary = document.getElementById("issue-year-summary");
+      const issueYearStart = document.getElementById("issue-year-start");
+      const issueYearEnd = document.getElementById("issue-year-end");
       const statusEl = document.getElementById("status");
       const resultsEl = document.getElementById("results");
       const loadMoreButton = document.getElementById("load-more");
@@ -161,6 +658,153 @@
       let currentQuery = "";
       let currentOffset = 0;
       let loading = false;
+
+      function selectedPublicationIds() {
+        return publications
+          .filter(({ id }) => selectedPublications.has(id))
+          .map(({ id }) => id);
+      }
+
+      function syncSearchUrl() {
+        const params = new URLSearchParams();
+        const ids = selectedPublicationIds();
+        if (currentQuery) params.set("q", currentQuery);
+        if (ids.length) params.set("p", ids.join(","));
+        if (issueYearStart.value) params.set("from", issueYearStart.value);
+        if (issueYearEnd.value) params.set("to", issueYearEnd.value);
+        const base = location.pathname;
+        history.replaceState(
+          null,
+          "",
+          params.size ? `${base}?${params}` : base
+        );
+      }
+
+      function updatePublicationFilter() {
+        const count = selectedPublications.size;
+        publicationFilter.classList.toggle("has-value", count > 0);
+        publicationFilterSummary.textContent = count
+          ? `Publications (${count})`
+          : "Publications";
+        publicationFilter
+          .querySelector("summary")
+          .setAttribute("aria-label", publicationFilterSummary.textContent);
+        publicationOptions.querySelectorAll("button").forEach((option) => {
+          const selected = selectedPublications.has(
+            option.dataset.publicationId
+          );
+          option.classList.toggle("selected", selected);
+          option.setAttribute("aria-pressed", String(selected));
+          option.disabled = !selected && count === publications.length - 1;
+        });
+      }
+
+      function updateIssueYearFilter() {
+        const hasValue = Boolean(issueYearStart.value || issueYearEnd.value);
+        issueYearFilter.classList.toggle("has-value", hasValue);
+        issueYearSummary.textContent = hasValue
+          ? `Between ${issueYearStart.value || MIN_YEAR} to ${
+              issueYearEnd.value || MAX_YEAR
+            }`
+          : "Between";
+      }
+
+      function normalizeIssueYears(changedInput) {
+        const normalize = (input) => {
+          input.value = input.value.replace(/\D/g, "").slice(0, 4);
+          if (input.value.length === 4) {
+            const year = Number(input.value);
+            input.value = String(
+              Math.min(MAX_YEAR, Math.max(MIN_YEAR, year))
+            );
+          }
+        };
+
+        normalize(issueYearStart);
+        normalize(issueYearEnd);
+        if (
+          issueYearStart.value.length === 4 &&
+          issueYearEnd.value.length === 4 &&
+          Number(issueYearEnd.value) < Number(issueYearStart.value)
+        ) {
+          issueYearEnd.value = issueYearStart.value;
+        }
+        if (changedInput) changedInput.setCustomValidity("");
+      }
+
+      for (const { id, name } of publications) {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "publication-option";
+        option.dataset.publicationId = id;
+        option.textContent = name;
+        option.addEventListener("click", () => {
+          selectedPublications.has(id)
+            ? selectedPublications.delete(id)
+            : selectedPublications.add(id);
+          updatePublicationFilter();
+          syncSearchUrl();
+        });
+        publicationOptions.append(option);
+      }
+
+      const sharedSearch = new URLSearchParams(location.search);
+      currentQuery = sharedSearch.get("q")?.trim() || "";
+      queryInput.value = currentQuery;
+      issueYearStart.value = sharedSearch.get("from") || "";
+      issueYearEnd.value = sharedSearch.get("to") || "";
+      normalizeIssueYears();
+      updateIssueYearFilter();
+      for (const id of (sharedSearch.get("p") || "").split(",")) {
+        if (
+          publicationById.has(id) &&
+          selectedPublications.size < publications.length - 1
+        ) {
+          selectedPublications.add(id);
+        }
+      }
+      updatePublicationFilter();
+      syncSearchUrl();
+
+      publicationFilter.addEventListener("toggle", () => {
+        if (publicationFilter.open) {
+          issueYearFilter.open = false;
+          publicationFilterSearch.focus();
+        }
+      });
+
+      issueYearFilter.addEventListener("toggle", () => {
+        if (issueYearFilter.open) {
+          publicationFilter.open = false;
+          issueYearStart.focus();
+        }
+      });
+
+      [issueYearStart, issueYearEnd].forEach((input) =>
+        input.addEventListener("input", () => {
+          normalizeIssueYears(input);
+          updateIssueYearFilter();
+          syncSearchUrl();
+        })
+      );
+
+      document.addEventListener("click", (event) => {
+        if (
+          (publicationFilter.open || issueYearFilter.open) &&
+          !event.target.closest("#publication-filter, #issue-year-filter")
+        ) {
+          publicationFilter.open = issueYearFilter.open = false;
+        }
+      });
+
+      publicationFilterSearch.addEventListener("input", () => {
+        const query = publicationFilterSearch.value.trim().toLocaleLowerCase();
+        publicationOptions.querySelectorAll("button").forEach((option) => {
+          option.hidden = !option.textContent
+            .toLocaleLowerCase()
+            .includes(query);
+        });
+      });
 
       function formatDate(value) {
         if (!value) return "";
@@ -285,11 +929,21 @@
         }
         statusEl.textContent = append ? "Loading..." : "Searching...";
         try {
-          const response = await fetch(
-            `${API_URL}?q=${encodeURIComponent(
-              query
-            )}&limit=${PAGE_SIZE}&offset=${currentOffset}`
+          const params = new URLSearchParams({
+            q: query,
+            limit: String(PAGE_SIZE),
+            offset: String(currentOffset),
+          });
+          if (issueYearStart.value) {
+            params.set("year_from", issueYearStart.value);
+          }
+          if (issueYearEnd.value) {
+            params.set("year_to", issueYearEnd.value);
+          }
+          selectedPublicationIds().forEach((id) =>
+            params.append("publication", publicationById.get(id).name)
           );
+          const response = await fetch(`${API_URL}?${params}`);
           if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);
           }
@@ -305,8 +959,36 @@
         }
       }
 
+      document.addEventListener("click", (event) => {
+        if (event.target.closest("button, a")) {
+          setTimeout(() => document.activeElement?.blur());
+        }
+      });
+
+      nlvResetLink.addEventListener("click", (event) => {
+        event.preventDefault();
+        currentQuery = "";
+        queryInput.value = "";
+        selectedPublications.clear();
+        publicationFilterSearch.value = "";
+        publicationOptions.querySelectorAll("button").forEach((option) => {
+          option.hidden = false;
+        });
+        issueYearStart.value = "";
+        issueYearEnd.value = "";
+        publicationFilter.open = false;
+        issueYearFilter.open = false;
+        updatePublicationFilter();
+        updateIssueYearFilter();
+        clearResults();
+        statusEl.textContent = "";
+        updateLoadMore(false);
+        syncSearchUrl();
+      });
+
       function runSearch() {
         currentQuery = queryInput.value.trim();
+        syncSearchUrl();
         clearResults();
         if (!currentQuery) {
           statusEl.textContent = "";
@@ -324,6 +1006,10 @@
       loadMoreButton.addEventListener("click", () => {
         fetchResults(true);
       });
+
+      if (currentQuery) {
+        fetchResults(false);
+      }
     </script>
   </body>
 </html>
