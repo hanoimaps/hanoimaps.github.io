@@ -348,9 +348,113 @@
         opacity: 0.4;
       }
 
+      .intro {
+        margin: clamp(32px, 7dvh, 72px) auto 0;
+        width: min(100%, 300px);
+      }
+
+      .intro[hidden] {
+        display: none;
+      }
+
+      /* .intro-banner {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: max(200px, calc(100dvh - 330px));
+        margin: 0 auto;
+        border-radius: 16px;
+        object-fit: contain;
+      } */
+
+      .on-this-day-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .on-this-day-title {
+        margin: 0;
+        color: rgb(255 255 255 / 75%);
+        font-family: ui-serif, -apple-system-serif, "New York", Georgia, serif;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.3;
+      }
+
+      .on-this-day-shuffle {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 1px solid rgb(255 255 255 / 28%);
+        border-radius: 999px;
+        background: transparent;
+        color: rgb(255 255 255 / 75%);
+        cursor: pointer;
+        flex: 0 0 34px;
+        transition: border-color 140ms ease, color 140ms ease,
+          background-color 140ms ease;
+      }
+
+      .on-this-day-shuffle:hover,
+      .on-this-day-shuffle:focus-visible,
+      .on-this-day-shuffle:active {
+        border-color: #ffffff;
+        background: rgb(255 255 255 / 10%);
+        color: #ffffff;
+      }
+
+      .on-this-day-shuffle:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      .on-this-day-shuffle svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.9;
+      }
+
+      .on-this-day-status {
+        margin: 0;
+        color: rgb(255 255 255 / 55%);
+        font-size: 13px;
+      }
+
+      .on-this-day-status:empty {
+        display: none;
+      }
+
+      .on-this-day-card .card {
+        margin: 0 !important;
+      }
+
+      .on-this-day-card .card > a:first-child {
+        display: block;
+      }
+
+      .on-this-day-card .thumb {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        object-position: top;
+      }
+
       #status {
         min-height: 20px;
         margin: 0 0 16px;
+      }
+
+      #status:empty {
+        display: none;
       }
 
       #results {
@@ -359,12 +463,22 @@
       }
       @media (max-width: 768px) {
         body {
-          padding: 8px;
+          padding: 16px;
         }
 
         .container {
           max-width: none;
         }
+
+        .intro {
+          margin-top: clamp(24px, 6dvh, 48px);
+          width: min(100%, 280px);
+        }
+
+        /* .intro-banner {
+          max-height: max(180px, calc(100dvh - 300px));
+          border-radius: 16px;
+        } */
 
         #results {
           column-width: auto;
@@ -535,12 +649,36 @@
           </details>
         </div>
       </div>
+      <section class="intro" id="intro" aria-labelledby="on-this-day-title">
+        <!-- <img class="intro-banner" src="/news/thumb.png" alt="NLV Search preview" /> -->
+        <div class="on-this-day-header">
+          <h2 class="on-this-day-title" id="on-this-day-title">On this day</h2>
+          <button
+            class="on-this-day-shuffle"
+            id="on-this-day-shuffle"
+            type="button"
+            aria-label="Show another newspaper from this day"
+            title="Show another newspaper from this day"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 3h5v5" />
+              <path d="M4 20 21 3" />
+              <path d="M21 16v5h-5" />
+              <path d="M15 15l6 6" />
+              <path d="M4 4l5 5" />
+            </svg>
+          </button>
+        </div>
+        <p class="on-this-day-status" id="on-this-day-status"></p>
+        <div class="on-this-day-card" id="on-this-day-card"></div>
+      </section>
       <p id="status"></p>
       <div id="results"></div>
       <button id="load-more" type="button">Load more</button>
     </div>
     <script>
       const API_URL = "https://baochi-tvqg.vercel.app/api/search";
+      // const API_URL = "http://localhost:3000/api/search";
       const PAGE_SIZE = 24;
       const MIN_YEAR = 1890;
       const MAX_YEAR = 2013;
@@ -651,6 +789,10 @@
       const issueYearSummary = document.getElementById("issue-year-summary");
       const issueYearStart = document.getElementById("issue-year-start");
       const issueYearEnd = document.getElementById("issue-year-end");
+      const introEl = document.getElementById("intro");
+      const onThisDayShuffle = document.getElementById("on-this-day-shuffle");
+      const onThisDayStatus = document.getElementById("on-this-day-status");
+      const onThisDayCard = document.getElementById("on-this-day-card");
       const statusEl = document.getElementById("status");
       const resultsEl = document.getElementById("results");
       const loadMoreButton = document.getElementById("load-more");
@@ -658,6 +800,9 @@
       let currentQuery = "";
       let currentOffset = 0;
       let loading = false;
+      let onThisDayPool = [];
+      let onThisDayCurrent = null;
+      let onThisDayLoading = false;
 
       function selectedPublicationIds() {
         return publications
@@ -714,9 +859,7 @@
           input.value = input.value.replace(/\D/g, "").slice(0, 4);
           if (input.value.length === 4) {
             const year = Number(input.value);
-            input.value = String(
-              Math.min(MAX_YEAR, Math.max(MIN_YEAR, year))
-            );
+            input.value = String(Math.min(MAX_YEAR, Math.max(MIN_YEAR, year)));
           }
         };
 
@@ -834,6 +977,121 @@
         }
       }
 
+      function createCard(item, eager = false) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const imageLink = document.createElement("a");
+        imageLink.href = item.image_full_url || item.article_url;
+        imageLink.target = "_blank";
+        imageLink.rel = "noopener";
+
+        const image = document.createElement("img");
+        image.className = "thumb";
+        image.alt = item.title || "News image";
+        image.decoding = "async";
+        image.loading = eager ? "eager" : "lazy";
+        image.fetchPriority = eager ? "high" : "low";
+        image.sizes = item.image_sizes || "(max-width: 768px) 50vw, 240px";
+        if (item.image_srcset) {
+          image.srcset = item.image_srcset;
+        }
+        image.src = item.image_url;
+        imageLink.appendChild(image);
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        const metaLink = document.createElement("a");
+        metaLink.href = item.article_url;
+        metaLink.target = "_blank";
+        metaLink.rel = "noopener";
+        metaLink.textContent = [item.publication_name, formatDate(item.date_id)]
+          .filter(Boolean)
+          .join(" · ");
+        meta.appendChild(metaLink);
+
+        const title = document.createElement("div");
+        title.className = "title";
+        title.textContent = item.title || item.article_url;
+
+        card.appendChild(imageLink);
+        card.appendChild(meta);
+        card.appendChild(title);
+        return card;
+      }
+
+      function todayMmDd() {
+        const now = new Date();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        return `${month}${day}`;
+      }
+
+      function pickNextOnThisDayItem() {
+        if (!onThisDayPool.length) return null;
+        if (onThisDayCurrent) {
+          const differentIdx = onThisDayPool.findIndex(
+            (item) =>
+              item.publication_name !== onThisDayCurrent.publication_name ||
+              (item.date_id || "").slice(0, 4) !==
+                (onThisDayCurrent.date_id || "").slice(0, 4)
+          );
+          if (differentIdx !== -1) {
+            return onThisDayPool.splice(differentIdx, 1)[0];
+          }
+        }
+        return onThisDayPool.shift();
+      }
+
+      async function showNextOnThisDay() {
+        if (onThisDayLoading) return;
+        if (!onThisDayPool.length) {
+          onThisDayLoading = true;
+          onThisDayShuffle.disabled = true;
+          if (!onThisDayCurrent) {
+            onThisDayStatus.textContent = "Loading...";
+          }
+          try {
+            const params = new URLSearchParams({
+              on_this_day: todayMmDd(),
+              limit: "30",
+            });
+            const response = await fetch(`${API_URL}?${params}`, {
+              cache: "no-store",
+            });
+            if (!response.ok) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            const payload = await response.json();
+            const fetched = (payload.results || []).filter(
+              (item) =>
+                !onThisDayCurrent ||
+                item.article_id !== onThisDayCurrent.article_id
+            );
+            onThisDayPool = fetched.length ? fetched : payload.results || [];
+          } catch (error) {
+            if (!onThisDayCurrent) {
+              onThisDayStatus.textContent = "Unable to load.";
+            }
+            return;
+          } finally {
+            onThisDayShuffle.disabled = false;
+            onThisDayLoading = false;
+          }
+        }
+
+        const nextItem = pickNextOnThisDayItem();
+        if (!nextItem) {
+          if (!onThisDayCurrent) {
+            onThisDayStatus.textContent = "No archive found for today.";
+          }
+          return;
+        }
+        onThisDayCurrent = nextItem;
+        onThisDayStatus.textContent = "";
+        onThisDayCard.replaceChildren(createCard(nextItem, true));
+      }
+
       function renderResults(items) {
         if (!items.length && currentOffset === 0) {
           statusEl.textContent = "No results.";
@@ -862,50 +1120,9 @@
         }`;
         const fragment = document.createDocumentFragment();
         freshItems.forEach((item, index) => {
-          const card = document.createElement("article");
-          card.className = "card";
-
-          const imageLink = document.createElement("a");
-          imageLink.href = item.image_full_url || item.article_url;
-          imageLink.target = "_blank";
-          imageLink.rel = "noopener";
-
-          const image = document.createElement("img");
-          image.className = "thumb";
-          image.alt = item.title || "News image";
-          image.decoding = "async";
-          image.loading = index < 8 && currentOffset === 0 ? "eager" : "lazy";
-          image.fetchPriority =
-            index < 8 && currentOffset === 0 ? "high" : "low";
-          image.sizes = item.image_sizes || "(max-width: 768px) 50vw, 240px";
-          if (item.image_srcset) {
-            image.srcset = item.image_srcset;
-          }
-          image.src = item.image_url;
-          imageLink.appendChild(image);
-
-          const meta = document.createElement("div");
-          meta.className = "meta";
-          const metaLink = document.createElement("a");
-          metaLink.href = item.article_url;
-          metaLink.target = "_blank";
-          metaLink.rel = "noopener";
-          metaLink.textContent = [
-            item.publication_name,
-            formatDate(item.date_id),
-          ]
-            .filter(Boolean)
-            .join(" · ");
-          meta.appendChild(metaLink);
-
-          const title = document.createElement("div");
-          title.className = "title";
-          title.textContent = item.title || item.article_url;
-
-          card.appendChild(imageLink);
-          card.appendChild(meta);
-          card.appendChild(title);
-          fragment.appendChild(card);
+          fragment.appendChild(
+            createCard(item, index < 8 && currentOffset === 0)
+          );
         });
         resultsEl.appendChild(fragment);
         currentOffset += items.length;
@@ -916,10 +1133,13 @@
         if (loading) return;
         const query = currentQuery.trim();
         if (!query) {
+          introEl.hidden = false;
+          if (!onThisDayCurrent) showNextOnThisDay();
           statusEl.textContent = "";
           updateLoadMore(false);
           return;
         }
+        introEl.hidden = true;
         loading = true;
         if (append) {
           loadMoreButton.disabled = true;
@@ -981,6 +1201,8 @@
         updatePublicationFilter();
         updateIssueYearFilter();
         clearResults();
+        introEl.hidden = false;
+        if (!onThisDayCurrent) showNextOnThisDay();
         statusEl.textContent = "";
         updateLoadMore(false);
         syncSearchUrl();
@@ -991,12 +1213,18 @@
         syncSearchUrl();
         clearResults();
         if (!currentQuery) {
+          introEl.hidden = false;
+          if (!onThisDayCurrent) showNextOnThisDay();
           statusEl.textContent = "";
           updateLoadMore(false);
           return;
         }
         fetchResults(false);
       }
+
+      onThisDayShuffle.addEventListener("click", () => {
+        showNextOnThisDay();
+      });
 
       form.addEventListener("submit", (event) => {
         event.preventDefault();
@@ -1009,6 +1237,8 @@
 
       if (currentQuery) {
         fetchResults(false);
+      } else {
+        showNextOnThisDay();
       }
     </script>
   </body>
