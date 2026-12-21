@@ -12,8 +12,29 @@
         font-size: 14px;
       }
 
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
       .container {
+        width: 100%;
         max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .search-section {
+        width: min(100%, 680px);
+        margin: 0 auto;
+        padding: 32px;
+      }
+
+      .results-section {
+        padding: 0 32px 24px;
       }
 
       a {
@@ -424,7 +445,7 @@
       }
 
       .on-this-day-status {
-        margin: 0;
+        margin: 0 0 8px;
         color: rgb(255 255 255 / 55%);
         font-size: 13px;
       }
@@ -448,6 +469,22 @@
         object-position: top;
       }
 
+      .skeleton-thumb {
+        height: 220px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .skeleton-line {
+        height: 12px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .skeleton-line + .skeleton-line {
+        width: 65%;
+        margin-top: 8px;
+      }
+
       #status {
         min-height: 20px;
         margin: 0 0 16px;
@@ -458,16 +495,16 @@
       }
 
       #results {
-        column-width: 240px;
+        column-count: 4;
         column-gap: 12px;
       }
       @media (max-width: 768px) {
-        body {
+        .search-section {
           padding: 16px;
         }
 
-        .container {
-          max-width: none;
+        .results-section {
+          padding: 0 8px 16px;
         }
 
         .intro {
@@ -481,43 +518,68 @@
         } */
 
         #results {
-          column-width: auto;
           column-count: 2;
-          column-gap: 4px;
+          column-gap: 12px;
         }
 
         .card {
-          margin: 0 0 3px !important;
-          padding: 4px !important;
+          margin: 0 0 6px !important;
+        }
+
+        #results .card-body {
+          padding: 8px 10px 10px;
         }
       }
 
       .card {
         break-inside: avoid;
         margin: 0 0 12px;
-        padding: 8px;
-        border-radius: 4px;
+        padding: 0;
+        border-radius: 6px;
+        overflow: hidden;
         background: rgba(255, 255, 255, 0.06);
+      }
+
+      .card > a:first-child {
+        display: block;
+        width: 100%;
       }
 
       .thumb {
         display: block;
         width: 100%;
         height: auto;
-        border-radius: 4px;
+        border-radius: 0;
         background: rgba(255, 255, 255, 0.04);
       }
 
+      .card-body {
+        padding: 10px 12px 12px;
+      }
+
       .meta {
+        margin-bottom: 6px;
         font-size: 16px;
-        padding: 2px;
+        line-height: 1.3;
+      }
+
+      .meta a {
+        font-family: ui-serif, -apple-system-serif, "New York", Georgia, serif;
+        font-size: 16px;
+        line-height: 1.3;
+        color: #ffffff;
+        transition: opacity 140ms ease;
+      }
+
+      .meta a:hover,
+      .meta a:focus-visible {
+        opacity: 0.78;
       }
 
       .title {
         font-size: 13px !important;
         line-height: 1.45;
-        opacity: 0.75;
-        padding: 2px;
+        color: rgb(255 255 255 / 72%);
       }
 
       #load-more {
@@ -552,101 +614,103 @@
   </head>
   <body>
     <div class="container">
-      <a class="home-link" href="/">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M10 12 6 8l4-4"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Home
-      </a>
-      <h1>
-        <a class="nlv-word nlv-word-link" id="nlv-reset" href="/news/">NLV</a>
-        Search
-      </h1>
-      <p class="caption">
-        Browse
-        <a href="http://baochi.nlv.gov.vn" target="_blank" rel="noopener"
-          >baochi.nlv.gov.vn</a
-        >
-        like Pinterest
-      </p>
-      <div class="search-controls">
-        <form id="search-form" role="search">
-          <input
-            id="query"
-            type="text"
-            placeholder="Search keywords..."
-            aria-label="Search NLV"
-            autocomplete="off"
-          />
-          <button class="search-submit" type="submit" aria-label="Search">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="11" cy="11" r="7" />
-              <path d="m20 20-4-4" />
-            </svg>
-          </button>
-        </form>
-        <div class="search-filters">
-          <details class="publication-filter" id="publication-filter">
-            <summary aria-label="Filter publications">
-              <span id="publication-filter-summary">Publications</span>
-            </summary>
-            <div class="publication-filter-menu">
-              <input
-                class="publication-filter-search"
-                id="publication-filter-search"
-                type="search"
-                placeholder="Find a publication..."
-                aria-label="Find a publication"
-              />
-              <div
-                class="publication-options"
-                id="publication-options"
-                aria-label="Filter by publication"
-              ></div>
-            </div>
-          </details>
-          <details class="issue-year-filter" id="issue-year-filter">
-            <summary aria-label="Filter by issue year">
-              <span id="issue-year-summary">Between</span>
-            </summary>
-            <div class="issue-year-filter-menu">
-              <div class="issue-year-range">
+      <div class="search-section">
+        <a class="home-link" href="/">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 12 6 8l4-4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          Home
+        </a>
+        <h1>
+          <a class="nlv-word nlv-word-link" id="nlv-reset" href="/news/">NLV</a>
+          Search
+        </h1>
+        <p class="caption">
+          Browse
+          <a href="http://baochi.nlv.gov.vn" target="_blank" rel="noopener"
+            >baochi.nlv.gov.vn</a
+          >
+          like Pinterest
+        </p>
+        <div class="search-controls">
+          <form id="search-form" role="search">
+            <input
+              id="query"
+              type="text"
+              placeholder="Search keywords..."
+              aria-label="Search NLV"
+              autocomplete="off"
+            />
+            <button class="search-submit" type="submit" aria-label="Search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+            </button>
+          </form>
+          <div class="search-filters">
+            <details class="publication-filter" id="publication-filter">
+              <summary aria-label="Filter publications">
+                <span id="publication-filter-summary">Publications</span>
+              </summary>
+              <div class="publication-filter-menu">
                 <input
-                  id="issue-year-start"
-                  type="number"
-                  min="1890"
-                  max="2013"
-                  maxlength="4"
-                  inputmode="numeric"
-                  placeholder="1890"
-                  aria-label="Start year"
+                  class="publication-filter-search"
+                  id="publication-filter-search"
+                  type="search"
+                  placeholder="Find a publication..."
+                  aria-label="Find a publication"
                 />
-                <span>to</span>
-                <input
-                  id="issue-year-end"
-                  type="number"
-                  min="1890"
-                  max="2013"
-                  maxlength="4"
-                  inputmode="numeric"
-                  placeholder="2013"
-                  aria-label="End year"
-                />
+                <div
+                  class="publication-options"
+                  id="publication-options"
+                  aria-label="Filter by publication"
+                ></div>
               </div>
-            </div>
-          </details>
+            </details>
+            <details class="issue-year-filter" id="issue-year-filter">
+              <summary aria-label="Filter by issue year">
+                <span id="issue-year-summary">Between</span>
+              </summary>
+              <div class="issue-year-filter-menu">
+                <div class="issue-year-range">
+                  <input
+                    id="issue-year-start"
+                    type="number"
+                    min="1890"
+                    max="2013"
+                    maxlength="4"
+                    inputmode="numeric"
+                    placeholder="1890"
+                    aria-label="Start year"
+                  />
+                  <span>to</span>
+                  <input
+                    id="issue-year-end"
+                    type="number"
+                    min="1890"
+                    max="2013"
+                    maxlength="4"
+                    inputmode="numeric"
+                    placeholder="2013"
+                    aria-label="End year"
+                  />
+                </div>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
       <section class="intro" id="intro" aria-labelledby="on-this-day-title">
@@ -672,9 +736,11 @@
         <p class="on-this-day-status" id="on-this-day-status"></p>
         <div class="on-this-day-card" id="on-this-day-card"></div>
       </section>
-      <p id="status"></p>
-      <div id="results"></div>
-      <button id="load-more" type="button">Load more</button>
+      <div class="results-section">
+        <p id="status"></p>
+        <div id="results"></div>
+        <button id="load-more" type="button">Load more</button>
+      </div>
     </div>
     <script>
       const API_URL = "https://baochi-tvqg.vercel.app/api/search";
@@ -999,6 +1065,9 @@
         image.src = item.image_url;
         imageLink.appendChild(image);
 
+        const body = document.createElement("div");
+        body.className = "card-body";
+
         const meta = document.createElement("div");
         meta.className = "meta";
         const metaLink = document.createElement("a");
@@ -1014,9 +1083,10 @@
         title.className = "title";
         title.textContent = item.title || item.article_url;
 
+        body.appendChild(meta);
+        body.appendChild(title);
         card.appendChild(imageLink);
-        card.appendChild(meta);
-        card.appendChild(title);
+        card.appendChild(body);
         return card;
       }
 
@@ -1043,6 +1113,32 @@
         return onThisDayPool.shift();
       }
 
+      function createOnThisDaySkeleton() {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.setAttribute("aria-hidden", "true");
+        const thumb = document.createElement("div");
+        thumb.className = "skeleton-thumb";
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const line1 = document.createElement("div");
+        line1.className = "skeleton-line";
+        const line2 = document.createElement("div");
+        line2.className = "skeleton-line";
+        body.append(line1, line2);
+        card.append(thumb, body);
+        return card;
+      }
+
+      function preloadNextOnThisDayImage() {
+        const nextItem = onThisDayPool[0];
+        if (!nextItem) return;
+        const img = new Image();
+        if (nextItem.image_sizes) img.sizes = nextItem.image_sizes;
+        if (nextItem.image_srcset) img.srcset = nextItem.image_srcset;
+        img.src = nextItem.image_url;
+      }
+
       async function showNextOnThisDay() {
         if (onThisDayLoading) return;
         if (!onThisDayPool.length) {
@@ -1050,15 +1146,14 @@
           onThisDayShuffle.disabled = true;
           if (!onThisDayCurrent) {
             onThisDayStatus.textContent = "Loading...";
+            onThisDayCard.replaceChildren(createOnThisDaySkeleton());
           }
           try {
             const params = new URLSearchParams({
               on_this_day: todayMmDd(),
-              limit: "30",
+              limit: "15",
             });
-            const response = await fetch(`${API_URL}?${params}`, {
-              cache: "no-store",
-            });
+            const response = await fetch(`${API_URL}?${params}`);
             if (!response.ok) {
               throw new Error(`HTTP ${response.status}`);
             }
@@ -1072,6 +1167,7 @@
           } catch (error) {
             if (!onThisDayCurrent) {
               onThisDayStatus.textContent = "Unable to load.";
+              onThisDayCard.replaceChildren();
             }
             return;
           } finally {
@@ -1084,12 +1180,14 @@
         if (!nextItem) {
           if (!onThisDayCurrent) {
             onThisDayStatus.textContent = "No archive found for today.";
+            onThisDayCard.replaceChildren();
           }
           return;
         }
         onThisDayCurrent = nextItem;
         onThisDayStatus.textContent = "";
         onThisDayCard.replaceChildren(createCard(nextItem, true));
+        preloadNextOnThisDayImage();
       }
 
       function renderResults(items) {
