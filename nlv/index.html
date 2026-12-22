@@ -17,17 +17,26 @@
       content="Search and browse digitized Vietnamese newspapers from the National Library of Vietnam by keyword, publication, and year."
     />
     <meta property="og:url" content="https://hanoimaps.github.io/nlv/" />
-    <meta property="og:image" content="https://hanoimaps.github.io/nlv/og-nlv.png" />
+    <meta
+      property="og:image"
+      content="https://hanoimaps.github.io/nlv/og-nlv.png"
+    />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="NLV Search newspaper archive preview" />
+    <meta
+      property="og:image:alt"
+      content="NLV Search newspaper archive preview"
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="NLV Search | Hanoi Maps" />
     <meta
       name="twitter:description"
       content="Search and browse digitized Vietnamese newspapers from the National Library of Vietnam by keyword, publication, and year."
     />
-    <meta name="twitter:image" content="https://hanoimaps.github.io/nlv/og-nlv.png" />
+    <meta
+      name="twitter:image"
+      content="https://hanoimaps.github.io/nlv/og-nlv.png"
+    />
     <link rel="preconnect" href="https://baochi-tvqg.vercel.app" />
     <link rel="stylesheet" href="/info/info.css" />
     <style>
@@ -35,7 +44,9 @@
         font-size: 14px;
       }
 
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -259,6 +270,26 @@
       .issue-year-filter-menu {
         width: 220px;
         padding: 12px;
+      }
+
+      .text-length-options {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        white-space: nowrap;
+      }
+
+      .text-length-options label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: rgb(255 255 255 / 75%);
+        cursor: pointer;
+      }
+
+      .text-length-options input {
+        margin: 0;
+        accent-color: #5eafff;
       }
 
       .issue-year-range {
@@ -711,7 +742,13 @@
                     placeholder="Find a publication..."
                     aria-label="Find a publication"
                   />
-                  <button class="publication-reset" id="publication-reset" type="button">Reset</button>
+                  <button
+                    class="publication-reset"
+                    id="publication-reset"
+                    type="button"
+                  >
+                    Reset
+                  </button>
                 </div>
                 <div
                   class="publication-options"
@@ -748,6 +785,29 @@
                     aria-label="End year"
                   />
                 </div>
+              </div>
+            </details>
+            <details class="issue-year-filter" id="text-length-filter">
+              <summary>
+                <span id="text-length-summary">Text length</span>
+              </summary>
+              <div class="issue-year-filter-menu text-length-options">
+                <label
+                  ><input type="radio" name="text-length" value="all" checked />
+                  All lengths</label
+                >
+                <label
+                  ><input type="radio" name="text-length" value="short" /> 1-50
+                  characters</label
+                >
+                <label
+                  ><input type="radio" name="text-length" value="medium" />
+                  51-1000 characters</label
+                >
+                <label
+                  ><input type="radio" name="text-length" value="long" /> 1001+
+                  characters</label
+                >
               </div>
             </details>
           </div>
@@ -892,6 +952,11 @@
       );
       const publicationOptions = document.getElementById("publication-options");
       const issueYearFilter = document.getElementById("issue-year-filter");
+      const textLengthFilter = document.getElementById("text-length-filter");
+      const textLengthOptions = document.querySelectorAll(
+        'input[name="text-length"]'
+      );
+      let textLength = "all";
       const issueYearSummary = document.getElementById("issue-year-summary");
       const issueYearStart = document.getElementById("issue-year-start");
       const issueYearEnd = document.getElementById("issue-year-end");
@@ -923,6 +988,7 @@
         if (ids.length) params.set("p", ids.join(","));
         if (issueYearStart.value) params.set("from", issueYearStart.value);
         if (issueYearEnd.value) params.set("to", issueYearEnd.value);
+        if (textLength !== "all") params.set("length", textLength);
         const base = location.pathname;
         history.replaceState(
           null,
@@ -998,6 +1064,32 @@
       }
 
       const sharedSearch = new URLSearchParams(location.search);
+      textLength = ["short", "medium", "long"].includes(
+        sharedSearch.get("length")
+      )
+        ? sharedSearch.get("length")
+        : "all";
+      textLengthOptions.forEach((option) => {
+        option.checked = option.value === textLength;
+      });
+      function updateTextLength() {
+        textLengthFilter.classList.toggle("has-value", textLength !== "all");
+        document.getElementById("text-length-summary").textContent =
+          textLength === "all" ? "Text length" : `Text length: ${textLength}`;
+      }
+      updateTextLength();
+      textLengthOptions.forEach((option) =>
+        option.addEventListener("change", () => {
+          textLength = option.value;
+          updateTextLength();
+          syncSearchUrl();
+          textLengthFilter.open = false;
+        })
+      );
+      textLengthFilter.addEventListener("toggle", () => {
+        if (textLengthFilter.open)
+          publicationFilter.open = issueYearFilter.open = false;
+      });
       currentQuery = sharedSearch.get("q")?.trim() || "";
       queryInput.value = currentQuery;
       issueYearStart.value = sharedSearch.get("from") || "";
@@ -1017,6 +1109,7 @@
 
       publicationFilter.addEventListener("toggle", () => {
         if (publicationFilter.open) {
+          textLengthFilter.open = false;
           issueYearFilter.open = false;
           publicationFilterSearch.focus();
         }
@@ -1024,6 +1117,7 @@
 
       issueYearFilter.addEventListener("toggle", () => {
         if (issueYearFilter.open) {
+          textLengthFilter.open = false;
           publicationFilter.open = false;
           issueYearStart.focus();
         }
@@ -1039,10 +1133,17 @@
 
       document.addEventListener("click", (event) => {
         if (
-          (publicationFilter.open || issueYearFilter.open) &&
-          !event.target.closest("#publication-filter, #issue-year-filter")
+          (publicationFilter.open ||
+            issueYearFilter.open ||
+            textLengthFilter.open) &&
+          !event.target.closest(
+            "#publication-filter, #issue-year-filter, #text-length-filter"
+          )
         ) {
-          publicationFilter.open = issueYearFilter.open = false;
+          publicationFilter.open =
+            issueYearFilter.open =
+            textLengthFilter.open =
+              false;
         }
       });
 
@@ -1055,11 +1156,13 @@
         });
       });
 
-      document.getElementById("publication-reset").addEventListener("click", () => {
-        selectedPublications.clear();
-        updatePublicationFilter();
-        syncSearchUrl();
-      });
+      document
+        .getElementById("publication-reset")
+        .addEventListener("click", () => {
+          selectedPublications.clear();
+          updatePublicationFilter();
+          syncSearchUrl();
+        });
 
       function formatDate(value) {
         if (!value) return "";
@@ -1298,6 +1401,7 @@
             limit: String(PAGE_SIZE),
             offset: String(currentOffset),
           });
+          if (textLength !== "all") params.set("text_length", textLength);
           if (issueYearStart.value) {
             params.set("year_from", issueYearStart.value);
           }
@@ -1334,6 +1438,12 @@
         currentQuery = "";
         queryInput.value = "";
         selectedPublications.clear();
+        textLength = "all";
+        textLengthOptions.forEach((option) => {
+          option.checked = option.value === "all";
+        });
+        textLengthFilter.open = false;
+        updateTextLength();
         publicationFilterSearch.value = "";
         publicationOptions.querySelectorAll("button").forEach((option) => {
           option.hidden = false;
