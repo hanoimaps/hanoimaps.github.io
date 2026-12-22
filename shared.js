@@ -171,7 +171,7 @@ export function addCompassControl(map, position = "top-left") {
 export function createSiteNavPanel(activeKey = "maps") {
   const items = [
     { key: "maps", href: "/", label: "Maps" },
-    { key: "news", href: "/news/", label: "News" },
+    { key: "nlv", href: "/nlv/", label: "NLV" },
     { key: "villas", href: "/villas/", label: "Villas" },
     { key: "events", href: "/events/", label: "Events" },
   ];
