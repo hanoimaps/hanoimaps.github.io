@@ -211,13 +211,8 @@
       .search-filters summary:active,
       .search-filters details[open] summary,
       .search-filters details.has-value summary {
-        border-color: rgb(255 255 255 / 68%);
         background: rgb(255 255 255 / 10%);
         color: #ffffff;
-      }
-
-      .search-filters details[open] summary {
-        border-color: #ffffff;
       }
 
       .publication-filter-menu,
@@ -256,10 +251,10 @@
       .issue-year-range input {
         width: 72px;
         padding: 6px 8px;
-        border: 1px solid rgb(255 255 255 / 42%);
+        border: 0;
         border-radius: 8px;
         outline: 0;
-        background: transparent;
+        background: rgb(255 255 255 / 8%);
         color: #ffffff;
         font: inherit;
         font-size: 13px;
@@ -272,23 +267,27 @@
         color: rgb(255 255 255 / 55%);
       }
 
-      .issue-year-range input:focus {
-        border-color: #ffffff;
-      }
-
       .issue-year-range input::-webkit-inner-spin-button,
       .issue-year-range input::-webkit-outer-spin-button {
         margin: 0;
         -webkit-appearance: none;
       }
 
+      .publication-filter-tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
       .publication-filter-search {
-        width: 100%;
+        flex: 1;
+        min-width: 0;
+        width: 0;
         padding: 6px 9px;
-        border: 1px solid rgb(255 255 255 / 42%);
-        border-radius: 999px;
+        border: 0;
+        border-radius: 8px;
         outline: 0;
-        background: transparent;
+        background: rgb(255 255 255 / 8%);
         color: #ffffff;
         font: inherit;
         font-size: 13px;
@@ -300,8 +299,21 @@
         color: rgb(255 255 255 / 55%);
       }
 
-      .publication-filter-search:focus {
-        border-color: #ffffff;
+      .publication-reset {
+        padding: 4px 2px;
+        border: 0;
+        background: transparent;
+        color: rgb(255 255 255 / 68%);
+        font: inherit;
+        font-size: 13px;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        cursor: pointer;
+      }
+
+      .publication-reset:hover,
+      .publication-reset:focus-visible {
+        color: #ffffff;
       }
 
       .publication-filter-search::-webkit-search-cancel-button {
@@ -486,8 +498,10 @@
       }
 
       #status {
+        width: min(100%, 680px);
+        margin: 0 auto 16px;
+        padding: 0 32px;
         min-height: 20px;
-        margin: 0 0 16px;
       }
 
       #status:empty {
@@ -504,7 +518,11 @@
         }
 
         .results-section {
-          padding: 0 8px 16px;
+          padding: 0 12px 16px;
+        }
+
+        #status {
+          padding: 0 16px;
         }
 
         .intro {
@@ -520,10 +538,6 @@
         #results {
           column-count: 2;
           column-gap: 12px;
-        }
-
-        .card {
-          margin: 0 0 6px !important;
         }
 
         #results .card-body {
@@ -666,13 +680,16 @@
                 <span id="publication-filter-summary">Publications</span>
               </summary>
               <div class="publication-filter-menu">
-                <input
-                  class="publication-filter-search"
-                  id="publication-filter-search"
-                  type="search"
-                  placeholder="Find a publication..."
-                  aria-label="Find a publication"
-                />
+                <div class="publication-filter-tools">
+                  <input
+                    class="publication-filter-search"
+                    id="publication-filter-search"
+                    type="search"
+                    placeholder="Find a publication..."
+                    aria-label="Find a publication"
+                  />
+                  <button class="publication-reset" id="publication-reset" type="button">Reset</button>
+                </div>
                 <div
                   class="publication-options"
                   id="publication-options"
@@ -736,8 +753,8 @@
         <p class="on-this-day-status" id="on-this-day-status"></p>
         <div class="on-this-day-card" id="on-this-day-card"></div>
       </section>
+      <p id="status"></p>
       <div class="results-section">
-        <p id="status"></p>
         <div id="results"></div>
         <button id="load-more" type="button">Load more</button>
       </div>
@@ -1013,6 +1030,12 @@
             .toLocaleLowerCase()
             .includes(query);
         });
+      });
+
+      document.getElementById("publication-reset").addEventListener("click", () => {
+        selectedPublications.clear();
+        updatePublicationFilter();
+        syncSearchUrl();
       });
 
       function formatDate(value) {
