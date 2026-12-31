@@ -51,11 +51,15 @@
       }
 
       body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
         margin: 0;
         padding: 0;
       }
 
       .container {
+        flex: 1 0 auto;
         width: 100%;
         max-width: 1080px;
         margin: 0 auto;
@@ -109,6 +113,28 @@
 
       .caption a:hover,
       .caption a:focus-visible {
+        color: #ffffff;
+      }
+
+      .footer {
+        margin-top: auto;
+        padding: 64px 32px 24px;
+        color: rgb(255 255 255 / 68%);
+        font-size: 12px;
+        line-height: 1.45;
+        text-align: center;
+      }
+
+      .footer a {
+        display: inline;
+        font-size: inherit;
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .footer a:hover,
+      .footer a:focus-visible {
         color: #ffffff;
       }
 
@@ -775,7 +801,7 @@
         cursor: default;
       }
     </style>
-    <script src="https://www.paypal.com/sdk/js?client-id=BAAL-0ueOoXPbAZGxvT_Z0kmEoXI4PYr3bMxStnBSDQgRc3vBzNtvB8vFnuDpMgYF3Km4QW_9ICjYhztqY&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+    <!-- <script src="https://www.paypal.com/sdk/js?client-id=BAAL-0ueOoXPbAZGxvT_Z0kmEoXI4PYr3bMxStnBSDQgRc3vBzNtvB8vFnuDpMgYF3Km4QW_9ICjYhztqY&components=hosted-buttons&disable-funding=venmo&currency=USD"></script> -->
   </head>
   <body>
     <div class="container">
@@ -950,7 +976,7 @@
             <p id="about-description"></p>
           </div>
         </section>
-        <div class="support">
+        <!-- <div class="support">
           <div id="paypal-container-SMHQNJ2NC62HU"></div>
           <script>
             paypal
@@ -959,7 +985,7 @@
               })
               .render("#paypal-container-SMHQNJ2NC62HU");
           </script>
-        </div>
+        </div> -->
       </div>
       <p id="status"></p>
       <div class="results-section">
@@ -967,6 +993,15 @@
         <button id="load-more" type="button">Load more</button>
       </div>
     </div>
+    <footer class="footer">
+      Made by
+      <a
+        href="https://www.threads.com/@tomeyinhanoi"
+        target="_blank"
+        rel="noopener noreferrer"
+        >@tomeyinhanoi</a
+      >
+    </footer>
     <script>
       const API_URL = "https://baochi-tvqg.vercel.app/api/search";
       // const API_URL = "http://localhost:3000/api/search";
