@@ -437,7 +437,87 @@
 
       .intro {
         margin: clamp(32px, 7dvh, 72px) auto 0;
-        width: min(100%, 300px);
+        width: min(100%, 680px);
+        padding: 0 32px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 32px;
+      }
+
+      .support {
+        flex: 0 0 auto;
+        width: 100%;
+      }
+
+      .intro > section {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .about-heading {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 34px;
+        margin: 0 0 10px;
+        color: rgb(255 255 255 / 75%);
+        font: 400 16px/1.3 ui-serif, "New York", Georgia, serif;
+      }
+
+      .about-select {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .about-select select {
+        appearance: none;
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        padding: 0 17px 0 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        text-overflow: ellipsis;
+      }
+
+      .about-select select:focus,
+      .about-select select:focus-visible {
+        outline: none;
+      }
+
+      .about-select::after {
+        position: absolute;
+        right: 4px;
+        width: 6px;
+        height: 6px;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+        content: "";
+        pointer-events: none;
+      }
+
+      .about-select option {
+        color: #fff;
+        background: #262626;
+      }
+
+      .about-card {
+        padding: 14px;
+        border-radius: 8px;
+        background: rgb(255 255 255 / 8%);
+        color: rgb(255 255 255 / 90%);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .about-card p {
+        margin: 0;
       }
 
       .intro[hidden] {
@@ -581,7 +661,9 @@
 
         .intro {
           margin-top: clamp(24px, 6dvh, 48px);
-          width: min(100%, 280px);
+          padding: 0 16px;
+          flex-direction: column;
+          align-items: stretch;
         }
 
         /* .intro-banner {
@@ -609,8 +691,22 @@
       }
 
       .card > a:first-child {
+        position: relative;
         display: block;
         width: 100%;
+      }
+
+      .highlight-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .highlight-box {
+        position: absolute;
+        background: rgb(255 255 119 / 50%);
+        border-radius: 1px;
+        pointer-events: none;
       }
 
       .thumb {
@@ -679,6 +775,7 @@
         cursor: default;
       }
     </style>
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAL-0ueOoXPbAZGxvT_Z0kmEoXI4PYr3bMxStnBSDQgRc3vBzNtvB8vFnuDpMgYF3Km4QW_9ICjYhztqY&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
   </head>
   <body>
     <div class="container">
@@ -813,29 +910,57 @@
           </div>
         </div>
       </div>
-      <section class="intro" id="intro" aria-labelledby="on-this-day-title">
-        <!-- <img class="intro-banner" src="/nlv/thumb.png" alt="NLV Search preview" /> -->
-        <div class="on-this-day-header">
-          <h2 class="on-this-day-title" id="on-this-day-title">On this day</h2>
-          <button
-            class="on-this-day-shuffle"
-            id="on-this-day-shuffle"
-            type="button"
-            aria-label="Show another newspaper from this day"
-            title="Show another newspaper from this day"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 3h5v5" />
-              <path d="M4 20 21 3" />
-              <path d="M21 16v5h-5" />
-              <path d="M15 15l6 6" />
-              <path d="M4 4l5 5" />
-            </svg>
-          </button>
+      <div class="intro" id="intro">
+        <section aria-labelledby="on-this-day-title">
+          <!-- <img class="intro-banner" src="/nlv/thumb.png" alt="NLV Search preview" /> -->
+          <div class="on-this-day-header">
+            <h2 class="on-this-day-title" id="on-this-day-title">
+              On this day
+            </h2>
+            <button
+              class="on-this-day-shuffle"
+              id="on-this-day-shuffle"
+              type="button"
+              aria-label="Show another newspaper from this day"
+              title="Show another newspaper from this day"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M4 20 21 3" />
+                <path d="M21 16v5h-5" />
+                <path d="M15 15l6 6" />
+                <path d="M4 4l5 5" />
+              </svg>
+            </button>
+          </div>
+          <p class="on-this-day-status" id="on-this-day-status"></p>
+          <div class="on-this-day-card" id="on-this-day-card"></div>
+        </section>
+        <section aria-labelledby="about-title">
+          <h2 class="about-heading" id="about-title">
+            About
+            <span class="about-select">
+              <select
+                id="about-publication"
+                aria-label="Choose a publication"
+              ></select>
+            </span>
+          </h2>
+          <div class="about-card" aria-live="polite">
+            <p id="about-description"></p>
+          </div>
+        </section>
+        <div class="support">
+          <div id="paypal-container-SMHQNJ2NC62HU"></div>
+          <script>
+            paypal
+              .HostedButtons({
+                hostedButtonId: "SMHQNJ2NC62HU",
+              })
+              .render("#paypal-container-SMHQNJ2NC62HU");
+          </script>
         </div>
-        <p class="on-this-day-status" id="on-this-day-status"></p>
-        <div class="on-this-day-card" id="on-this-day-card"></div>
-      </section>
+      </div>
       <p id="status"></p>
       <div class="results-section">
         <div id="results"></div>
@@ -845,92 +970,173 @@
     <script>
       const API_URL = "https://baochi-tvqg.vercel.app/api/search";
       // const API_URL = "http://localhost:3000/api/search";
+      const HIGHLIGHT_URL = API_URL.replace(/\/search$/, "/highlight");
       const PAGE_SIZE = 24;
       const MIN_YEAR = 1890;
       const MAX_YEAR = 2013;
-      const PUBLICATION_NAMES = [
-        "An Hà nhựt báo",
-        "Ánh sáng",
-        "Cậu Ấm",
-        "Công luận báo",
-        "Cờ giải phóng",
-        "Cười",
-        "Cứu Quốc",
-        "Dân báo",
-        "Dân luận",
-        "Dân mới (Sài Gòn)",
-        "Dân quốc",
-        "Dân thanh",
-        "Duy Tân",
-        "Điễn tín",
-        "Đoàn Kết",
-        "Đông Dương tuần báo",
-        "Đông Dương Tạp chí",
-        "Đông Pháp thời báo",
-        "Đông Pháp",
-        "Đông Phương",
-        "Đông Thịnh",
-        "Đồng Thanh",
-        "Độc Lập",
-        "Gia Định báo",
-        "Hà Nội Mới",
-        "Hà Thành ngọ báo",
-        "Journal officiel de l'Indochine Française",
-        "Khoa Học",
-        "Kiến quốc",
-        "Lao Động (1945-1953)",
-        "Lao Động (1954-)",
-        "Loa",
-        "Lục Tỉnh Tân Văn",
-        "Mặt trận kinh tế",
-        "Nam Cường",
-        "Nam Kỳ tuần báo",
-        "Ngày mới",
-        "Ngày Nay",
-        "Nhà giáo",
-        "Nhân Dân",
-        "Nhật Tân",
-        "Nông Công thương (Nhật báo)",
-        "Nước Nam",
-        "Phong Hóa",
-        "Phóng sự",
-        "Phú Thọ công thương",
-        "Phụ Nữ Tân Văn",
-        "Quân Đội Nhân Dân",
-        "Quốc Hội",
-        "Quyết chiến",
-        "Quyết thắng",
-        "Sao mai",
-        "Sài Gòn Giải phóng",
-        "Sài Gòn",
-        "Sài Thành nhật báo",
-        "Sông Hồng",
-        "Sông Hương",
-        "Sự Thật",
-        "Tân tiến (hàng ngày)",
-        "Tân văn",
-        "Thanh niên công giáo",
-        "Thanh Nghệ Tĩnh tân văn",
-        "Thời sự",
-        "Thời vụ",
-        "Thực nghiệp dân báo",
-        "Tia Sáng",
-        "Tiền Phong",
-        "Tiểu Thuyết Thứ Bảy",
-        "Tiếng dân",
-        "Tiếng gọi phụ nữ",
-        "Tin mới",
-        "Tràng An báo",
-        "Trung Bắc Tân Văn",
-        "Trung hòa nhật báo",
-        "Trung lập báo",
-        "Tuần lễ",
-        "Tuổi Trẻ",
-        "Tự Do",
-        "Việt Nam Dân Quốc Công Báo (Ra ngày thứ bẩy)",
-        "Vì nước",
-        "Vịt Đực",
-      ];
+      const PUB_INFO = {
+        "An Hà nhựt báo":
+          "Founded in Cần Thơ around 1912 by French lawyer Gallois-Monbrun, this regional quốc ngữ newspaper served the Hà Tiên–An Giang–Cần Thơ area and was later known as An Hà báo. It is often identified as an early provincial newspaper outside the major press centres of Saigon and Hanoi.",
+        "Ánh sáng":
+          "The title is preserved in the National Library of Vietnam’s historical press collection, but the catalogue-level evidence available does not securely establish its founding date, editor, or full run. Its title alone is not enough to identify it with similarly named later publications.",
+        "Cậu Ấm":
+          "A periodical title represented in the National Library of Vietnam’s historical press holdings; the surviving catalogue information does not yet establish a reliable founder, publication span, or editorial programme. The name suggests a social or entertainment register, but that interpretation should not be treated as confirmed without issue-level evidence.",
+        "Công luận báo":
+          "A Saigon Vietnamese-language edition associated with the French-language L’Opinion, first appearing in the mid-1910s and published during the colonial period; it represented a pro-colonial or settler-interest press current rather than an independent Vietnamese nationalist paper. Its bilingual publishing context makes it useful for studying how French commercial and political interests addressed Vietnamese readers.",
+        "Cờ giải phóng":
+          "Founded on 10 October 1942 as the central organ of the Indochinese Communist Party, it circulated clandestinely and continued through the August Revolution before its final issue on 18 November 1945. The National Museum of Vietnamese History records 33 issues; it campaigned for independence, resistance, and support for the new Democratic Republic.",
+        Cười: "A satirical weekly associated with Huế in 1936, promoted by Lê Thành Tuyển and Trần Thanh Mại and featuring literary contributors including Phan Văn Dật. Its short-lived humour and caricature format places it among the interwar central-Vietnamese experiments in satirical journalism.",
+        "Cứu Quốc":
+          "Launched on 25 January 1942 as the newspaper of the Việt Minh General Headquarters, initially under Trường Chinh’s direction, it became a major public voice of the resistance and the Democratic Republic. It was notable for its broad circulation and for articles by Hồ Chí Minh, including the long-running “Chuyện gần xa” column under the pen name Đ.X.",
+        "Dân báo":
+          "Several colonial-era newspapers used this common title, so the National Library catalogue heading alone does not identify one unique publication or founder. One documented Hanoi paper appeared in 1927 and ended after 16 issues; other Saigon records require issue-level identification before their histories can safely be combined.",
+        "Dân luận":
+          "The National Library of Vietnam preserves a periodical under this title, but currently available catalogue evidence does not securely identify its founder, dates, or precise political orientation. It should not be conflated with other Vietnamese papers whose titles also contain “Dân” or “luận.”",
+        "Dân mới (Sài Gòn)":
+          "A Saigon newspaper title recorded in the National Library of Vietnam’s press holdings; the accessible catalogue record does not yet establish a verified founder, exact publication span, or distinctive editorial position. Its “Sài Gòn” qualifier is important because other publications used the same or similar title.",
+        "Dân quốc":
+          "A Vietnamese press title in the National Library of Vietnam collection, but the catalogue listing alone does not provide enough evidence to assign a founder, dates, or a specific nationalist organisation. More precise identification requires an issue date, masthead, or archival shelf record.",
+        "Dân thanh":
+          "A historical Vietnamese periodical title held by the National Library of Vietnam; reliable founder and run dates are not established by the available catalogue description. It should not be confused with the chữ Nôm subtitle “Dân Thanh” printed on the masthead of Huế’s Tiếng Dân.",
+        "Duy Tân":
+          "A title represented in the National Library of Vietnam’s historical newspaper collection, but the catalogue evidence available here is insufficient to identify which publication bearing this common reformist name is intended. A dated issue or place of publication is needed before assigning founders or linking it to the broader Duy Tân reform movement.",
+        "Điễn tín":
+          "A historical publication title in the National Library of Vietnam catalogue; no dependable founder, publication dates, or detailed subject profile are established by the catalogue listing alone. The title may indicate a telegram or news-dispatch format, but that remains an interpretation until confirmed from an issue.",
+        "Đoàn Kết":
+          "The National Library catalogue records a Vietnamese publication under this title, but the name was used by different political and community publications over time. Without a dated issue or place of publication, a single founder, period, or institutional affiliation cannot be assigned safely.",
+        "Đông Dương tuần báo":
+          "A Saigon weekly documented in 1937, part of the late-colonial expansion of Vietnamese-language illustrated and literary journalism. Its contributors included writers such as Vũ Trọng Phụng and Lưu Trọng Lư, making it relevant to the period’s reportage and literary press.",
+        "Đông Dương Tạp chí":
+          "Launched in Hanoi in 1913 by François-Henri Schneider, with Nguyễn Văn Vĩnh as its influential editor, and published until 1919. It was a major early quốc ngữ cultural journal whose translations, essays, and educational writing helped shape modern Vietnamese prose and popularise Western knowledge.",
+        "Đông Pháp thời báo":
+          "First issued in Saigon on 2 May 1923 under proprietor Nguyễn Kim Đính, it appeared three times weekly until 22 December 1928; Diệp Văn Kỳ took it over in 1927. Under editor Trần Huy Liệu it became a prominent critical forum, reportedly reaching about 10,000 copies per issue, and was succeeded by Thần Chung.",
+        "Đông Pháp":
+          "A Hanoi daily founded in 1925 under proprietor Ngô Văn Phú, distinct from the Saigon paper Đông Pháp thời báo. It belonged to the busy interwar commercial press and ran into the early 1930s; the similar names should not be treated as one publication.",
+        "Đông Phương":
+          "The National Library catalogue includes a newspaper under this title, but the name also appears in records for separate regional and later publications. Available evidence does not securely establish one founder or continuous publication run, so the Saigon paper and the Mỹ Tho magazine references should not be merged without checking the actual issues.",
+        "Đông Thịnh":
+          "A Vietnamese newspaper title represented by 1935 material in the National Library of Vietnam collection. The available catalogue record does not provide enough evidence to identify its founder, frequency, or readership beyond confirming its place in the mid-1930s press.",
+        "Đồng Thanh":
+          "A Vietnamese newspaper published in 1927–1928 and subsequently renamed Thân Ái, according to historical press listings. The title change is its clearest distinguishing feature; further details about its founders and editorial line need confirmation from its mastheads.",
+        "Độc Lập":
+          "Việt Nam Độc Lập was founded by Nguyễn Ái Quốc in Cao Bằng, with its first issue dated 1 August 1941, as a propaganda and mobilisation paper for the Việt Minh. Produced clandestinely in the northern border region, it helped spread the Front’s programme and is remembered as an early Việt Minh newspaper.",
+        "Gia Định báo":
+          "First published in Saigon on 15 April 1865, Gia Định báo was the first Vietnamese-language newspaper and the first major periodical printed in quốc ngữ. Initially a colonial government gazette translating official notices, it later carried news, educational material, and literary writing; Trương Vĩnh Ký took charge in 1869 and Huỳnh Tịnh Của became editor.",
+        "Hà Nội Mới":
+          "Its institutional lineage begins with Thủ Đô Hà Nội, established in 1957, and the newspaper adopted the name Hà Nội Mới in 1968. It became the principal daily of the Hanoi municipal Party organisation, focusing on city government, urban life, economic development, and culture.",
+        "Hà Thành ngọ báo":
+          "A Hanoi afternoon daily launched in 1927 under proprietor Bùi Xuân Học, with Hoàng Tích Chu as editor; it was especially associated with brisk urban reporting and modern newspaper presentation. It became one of the capital’s best-known interwar papers before closing in the late 1920s.",
+        "Journal officiel de l'Indochine Française":
+          "The official gazette of French Indochina, issued by the colonial administration from the late nineteenth century through the end of French rule. It published decrees, ordinances, appointments, regulations, and administrative notices, making it a primary source for the machinery of colonial government rather than a general-interest newspaper.",
+        "Khoa Học":
+          "The National Library of Vietnam catalogue preserves a publication under this title, but the short catalogue entry does not establish a founder or complete run. It may be related to the interwar Khoa Học Tạp Chí, a specialist science periodical published in the 1920s, but that identification should be checked against the original masthead.",
+        "Kiến quốc":
+          "A historical Vietnamese publication title in the National Library of Vietnam’s press collection; the available record does not securely identify its founding date, editor, or institutional sponsor. The title means “national construction,” but its exact programme should be read from surviving issues rather than inferred from the name.",
+        "Lao Động (1945-1953)":
+          "The title belongs to the labour-movement newspaper founded on 14 August 1929 in Hanoi, associated with the workers’ movement and later the Vietnamese trade-union organisation. The 1945–1953 holdings document its wartime and resistance-era phase, when labour organisation, workers’ conditions, and national reconstruction were central themes.",
+        "Lao Động (1954-)":
+          "The post-1954 run continued the newspaper founded in 1929 and became the press organ of the Vietnam General Confederation of Labour. It covers workers, trade unions, labour policy, industrial development, and social affairs, and is among the longest-running newspapers in Vietnam.",
+        Loa: "A periodical title preserved in the National Library of Vietnam’s historical press holdings, but the catalogue entry alone does not establish a reliable founder, date range, or subject scope. The name is too general to identify it with other publications or to infer that it was primarily an announcement sheet.",
+        "Lục Tỉnh Tân Văn":
+          "First published in Saigon in 1907, initially under French publisher François-Henri Schneider and closely associated with Gilbert Trần Chánh Chiếu; Nguyễn Văn Của acquired it in 1921. It became one of the earliest influential non-Catholic quốc ngữ papers in the south and, after its 1921 relaunch as a daily, is often described as Saigon’s first quốc ngữ daily.",
+        "Mặt trận kinh tế":
+          "A publication title held by the National Library of Vietnam, but the accessible catalogue record does not provide a verified founding date, editor, or run. Its subject cannot safely be expanded beyond what the title suggests without consulting issue contents.",
+        "Nam Cường":
+          "A historical newspaper title in the National Library of Vietnam catalogue; a dependable founder, publication period, and editorial profile are not supplied by the accessible record. The title is not sufficiently distinctive to connect it confidently to a particular region or political movement.",
+        "Nam Kỳ tuần báo":
+          "A southern-Vietnamese weekly title recorded in the National Library of Vietnam’s historical press collection. The catalogue-level information available does not establish its exact years, proprietor, or regular subject mix, so claims about its influence would be premature.",
+        "Ngày mới":
+          "A Vietnamese newspaper title represented in the National Library of Vietnam’s collection, but the catalogue entry does not by itself identify the publication’s exact period or editorial team. Several newspapers used similar “new day” titles, making issue-level confirmation important.",
+        "Ngày Nay":
+          "Launched in Hanoi in 1935 by the Tự Lực Văn Đoàn circle under Nhất Linh, it continued the group’s cultural and reformist project after Phong Hóa was suppressed and ran until 1940, with a brief 1945 revival. It was one of the era’s most influential illustrated weeklies, promoting New Poetry, modern literature, social reform, and visual design.",
+        "Nhà giáo":
+          "A Vietnamese education-sector periodical title in the National Library of Vietnam’s holdings, but the accessible catalogue record does not identify a secure founding date or editor. Its precise audience and whether it was a teachers’ association publication need confirmation from the issue mastheads.",
+        "Nhân Dân":
+          "Its first issue appeared on 11 March 1951 in the Việt Bắc resistance base as the central newspaper of the Communist Party of Vietnam, continuing the tradition of Thanh Niên, Tranh Đấu, Cờ Giải Phóng, and Sự Thật. It became the country’s principal party daily and a major official channel for national policy and public affairs.",
+        "Nhật Tân":
+          "A historical periodical title in the National Library of Vietnam’s press catalogue, but the accessible record does not establish its founder, years of publication, or editorial focus. Because “Nhật Tân” was a reusable title, it should not be assigned a biography without a dated issue or place of publication.",
+        "Nông Công thương (Nhật báo)":
+          "A newspaper title whose name indicates coverage of agriculture, industry, and commerce, preserved in the National Library of Vietnam’s historical holdings. The catalogue evidence available does not establish its founder or run dates, so its exact relationship to the colonial-era economic press remains to be verified.",
+        "Nước Nam":
+          "A Vietnamese newspaper or periodical title in the National Library of Vietnam collection, but the catalogue listing does not provide enough detail to identify a founder, date range, or political affiliation. Its broad patriotic name should not be treated as proof of a particular nationalist organisation.",
+        "Phong Hóa":
+          "The Tự Lực Văn Đoàn’s satirical weekly was taken over and reshaped by Nhất Linh in 1932, becoming the group’s main platform until it was suppressed in 1936. Its caricatures of Lý Toét and Xã Xệ, modernist fashion illustrations, social satire, and advocacy of new literature made it one of the most influential and commercially successful papers of its era.",
+        "Phóng sự":
+          "A title in the National Library of Vietnam’s press holdings; the available catalogue description does not securely identify its publisher, publication years, or whether it was a newspaper or a specialised periodical. The word “phóng sự” means reportage, but it is not enough by itself to prove an investigative editorial mission.",
+        "Phú Thọ công thương":
+          "A provincial publication title associated with commerce and industry in Phú Thọ and recorded in the National Library of Vietnam catalogue. The accessible record does not establish its founding date, editor, or whether it was issued by a trade body or local administration.",
+        "Phụ Nữ Tân Văn":
+          "First issued in Saigon on 2 May 1929 under Nguyễn Đức Nhuận, it ran as a weekly until 1935 and published 273 issues. It was the most influential and longest-running women’s newspaper of the colonial period, opening public debate on women’s education, rights, work, family, and literature across all three regions.",
+        "Quân Đội Nhân Dân":
+          "Founded on 20 October 1950 in the Việt Bắc resistance zone through the merger of Vệ Quốc Quân and Quân Du Kích, with the name given by Hồ Chí Minh; Lê Liêm was its first editor-in-chief. It became the official newspaper of the Vietnam People’s Army and a major source on military affairs, defence policy, and the armed forces.",
+        "Quốc Hội":
+          "A publication title in the National Library of Vietnam’s press collection, but the accessible record does not establish the exact issuing body, founding date, or run. The title suggests legislative or parliamentary material, yet that should be confirmed from the imprint and contents of surviving issues.",
+        "Quyết chiến":
+          "A wartime publication title held by the National Library of Vietnam, but the catalogue information available does not establish its issuing unit, founder, or exact years. It should not be assigned to a specific military campaign or organisation without issue-level evidence.",
+        "Quyết thắng":
+          "A Vietnamese revolutionary or military-era newspaper title in the National Library of Vietnam collection; its exact publisher and publication span are not established by the accessible catalogue entry. The title was widely usable as a slogan, so it may refer to more than one local or military publication.",
+        "Sao mai":
+          "A periodical title in the National Library of Vietnam’s holdings, but the catalogue entry available does not establish its founder, dates, or whether it was primarily literary, cultural, or general-interest. A dated cover or masthead is needed to distinguish it from other publications with the same name.",
+        "Sài Gòn Giải phóng":
+          "Founded in Ho Chi Minh City on 5 May 1975, immediately after the end of the Vietnam War, as the newspaper of the city’s Party organisation. It became the leading official daily of southern Vietnam’s largest city, reporting on municipal affairs, politics, economic development, and society.",
+        "Sài Gòn":
+          "A Saigon-focused newspaper title in the National Library of Vietnam’s historical collection, but the catalogue entry alone does not identify a unique founder or publication run. Because the short title was reused, its period and editorial character should be established from individual issues.",
+        "Sài Thành nhật báo":
+          "A Saigon daily title preserved in the National Library of Vietnam’s press collection, associated at catalogue level with urban news and commercial notices. The available record does not securely identify its founder, publication dates, or circulation.",
+        "Sông Hồng":
+          "A periodical title in the National Library of Vietnam’s holdings, apparently associated with the Red River region, but the accessible catalogue data does not establish its exact location, founder, or publication span. The geographic interpretation should be treated as provisional until confirmed from the masthead.",
+        "Sông Hương":
+          "A Huế-associated cultural and literary periodical named after the Perfume River, represented in the National Library of Vietnam’s historical press collection. The available catalogue record does not establish a single founder or continuous run, and several publications have used the Sông Hương name.",
+        "Sự Thật":
+          "Launched in Hanoi on 5 December 1945 as the political and theoretical organ of the Indochinese Communist Party, after the final issue of Cờ Giải Phóng. It continued through the early resistance years until 1950 and was a direct predecessor in the press lineage of Nhân Dân.",
+        "Tân tiến (hàng ngày)":
+          "A daily newspaper title in the National Library of Vietnam’s historical collection, but the catalogue record available does not establish a secure founder, start date, or exact editorial line. “Tân tiến” was a common modernising title, so the parenthetical daily designation is essential for distinguishing this record.",
+        "Tân văn":
+          "A common title used by Vietnamese newspapers and periodicals, including records in the National Library of Vietnam collection. The catalogue entry alone does not establish which publication is intended, its founder, or its years, so it should not be merged with similarly named literary journals.",
+        "Thanh niên công giáo":
+          "A Catholic youth periodical title in the National Library of Vietnam’s collection, but the accessible catalogue record does not establish the founding date, diocese or organisation behind it, or publication span. Its subject can be identified broadly as Catholic youth life, but specific editorial aims need issue-level confirmation.",
+        "Thanh Nghệ Tĩnh tân văn":
+          "A regional newspaper title serving the Thanh Hóa–Nghệ An–Hà Tĩnh area and recorded in the National Library of Vietnam’s historical collection. The catalogue entry available does not establish its founder, exact years, or whether it was a commercial or movement-linked paper.",
+        "Thời sự":
+          "A Vietnamese current-affairs title in the National Library of Vietnam’s historical press holdings, but the name was used by more than one publication and the accessible record does not identify a unique founder or run. Its contents and political orientation need to be checked against the specific issue series.",
+        "Thời vụ":
+          "A periodical title in the National Library of Vietnam catalogue, with no securely established founder, dates, or subject details in the accessible record. The title can mean topical or seasonal affairs, but that meaning should not be substituted for evidence from its issues.",
+        "Thực nghiệp dân báo":
+          "Founded in Hanoi in 1920 by Nguyễn Hữu Thụ and published during the early 1920s, it focused on commerce, industry, practical knowledge, and social questions. It was notably progressive in its coverage of women’s education, including publishing contributions by women writers at a time when female bylines were uncommon.",
+        "Tia Sáng":
+          "A Vietnamese publication title represented in the National Library of Vietnam’s press holdings, but the catalogue entry does not establish whether this record is the later science-and-technology magazine or another periodical with the same name. Its founder and publication dates should be verified from the specific archived run before adding a detailed profile.",
+        "Tiền Phong":
+          "First published on 16 November 1953 in the Việt Bắc resistance zone under the direction of Nguyễn Lam, then a leader of the Central Youth Union, as the youth movement’s newspaper. It became one of Vietnam’s longest-running youth newspapers and is known for youth affairs as well as major cultural, sporting, and charitable events.",
+        "Tiểu Thuyết Thứ Bảy":
+          "Founded in Hanoi in 1934 by publisher Vũ Đình Long of Tân Dân, it continued until 1945 as a popular literary weekly. It became a major outlet for serial novels, short stories, and accessible fiction, helping build the mass readership for modern Vietnamese literature.",
+        "Tiếng dân":
+          "Founded in Huế by Huỳnh Thúc Kháng, whose first issue appeared on 10 August 1927; it continued until 24 April 1943 and produced 1,766 issues. It was the first Vietnamese-language newspaper in Central Vietnam and one of the region’s longest-running, using reformist commentary on dân quyền, dân sinh, taxation, education, and colonial abuses.",
+        "Tiếng gọi phụ nữ":
+          "A women-oriented periodical title in the National Library of Vietnam’s historical collection, but the accessible catalogue entry does not establish a founder, exact publication span, or relationship to other women’s papers. Its subject area is suggested by the title; specific campaigns or readership should not be inferred without examining issues.",
+        "Tin mới":
+          "A Hanoi daily founded by physician Nguyễn Văn Luyện and published during the 1939–1945 period, becoming one of the dailies still appearing around the August Revolution. It belonged to the late-colonial general-news press rather than the specialist literary-magazine tradition.",
+        "Tràng An báo":
+          "A Huế newspaper title associated with the central-Vietnamese press of the 1930s and represented in the National Library collection. Available sources do not yet securely establish the often-repeated claim that Phan Khôi founded it; its exact editorial team, dates, and relationship to other Tràng An titles should be checked against the mastheads.",
+        "Trung Bắc Tân Văn":
+          "Established in Hanoi by François-Henri Schneider in the mid-1910s, with Nguyễn Văn Vĩnh as its leading editor and later owner; it became one of northern Vietnam’s most influential newspapers. Its modern quốc ngữ journalism, literary writing, and broad readership helped shape the Hanoi press, and it later spawned related publications including Hà Thành Ngọ Báo and Trung Bắc Chủ Nhật.",
+        "Trung hòa nhật báo":
+          "Launched in Hanoi on 8 September 1923 as a Catholic diocesan newspaper associated with the Hanoi mission and priest Lebourdais (Father Hòa). Initially issued twice monthly and later more frequently, it continued into 1954 and combined religious instruction, community news, and general commentary.",
+        "Trung lập báo":
+          "First issued in Saigon on 16 January 1924 as the Vietnamese-language edition of the French paper L’Impartial, founded and initially owned by Henri de Lachevrotière; Trần Thiện Quý took it over in 1930. Under later editors including Nguyễn An Ninh and Nguyễn Văn Tạo it became increasingly oppositional and one of Saigon’s most widely read papers before closing in 1933.",
+        "Tuần lễ":
+          "A weekly publication title in the National Library of Vietnam’s historical press collection, but the catalogue record available does not establish a founder, precise years, or editorial subject. The generic title makes it unsafe to identify it with other similarly named weeklies without a dated issue.",
+        "Tuổi Trẻ":
+          "Founded in Ho Chi Minh City on 2 September 1975, initially as a youth newspaper associated with the Ho Chi Minh Communist Youth Union. It grew into one of Vietnam’s largest and most influential newspapers, known for youth-oriented reporting, social investigations, public campaigns, and strong digital readership.",
+        "Tự Do":
+          "A Vietnamese newspaper title recorded among mid-twentieth-century holdings of the National Library of Vietnam, but the catalogue entry does not establish a unique founder, publication span, or political affiliation. Because several publications used the name Tự Do, a dated issue is needed before assigning a more specific history.",
+        "Việt Nam Dân Quốc Công Báo (Ra ngày thứ bẩy)":
+          "A Saturday issue or edition of the official gazette of the Democratic Republic of Vietnam, preserved in the National Library of Vietnam’s serial collection. As a government record rather than a general newspaper, its principal function was to publish laws, decrees, appointments, and official notices; the catalogue title alone does not establish a separate founder.",
+        "Vì nước":
+          "A patriotic-sounding Vietnamese periodical title in the National Library of Vietnam’s historical collection, but the accessible catalogue record does not establish its founder, exact dates, or sponsoring organisation. The title should not be used as evidence that it belonged to a particular nationalist movement.",
+        "Vịt Đực":
+          "A humorous or satirical Vietnamese periodical title recorded in the National Library of Vietnam’s historical press holdings, but its exact publication period and editorial team are not established by the accessible catalogue entry. Its title suggests a comic register, though the style and political content need confirmation from surviving issues.",
+      };
+      const PUBLICATION_NAMES = Object.keys(PUB_INFO);
       const publications = PUBLICATION_NAMES.map((name, index) => ({
         id: `p${index + 1}`,
         name,
@@ -939,6 +1145,21 @@
         publications.map((publication) => [publication.id, publication])
       );
       const selectedPublications = new Set();
+
+      const aboutSelect = document.getElementById("about-publication");
+      const aboutDescription = document.getElementById("about-description");
+      for (const name of PUBLICATION_NAMES) {
+        aboutSelect.add(new Option(name, name));
+      }
+      aboutSelect.value = "Gia Định báo";
+      function renderAbout() {
+        const desc = PUB_INFO[aboutSelect.value];
+        aboutDescription.textContent =
+          desc ||
+          "A verified description is not yet available for this publication.";
+      }
+      aboutSelect.addEventListener("change", renderAbout);
+      renderAbout();
 
       const form = document.getElementById("search-form");
       const queryInput = document.getElementById("query");
@@ -1192,7 +1413,116 @@
         }
       }
 
-      function createCard(item, eager = false) {
+      const highlightCache = new Map();
+      const highlightInflight = new Map();
+      const highlightQueue = [];
+      const HIGHLIGHT_CONCURRENCY = 4;
+      let highlightActive = 0;
+
+      function renderHighlightBoxes(layer, boxes) {
+        if (!layer || !boxes || !boxes.length) {
+          if (layer) layer.remove();
+          return;
+        }
+        const fragment = document.createDocumentFragment();
+        boxes.forEach((box) => {
+          if (
+            !Number.isFinite(box.x) ||
+            !Number.isFinite(box.y) ||
+            !Number.isFinite(box.w) ||
+            !Number.isFinite(box.h)
+          ) {
+            return;
+          }
+          const span = document.createElement("span");
+          span.className = "highlight-box";
+          span.style.left = `${(box.x * 100).toFixed(3)}%`;
+          span.style.top = `${(box.y * 100).toFixed(3)}%`;
+          span.style.width = `${(box.w * 100).toFixed(3)}%`;
+          span.style.height = `${(box.h * 100).toFixed(3)}%`;
+          fragment.appendChild(span);
+        });
+        layer.replaceChildren(fragment);
+        if (!layer.childElementCount) layer.remove();
+      }
+
+      function loadHighlight(task) {
+        if (highlightCache.has(task.key)) {
+          return Promise.resolve(highlightCache.get(task.key));
+        }
+        if (highlightInflight.has(task.key)) {
+          return highlightInflight.get(task.key);
+        }
+        const params = new URLSearchParams({
+          q: task.query,
+          oid: task.oid,
+          area: String(task.area || 1),
+        });
+        if (task.articleId) params.set("article_id", String(task.articleId));
+        const promise = fetch(`${HIGHLIGHT_URL}?${params}`)
+          .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+          })
+          .then((payload) => {
+            const boxes = Array.isArray(payload.highlights)
+              ? payload.highlights
+              : [];
+            highlightCache.set(task.key, boxes);
+            return boxes;
+          })
+          .catch(() => [])
+          .finally(() => {
+            highlightInflight.delete(task.key);
+          });
+        highlightInflight.set(task.key, promise);
+        return promise;
+      }
+
+      function pumpHighlightQueue() {
+        while (highlightActive < HIGHLIGHT_CONCURRENCY && highlightQueue.length) {
+          const task = highlightQueue.shift();
+          highlightActive++;
+          loadHighlight(task)
+            .then((boxes) => {
+              task.callbacks.forEach((callback) => callback(boxes));
+            })
+            .finally(() => {
+              highlightActive--;
+              pumpHighlightQueue();
+            });
+        }
+      }
+
+      function attachHighlights(imageLink, item, query) {
+        const oid = item.image_oid;
+        if (!query || !oid) return;
+        const area = Number(item.image_area) || 1;
+        const key = `${item.article_id}|${oid}|${area}|${query.toLocaleLowerCase()}`;
+        const layer = document.createElement("div");
+        layer.className = "highlight-layer";
+        layer.setAttribute("aria-hidden", "true");
+        imageLink.appendChild(layer);
+        const apply = (boxes) => {
+          if (!layer.isConnected) return;
+          renderHighlightBoxes(layer, boxes);
+        };
+        if (highlightCache.has(key)) {
+          apply(highlightCache.get(key));
+          return;
+        }
+        highlightQueue.push({
+          key,
+          query,
+          oid,
+          area,
+          articleId: item.article_id,
+          callbacks: [apply],
+        });
+        pumpHighlightQueue();
+      }
+
+      function createCard(item, eager = false, highlightQuery = "") {
         const card = document.createElement("article");
         card.className = "card";
 
@@ -1213,6 +1543,7 @@
         }
         image.src = item.image_url;
         imageLink.appendChild(image);
+        attachHighlights(imageLink, item, highlightQuery);
 
         const body = document.createElement("div");
         body.className = "card-body";
@@ -1339,7 +1670,7 @@
         preloadNextOnThisDayImage();
       }
 
-      function renderResults(items) {
+      function renderResults(items, highlightQuery = "") {
         if (!items.length && currentOffset === 0) {
           statusEl.textContent = "No results.";
           updateLoadMore(false);
@@ -1368,7 +1699,7 @@
         const fragment = document.createDocumentFragment();
         freshItems.forEach((item, index) => {
           fragment.appendChild(
-            createCard(item, index < 8 && currentOffset === 0)
+            createCard(item, index < 8 && currentOffset === 0, highlightQuery)
           );
         });
         resultsEl.appendChild(fragment);
@@ -1416,7 +1747,7 @@
             throw new Error(`HTTP ${response.status}`);
           }
           const payload = await response.json();
-          renderResults(payload.results || []);
+          renderResults(payload.results || [], query);
         } catch (error) {
           statusEl.textContent = append ? "Load failed" : "Search failed";
           updateLoadMore(false);
