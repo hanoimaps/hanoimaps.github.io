@@ -574,6 +574,11 @@
         vector-effect: non-scaling-stroke;
       }
 
+      .box-overlay .box-rect.is-match {
+        fill: rgb(255 255 119 / 50%);
+        stroke: #ffe873;
+      }
+
       .box-number-bg {
         fill: #5eafff;
       }
@@ -584,6 +589,14 @@
         font-weight: 700;
         text-anchor: middle;
         dominant-baseline: central;
+      }
+
+      .box-label.is-match .box-number-bg {
+        fill: #ffe873;
+      }
+
+      .box-label.is-match .box-number {
+        fill: #222222;
       }
 
       .zoom-controls {
@@ -1913,12 +1926,53 @@
         });
       }
 
+      function normalizeHighlightText(value) {
+        return String(value || "")
+          .normalize("NFKD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim();
+      }
+
+      function matchedBoxesForPage(page) {
+        const query = normalizeHighlightText(currentQuery);
+        if (!query) return new Set();
+        const queryParts = query.split(" ");
+        const terms = queryParts.filter((term) => term.length >= 3);
+        const fullMatches = new Set();
+        const partialMatches = new Set();
+        for (const box of page.boxes || []) {
+          const text = normalizeHighlightText(box.text);
+          if (!text) continue;
+          if (text.includes(query)) {
+            fullMatches.add(box);
+          } else if (
+            queryParts.length > 1 &&
+            terms.some((term) => text.includes(term))
+          ) {
+            partialMatches.add(box);
+          }
+        }
+        return fullMatches.size ? fullMatches : partialMatches;
+      }
+
+      function pageGallicaUrl(page) {
+        if (!currentQuery) return page.url;
+        const url = new URL(page.url);
+        url.pathname = `${url.pathname.replace(/\.r=.*$/i, "")}.r=${encodeURIComponent(
+          currentQuery
+        )}`;
+        return url.toString();
+      }
+
       function drawBoxes() {
         boxOverlay.replaceChildren();
         if (!detail || !detailImage.complete || !detailImage.naturalWidth)
           return;
 
         const page = detail.pages[detailPageIndex];
+        const highlightedBoxes = matchedBoxesForPage(page);
         const imageRect = detailImage.getBoundingClientRect();
         const stageRect = detailImage.parentElement.getBoundingClientRect();
         const zoom = ZOOM_LEVELS[zoomIndex];
@@ -1945,48 +1999,57 @@
           }`
         );
 
-        page.boxes.forEach((box) => {
-          const [x0, y0, x1, y1] = box.coords;
-          const rectangle = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "rect"
-          );
-          rectangle.classList.add("box-rect");
-          rectangle.setAttribute("x", x0);
-          rectangle.setAttribute("y", y0);
-          rectangle.setAttribute("width", x1 - x0);
-          rectangle.setAttribute("height", y1 - y0);
-          rectangle.setAttribute("rx", 2);
-          rectangle.setAttribute("ry", 2);
+        [...page.boxes]
+          .sort(
+            (a, b) =>
+              Number(highlightedBoxes.has(a)) -
+              Number(highlightedBoxes.has(b))
+          )
+          .forEach((box) => {
+            const isMatch = highlightedBoxes.has(box);
+            const [x0, y0, x1, y1] = box.coords;
+            const rectangle = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "rect"
+            );
+            rectangle.classList.add("box-rect");
+            if (isMatch) rectangle.classList.add("is-match");
+            rectangle.setAttribute("x", x0);
+            rectangle.setAttribute("y", y0);
+            rectangle.setAttribute("width", x1 - x0);
+            rectangle.setAttribute("height", y1 - y0);
+            rectangle.setAttribute("rx", 2);
+            rectangle.setAttribute("ry", 2);
 
-          const labelGroup = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "g"
-          );
-          labelGroup.classList.add("box-label");
-          labelGroup.dataset.x = x0;
-          labelGroup.dataset.y = Math.max(64 / zoom, y0);
-          const labelBackground = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "rect"
-          );
-          labelBackground.classList.add("box-number-bg");
-          labelBackground.setAttribute("width", 64);
-          labelBackground.setAttribute("height", 64);
-          labelBackground.setAttribute("rx", 2);
-          labelBackground.setAttribute("ry", 2);
+            const labelGroup = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "g"
+            );
+            labelGroup.classList.add("box-label");
+            if (isMatch) labelGroup.classList.add("is-match");
+            labelGroup.dataset.x = x0;
+            labelGroup.dataset.y = Math.max(64 / zoom, y0);
+            const labelBackground = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "rect"
+            );
+            labelBackground.classList.add("box-number-bg");
+            labelBackground.setAttribute("width", 64);
+            labelBackground.setAttribute("height", 64);
+            labelBackground.setAttribute("rx", 2);
+            labelBackground.setAttribute("ry", 2);
 
-          const label = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "text"
-          );
-          label.classList.add("box-number");
-          label.setAttribute("x", 32);
-          label.setAttribute("y", 32);
-          label.textContent = box.reading_order;
-          labelGroup.append(labelBackground, label);
-          boxOverlay.append(rectangle, labelGroup);
-        });
+            const label = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "text"
+            );
+            label.classList.add("box-number");
+            label.setAttribute("x", 32);
+            label.setAttribute("y", 32);
+            label.textContent = box.reading_order;
+            labelGroup.append(labelBackground, label);
+            boxOverlay.append(rectangle, labelGroup);
+          });
         scaleBoxLabels();
       }
 
@@ -2144,7 +2207,7 @@
         pageCounter.textContent = `Page ${page.page} · ${
           detailPageIndex + 1
         } of ${detail.pages.length}`;
-        pageLink.href = page.url;
+        pageLink.href = pageGallicaUrl(page);
         detailImage.alt = `${detail.publication.name}, page ${page.page}`;
         loadDetailImage(page);
         previousPageButton.hidden = detail.pages.length === 1;
