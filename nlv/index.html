@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="search-page">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -38,26 +38,9 @@
       content="https://hanoimaps.github.io/nlv/og-nlv.png"
     />
     <link rel="preconnect" href="https://baochi-tvqg.vercel.app" />
+    <link rel="stylesheet" href="/shared.css" />
     <link rel="stylesheet" href="/info/info.css" />
     <style>
-      :root {
-        font-size: 14px;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      body {
-        display: flex;
-        flex-direction: column;
-        min-height: 100dvh;
-        margin: 0;
-        padding: 0;
-      }
-
       .container {
         flex: 1 0 auto;
         width: 100%;
@@ -76,24 +59,12 @@
       }
 
       a {
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-      }
-
-      .home-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        width: fit-content;
-        padding: 8px 0 !important;
-        font-size: 16px;
-        color: #ffffff;
-        text-decoration: none;
+        padding-top: 0;
+        padding-bottom: 0;
       }
 
       h1 {
         margin: 8px 0 6px;
-        color: #ffffff;
       }
 
       .caption {
@@ -116,28 +87,6 @@
         color: #ffffff;
       }
 
-      .footer {
-        margin-top: auto;
-        padding: 64px 32px 24px;
-        color: rgb(255 255 255 / 68%);
-        font-size: 12px;
-        line-height: 1.45;
-        text-align: center;
-      }
-
-      .footer a {
-        display: inline;
-        font-size: inherit;
-        color: inherit;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-      }
-
-      .footer a:hover,
-      .footer a:focus-visible {
-        color: #ffffff;
-      }
-
       .nlv-word {
         font-family: ui-serif, -apple-system-serif, "New York", Georgia, serif;
       }
@@ -147,155 +96,6 @@
         font-size: inherit;
         color: inherit;
         text-decoration: none;
-      }
-
-      .search-controls {
-        margin-bottom: 20px;
-      }
-
-      #search-form {
-        position: relative;
-        margin: 0;
-      }
-
-      #query {
-        width: 100%;
-        height: 44px;
-        box-sizing: border-box;
-        padding: 10px 64px 10px 14px;
-        border: 1px solid rgb(255 255 255 / 42%);
-        border-radius: 999px;
-        background: transparent;
-        color: #ffffff;
-        font: inherit;
-        font-size: 16px;
-        outline: none;
-        transition: border-color 140ms ease;
-      }
-
-      #query::placeholder {
-        color: rgb(255 255 255 / 68%);
-      }
-
-      #query:focus {
-        border-color: #ffffff;
-      }
-
-      .search-submit {
-        position: absolute;
-        top: 50%;
-        right: 4px;
-        display: grid;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        place-items: center;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: #ffffff;
-        cursor: pointer;
-        transform: translateY(-50%);
-      }
-
-      .search-submit::before {
-        position: absolute;
-        inset: 6px;
-        border-radius: 50%;
-        content: "";
-        pointer-events: none;
-      }
-
-      .search-submit:hover,
-      .search-submit:focus-visible,
-      .search-submit:active {
-        background: transparent;
-      }
-
-      .search-submit:hover::before,
-      .search-submit:focus-visible::before,
-      .search-submit:active::before {
-        background: rgb(255 255 255 / 25%);
-      }
-
-      .search-submit svg {
-        position: relative;
-        z-index: 1;
-        width: 19px;
-        height: 19px;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 2.25;
-      }
-
-      .search-filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 12px;
-      }
-
-      .publication-filter,
-      .issue-year-filter {
-        position: relative;
-      }
-
-      .search-filters summary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 34px;
-        padding: 7px 10px;
-        border: 1px solid rgb(255 255 255 / 28%);
-        border-radius: 999px;
-        background: transparent;
-        color: rgb(255 255 255 / 75%);
-        cursor: pointer;
-        font: inherit;
-        font-size: 13px;
-        list-style: none;
-        white-space: nowrap;
-        box-sizing: border-box;
-        transition: border-color 140ms ease, color 140ms ease,
-          background-color 140ms ease;
-      }
-
-      .search-filters summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .search-filters summary:hover,
-      .search-filters summary:focus-visible,
-      .search-filters summary:active,
-      .search-filters details[open] summary,
-      .search-filters details.has-value summary {
-        background: rgb(255 255 255 / 10%);
-        color: #ffffff;
-      }
-
-      .publication-filter-menu,
-      .issue-year-filter-menu {
-        position: absolute;
-        z-index: 5;
-        top: calc(100% + 4px);
-        left: 0;
-        border: 1px solid rgb(255 255 255 / 14%);
-        border-radius: 14px;
-        background: #262626;
-        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
-        box-sizing: border-box;
-      }
-
-      .publication-filter-menu {
-        width: min(360px, calc(100vw - 32px));
-        padding: 8px;
-      }
-
-      .issue-year-filter-menu {
-        width: 220px;
-        padding: 12px;
       }
 
       .text-length-options {
@@ -316,149 +116,6 @@
       .text-length-options input {
         margin: 0;
         accent-color: #5eafff;
-      }
-
-      .issue-year-range {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        gap: 8px;
-        color: rgb(255 255 255 / 68%);
-        font-size: 12px;
-      }
-
-      .issue-year-range input {
-        width: 72px;
-        padding: 6px 8px;
-        border: 0;
-        border-radius: 8px;
-        outline: 0;
-        background: rgb(255 255 255 / 8%);
-        color: #ffffff;
-        font: inherit;
-        font-size: 13px;
-        box-sizing: border-box;
-        transition: border-color 140ms ease;
-        -moz-appearance: textfield;
-      }
-
-      .issue-year-range input::placeholder {
-        color: rgb(255 255 255 / 55%);
-      }
-
-      .issue-year-range input::-webkit-inner-spin-button,
-      .issue-year-range input::-webkit-outer-spin-button {
-        margin: 0;
-        -webkit-appearance: none;
-      }
-
-      .publication-filter-tools {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .publication-filter-search {
-        flex: 1;
-        min-width: 0;
-        width: 0;
-        padding: 6px 9px;
-        border: 0;
-        border-radius: 8px;
-        outline: 0;
-        background: rgb(255 255 255 / 8%);
-        color: #ffffff;
-        font: inherit;
-        font-size: 13px;
-        box-sizing: border-box;
-        transition: border-color 140ms ease;
-      }
-
-      .publication-filter-search::placeholder {
-        color: rgb(255 255 255 / 55%);
-      }
-
-      .publication-reset {
-        padding: 4px 2px;
-        border: 0;
-        background: transparent;
-        color: rgb(255 255 255 / 68%);
-        font: inherit;
-        font-size: 13px;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-        cursor: pointer;
-      }
-
-      .publication-reset:hover,
-      .publication-reset:focus-visible {
-        color: #ffffff;
-      }
-
-      .publication-filter-search::-webkit-search-cancel-button {
-        -webkit-appearance: none;
-        appearance: none;
-      }
-
-      .publication-options {
-        display: flex;
-        flex-direction: column;
-        max-height: 196px;
-        margin-top: 6px;
-        overflow-y: auto;
-      }
-
-      .publication-option {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 6px 2px;
-        border: 0;
-        background: transparent;
-        color: rgb(255 255 255 / 68%);
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        font-size: 13px;
-        line-height: 17px;
-        transition: color 140ms ease;
-      }
-
-      .publication-option[hidden] {
-        display: none;
-      }
-
-      .publication-option:hover,
-      .publication-option:focus-visible {
-        color: #ffffff;
-      }
-
-      .publication-option::after {
-        content: "✓";
-        color: inherit;
-        font-weight: 400;
-        font-size: 14px;
-        opacity: 0;
-      }
-
-      .publication-option.selected::after {
-        opacity: 1;
-      }
-
-      .publication-option.selected {
-        color: #ffffff;
-      }
-
-      .publication-option:focus-visible {
-        outline: 1px solid #ffffff;
-        outline-offset: 2px;
-      }
-
-      .publication-option:disabled {
-        cursor: default;
-        opacity: 0.4;
       }
 
       .intro {
@@ -836,8 +493,9 @@
           like Pinterest
         </p>
         <div class="search-controls">
-          <form id="search-form" role="search">
+          <form class="search-form" id="search-form" role="search">
             <input
+              class="search-input"
               id="query"
               type="text"
               placeholder="Search keywords..."

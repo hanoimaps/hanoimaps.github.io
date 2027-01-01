@@ -180,3 +180,369 @@ body {
     font-size: 14px;
   }
 }
+
+/* Shared search page shell */
+html.search-page {
+  height: auto;
+  overflow: auto;
+  background-color: #222;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+html.search-page body {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  background-color: #222;
+  color: #ffffff;
+}
+
+html.search-page,
+html.search-page *,
+html.search-page *::before,
+html.search-page *::after {
+  box-sizing: border-box;
+}
+
+/* Shared search controls */
+.search-page .home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  width: fit-content;
+  padding: 8px 0;
+  font-size: 16px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.search-page h1 {
+  color: #ffffff;
+}
+
+.search-page .search-controls {
+  margin-bottom: 20px;
+}
+
+.search-page .footer {
+  margin-top: auto;
+  padding: 64px 32px 24px;
+  color: rgb(255 255 255 / 68%);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.search-page .footer a {
+  display: inline;
+  font-size: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.search-page .footer a:hover,
+.search-page .footer a:focus-visible {
+  color: #ffffff;
+}
+
+.search-page .search-form {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.search-page .search-input {
+  width: 100%;
+  height: 44px;
+  padding: 10px 64px 10px 14px;
+  border: 1px solid rgb(255 255 255 / 42%);
+  border-radius: 999px;
+  outline: none;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 140ms ease;
+}
+
+.search-page .search-input::placeholder {
+  color: rgb(255 255 255 / 68%);
+}
+
+.search-page .search-input:focus {
+  border-color: #ffffff;
+}
+
+.search-page .search-submit {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.search-page .search-submit::before {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.search-page .search-submit:hover,
+.search-page .search-submit:focus-visible,
+.search-page .search-submit:active {
+  background: transparent;
+}
+
+.search-page .search-submit:hover::before,
+.search-page .search-submit:focus-visible::before,
+.search-page .search-submit:active::before {
+  background: rgb(255 255 255 / 25%);
+}
+
+.search-page .search-submit svg {
+  position: relative;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.25;
+}
+
+.search-page .search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.search-page .publication-filter,
+.search-page .issue-year-filter,
+.search-page .mode-filter {
+  position: relative;
+}
+
+.search-page .search-filters summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  background: transparent;
+  color: rgb(255 255 255 / 75%);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  list-style: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, color 140ms ease,
+    background-color 140ms ease;
+}
+
+.search-page .search-filters summary::-webkit-details-marker {
+  display: none;
+}
+
+.search-page .search-filters summary:hover,
+.search-page .search-filters summary:focus-visible,
+.search-page .search-filters summary:active,
+.search-page .search-filters details[open] summary,
+.search-page .search-filters details.has-value summary {
+  background: rgb(255 255 255 / 10%);
+  color: #ffffff;
+}
+
+.search-page .publication-filter-menu,
+.search-page .issue-year-filter-menu,
+.search-page .mode-filter-menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  left: 0;
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 14px;
+  background: #262626;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
+  box-sizing: border-box;
+}
+
+.search-page .publication-filter-menu {
+  width: min(360px, calc(100vw - 32px));
+  padding: 8px;
+}
+
+.search-page .issue-year-filter-menu {
+  width: 220px;
+  padding: 12px;
+}
+
+.search-page .issue-year-range {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 8px;
+  color: rgb(255 255 255 / 68%);
+  font-size: 12px;
+}
+
+.search-page .issue-year-range input {
+  width: 72px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  outline: 0;
+  background: rgb(255 255 255 / 8%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: border-color 140ms ease;
+  -moz-appearance: textfield;
+}
+
+.search-page .issue-year-range input::placeholder {
+  color: rgb(255 255 255 / 55%);
+}
+
+.search-page .issue-year-range input::-webkit-inner-spin-button,
+.search-page .issue-year-range input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.search-page .publication-filter-search {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 8px;
+  outline: 0;
+  background: rgb(255 255 255 / 8%);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+  transition: border-color 140ms ease;
+}
+
+.search-page .publication-filter-search::placeholder {
+  color: rgb(255 255 255 / 55%);
+}
+
+.search-page .publication-filter-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-page .publication-filter-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-page .publication-filter-tools .publication-filter-search {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+}
+
+.search-page .publication-reset {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 68%);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.search-page .publication-reset:hover,
+.search-page .publication-reset:focus-visible {
+  color: #ffffff;
+}
+
+.search-page .publication-options {
+  display: flex;
+  flex-direction: column;
+  max-height: 196px;
+  margin-top: 6px;
+  overflow-y: auto;
+}
+
+.search-page .publication-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: rgb(255 255 255 / 68%);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 17px;
+  transition: color 140ms ease;
+}
+
+.search-page .publication-option[hidden] {
+  display: none;
+}
+
+.search-page .publication-option:hover,
+.search-page .publication-option:focus-visible {
+  color: #ffffff;
+}
+
+.search-page .publication-option::after {
+  content: "✓";
+  color: inherit;
+  font-weight: 400;
+  font-size: 14px;
+  opacity: 0;
+}
+
+.search-page .publication-option.selected::after {
+  opacity: 1;
+}
+
+.search-page .publication-option.selected {
+  color: #ffffff;
+}
+
+.search-page .publication-option:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.search-page .publication-option:disabled {
+  cursor: default;
+  opacity: 0.4;
+}

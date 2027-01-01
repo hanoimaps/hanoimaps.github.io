@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="search-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,50 +10,22 @@
     <link rel="dns-prefetch" href="//gallica.bnf.fr" />
     <title>Gallica Search</title>
     <style>
-      :root {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-          "Helvetica Neue", Arial, sans-serif;
-        color: #ffffff;
-        font-size: 14px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
       html,
       body {
         touch-action: manipulation;
       }
 
-      body {
-        margin: 0;
-        overflow: auto;
-        background: #222222;
-      }
-
       .app {
         display: flex;
+        flex: 1 0 auto;
         flex-direction: column;
         width: min(100%, 680px);
         margin: 0 auto;
         padding: 32px;
       }
 
-      .home-link {
-        display: inline-flex;
-        align-items: center;
-        gap: 2px;
-        width: fit-content;
-        padding: 8px 0;
-        font-size: 16px;
-        color: #ffffff;
-        text-decoration: none;
-      }
-
       h1 {
         margin: 8px 0 12px;
-        color: #ffffff;
       }
 
       .temporarily-disabled {
@@ -212,294 +184,9 @@
         white-space: nowrap;
       }
 
-      .search-controls {
-        display: block;
-        margin-bottom: 20px;
-      }
-
-      .search-form {
-        position: relative;
-        flex: 1;
-        min-width: 0;
-      }
-
-      .search-input {
-        width: 100%;
-        height: 44px;
-        padding: 10px 14px;
-        padding-right: 64px;
-        border: 1px solid rgb(255 255 255 / 42%);
-        border-radius: 999px;
-        outline: 0;
-        background: transparent;
-        color: #ffffff;
-        font: inherit;
-        font-size: 16px;
-        transition: border-color 140ms ease;
-      }
-
-      .search-input::placeholder {
-        color: rgb(255 255 255 / 68%);
-      }
-
-      .search-input:focus {
-        border-color: #ffffff;
-      }
-
-      .search-submit {
-        position: absolute;
-        top: 50%;
-        right: 4px;
-        display: grid;
-        width: 44px;
-        height: 44px;
-        padding: 0;
-        place-items: center;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: #ffffff;
-        cursor: pointer;
-        transform: translateY(-50%);
-      }
-
-      .search-submit::before {
-        position: absolute;
-        inset: 6px;
-        border-radius: 50%;
-        content: "";
-        pointer-events: none;
-      }
-
-      .search-submit:hover,
-      .search-submit:focus-visible,
-      .search-submit:active {
-        background: transparent;
-      }
-
-      .search-submit:hover::before,
-      .search-submit:focus-visible::before,
-      .search-submit:active::before {
-        background: rgb(255 255 255 / 25%);
-      }
-
-      .search-submit svg {
-        position: relative;
-        z-index: 1;
-        width: 19px;
-        height: 19px;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 2.25;
-      }
-
-      .publication-filter {
-        position: absolute;
-        top: 50%;
-        right: 108px;
-        z-index: 2;
-        transform: translateY(-50%);
-      }
-
-      .issue-year-filter {
-        position: absolute;
-        top: 50%;
-        right: 56px;
-        z-index: 2;
-        transform: translateY(-50%);
-      }
-
-      .publication-filter summary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        padding: 8px;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: rgb(255 255 255 / 68%);
-        cursor: pointer;
-        list-style: none;
-      }
-
-      .publication-filter summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .issue-year-filter summary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        padding: 8px;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: rgb(255 255 255 / 68%);
-        cursor: pointer;
-        list-style: none;
-      }
-
-      .issue-year-filter summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .publication-filter summary:hover,
-      .publication-filter summary:focus-visible,
-      .publication-filter summary:active,
-      .publication-filter[open] summary,
-      .issue-year-filter summary:hover,
-      .issue-year-filter summary:focus-visible,
-      .issue-year-filter summary:active,
-      .issue-year-filter[open] summary {
-        background: rgb(255 255 255 / 16%);
-      }
-
-      .publication-filter-icon {
-        width: 20px;
-        height: 20px;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 1.6;
-      }
-
-      .issue-year-filter-icon {
-        width: 22px;
-        height: 22px;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 2;
-      }
-
-      .publication-filter-count {
-        position: absolute;
-        right: -3px;
-        bottom: -3px;
-        display: grid;
-        width: 17px;
-        height: 17px;
-        place-items: center;
-        border: 2px solid #222222;
-        border-radius: 50%;
-        background: #ffffff;
-        color: #222222;
-        font-size: 10px;
-        font-weight: 600;
-        line-height: 1;
-      }
-
-      .publication-filter-count[hidden] {
-        display: none;
-      }
-
-      .issue-year-count {
-        position: absolute;
-        right: 1px;
-        bottom: 1px;
-        width: 7px;
-        height: 7px;
-        border: 1px solid #222222;
-        border-radius: 50%;
-        background: #ffffff;
-      }
-
-      .issue-year-count[hidden] {
-        display: none;
-      }
-
-      .search-filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-top: 12px;
-      }
-
-      .search-filters .publication-filter,
-      .search-filters .issue-year-filter,
-      .search-filters .mode-filter {
-        position: relative;
-        top: auto;
-        right: auto;
-        z-index: auto;
-        transform: none;
-      }
-
-      .search-filters .publication-filter summary,
-      .search-filters .issue-year-filter summary,
-      .search-filters .mode-filter summary {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: auto;
-        height: auto;
-        min-height: 34px;
-        padding: 7px 10px;
-        border: 1px solid rgb(255 255 255 / 28%);
-        border-radius: 999px;
-        background: transparent;
-        color: rgb(255 255 255 / 75%);
-        cursor: pointer;
-        font: inherit;
-        font-size: 13px;
-        list-style: none;
-        white-space: nowrap;
-      }
-
-      .search-filters summary::-webkit-details-marker {
-        display: none;
-      }
-
-      .search-filters summary:hover,
-      .search-filters summary:focus-visible,
-      .search-filters summary:active,
-      .search-filters details[open] summary {
-        border-color: rgb(255 255 255 / 42%);
-        background: rgb(255 255 255 / 10%);
-      }
-
-      .search-filters .publication-filter-menu,
-      .search-filters .issue-year-filter-menu,
-      .search-filters .mode-filter-menu {
-        right: auto;
-        left: 0;
-      }
-
-      .search-filters .publication-filter-summary {
-        position: static;
-        width: auto;
-        height: auto;
-        padding: 0;
-        overflow: visible;
-        clip: auto;
-        white-space: nowrap;
-        border: 0;
-      }
-
-      .search-filters .publication-filter-count,
-      .search-filters .issue-year-count {
-        display: none;
-      }
-
       .mode-filter-menu {
-        position: absolute;
-        z-index: 5;
-        top: calc(100% + 4px);
-        left: 0;
         width: 180px;
         padding: 8px 12px;
-        border: 1px solid rgb(255 255 255 / 14%);
-        border-radius: 14px;
-        background: #262626;
-        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
       }
 
       .mode-option {
@@ -526,161 +213,6 @@
       .mode-option input:checked {
         border-color: #5eafff;
         background: radial-gradient(circle, #5eafff 0 4px, transparent 4.5px);
-      }
-
-      .publication-filter[open] .publication-filter-icon {
-        stroke-width: 1.8;
-      }
-
-      .publication-filter-icon,
-      .publication-filter-count {
-        pointer-events: none;
-      }
-
-      .publication-filter-summary {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-
-      .publication-filter-menu {
-        position: absolute;
-        z-index: 5;
-        top: calc(100% + 4px);
-        right: 0;
-        width: min(360px, calc(100vw - 32px));
-        padding: 8px;
-        border: 1px solid rgb(255 255 255 / 14%);
-        border-radius: 14px;
-        background: #262626;
-        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
-      }
-
-      .issue-year-filter-menu {
-        position: absolute;
-        z-index: 5;
-        top: calc(100% + 4px);
-        right: 0;
-        width: 220px;
-        padding: 12px;
-        border: 1px solid rgb(255 255 255 / 14%);
-        border-radius: 14px;
-        background: #262626;
-        box-shadow: 0 8px 20px rgb(0 0 0 / 20%);
-      }
-
-      .issue-year-range {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        gap: 8px;
-        color: rgb(255 255 255 / 68%);
-        font-size: 12px;
-      }
-
-      .issue-year-range input {
-        width: 72px;
-        padding: 6px 8px;
-        border: 1px solid rgb(255 255 255 / 42%);
-        border-radius: 8px;
-        outline: 0;
-        background: transparent;
-        color: #ffffff;
-        font: inherit;
-        font-size: 13px;
-        -moz-appearance: textfield;
-      }
-
-      .issue-year-range input::-webkit-inner-spin-button,
-      .issue-year-range input::-webkit-outer-spin-button {
-        margin: 0;
-        -webkit-appearance: none;
-      }
-
-      .publication-filter-search {
-        width: 100%;
-        padding: 6px 9px;
-        border: 1px solid rgb(255 255 255 / 42%);
-        border-radius: 999px;
-        outline: 0;
-        background: transparent;
-        color: #ffffff;
-        font: inherit;
-        font-size: 13px;
-        transition: border-color 140ms ease;
-      }
-
-      .publication-filter-search::placeholder {
-        color: rgb(255 255 255 / 55%);
-      }
-
-      .publication-filter-search:focus {
-        border-color: #ffffff;
-      }
-
-      .publication-filter-search::-webkit-search-cancel-button {
-        -webkit-appearance: none;
-        appearance: none;
-      }
-
-      .publication-options {
-        display: flex;
-        flex-direction: column;
-        max-height: 196px;
-        margin-top: 6px;
-        overflow-y: auto;
-      }
-
-      .publication-option {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 100%;
-        padding: 6px 2px;
-        border: 0;
-        background: transparent;
-        color: rgb(255 255 255 / 68%);
-        font: inherit;
-        text-align: left;
-        cursor: pointer;
-        font-size: 13px;
-        line-height: 17px;
-      }
-
-      .publication-option[hidden] {
-        display: none;
-      }
-
-      .publication-option::after {
-        content: "✓";
-        color: inherit;
-        font-weight: 400;
-        font-size: 14px;
-        opacity: 0;
-      }
-
-      .publication-option.selected::after {
-        opacity: 1;
-      }
-
-      .publication-option.selected {
-        color: #ffffff;
-      }
-
-      .publication-option:focus-visible {
-        outline: 1px solid #ffffff;
-        outline-offset: 2px;
-      }
-
-      .publication-option:disabled {
-        cursor: default;
-        opacity: 0.4;
       }
 
       .results {
@@ -1319,13 +851,22 @@
               <span id="publication-filter-summary">Publications</span>
             </summary>
             <div class="publication-filter-menu">
-              <input
-                class="publication-filter-search"
-                id="publication-filter-search"
-                type="search"
-                placeholder="Find a publication..."
-                aria-label="Find a publication"
-              />
+              <div class="publication-filter-tools">
+                <input
+                  class="publication-filter-search"
+                  id="publication-filter-search"
+                  type="search"
+                  placeholder="Find a publication..."
+                  aria-label="Find a publication"
+                />
+                <button
+                  class="publication-reset"
+                  id="publication-reset"
+                  type="button"
+                >
+                  Reset
+                </button>
+              </div>
               <div
                 class="publication-options"
                 id="publication-options"
@@ -1382,12 +923,7 @@
                 <span>Exact search</span>
               </label>
               <label class="mode-option">
-                <input
-                  type="radio"
-                  name="search-mode"
-                  value="ai"
-                  disabled
-                />
+                <input type="radio" name="search-mode" value="ai" disabled />
                 <span>AI search (soon)</span>
               </label>
             </div>
@@ -1412,6 +948,15 @@
         Load more
       </button>
     </main>
+    <footer class="footer">
+      Made by
+      <a
+        href="https://www.threads.com/@tomeyinhanoi"
+        target="_blank"
+        rel="noopener noreferrer"
+        >@tomeyinhanoi</a
+      >
+    </footer>
     <dialog
       class="detail-panel"
       id="detail-modal"
@@ -2055,6 +1600,14 @@
             .includes(query);
         });
       });
+
+      document
+        .getElementById("publication-reset")
+        .addEventListener("click", () => {
+          selectedPublications.clear();
+          updatePublicationFilter();
+          syncSearchUrl();
+        });
 
       async function fetchJson(url, fallbackError) {
         if (apiCache.has(url)) {
