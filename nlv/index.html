@@ -343,10 +343,17 @@
         }
 
         .intro {
-          margin-top: clamp(24px, 6dvh, 48px);
-          padding: 0 16px;
+          margin: clamp(24px, 6dvh, 48px) auto 0;
+          width: min(100%, 320px);
+          padding: 0 20px;
           flex-direction: column;
           align-items: stretch;
+          gap: 32px;
+        }
+
+        .intro > section {
+          flex: 0 0 auto;
+          width: 100%;
         }
 
         /* .intro-banner {
