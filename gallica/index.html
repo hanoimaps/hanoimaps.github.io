@@ -1836,6 +1836,12 @@
           : `${API_BASE}${resolved}`;
       }
 
+      function directGallicaImageUrl(ark, page, width) {
+        return `https://gallica.bnf.fr/iiif/ark:/12148/${encodeURIComponent(
+          ark
+        )}/f${page}/full/${width},/0/native.jpg`;
+      }
+
       function rememberImage(url, objectUrl) {
         imageCache.set(url, objectUrl);
         while (imageCache.size > IMAGE_CACHE_SIZE) {
@@ -2153,6 +2159,31 @@
         fetchProgress.firstElementChild.style.width = "";
         fetchProgress.removeAttribute("aria-valuenow");
 
+        const showDetailError = () => {
+          if (request !== imageRequest) return;
+          imageLoadingText.textContent =
+            'Cannot fetch image. Try "View page on Gallica" or check your network connection.';
+          fetchProgress.hidden = true;
+        };
+        const loadDirectImage = () => {
+          if (request !== imageRequest) return;
+          imageLoadingText.textContent = "Loading image from Gallica...";
+          fetchProgress.hidden = true;
+          detailImage.referrerPolicy = "no-referrer";
+          detailImage.onload = () => {
+            if (request !== imageRequest) return;
+            detailImage.hidden = false;
+            imageLoading.hidden = true;
+            requestAnimationFrame(drawBoxes);
+          };
+          detailImage.onerror = showDetailError;
+          detailImage.src = directGallicaImageUrl(
+            detail.issue.ark,
+            page.page,
+            2000
+          );
+        };
+
         try {
           const imageUrl = await fetchPageImage(
             page.image_url,
@@ -2175,24 +2206,17 @@
           );
           if (request !== imageRequest) return;
 
+          detailImage.referrerPolicy = "";
           detailImage.onload = () => {
             if (request !== imageRequest) return;
             detailImage.hidden = false;
             imageLoading.hidden = true;
             requestAnimationFrame(drawBoxes);
           };
-          detailImage.onerror = () => {
-            if (request !== imageRequest) return;
-            imageLoadingText.textContent =
-              'Cannot fetch image. Try "View page on Gallica" or check your network connection.';
-            fetchProgress.hidden = true;
-          };
+          detailImage.onerror = loadDirectImage;
           detailImage.src = imageUrl;
         } catch (error) {
-          if (request !== imageRequest) return;
-          imageLoadingText.textContent =
-            'Cannot fetch image. Try "View page on Gallica" or check your network connection.';
-          fetchProgress.hidden = true;
+          loadDirectImage();
         }
       }
 
@@ -2327,15 +2351,28 @@
 
         const thumbnail = document.createElement("img");
         thumbnail.className = "thumbnail";
+        const thumbnailWidth = options.onThisDay ? 480 : 160;
         const thumbnailPath = `/api/image?ark=${encodeURIComponent(
           result.issue.ark
-        )}&page=1&width=${options.onThisDay ? 480 : 160}`;
+        )}&page=1&width=${thumbnailWidth}`;
+        const directThumbnailUrl = directGallicaImageUrl(
+          result.issue.ark,
+          1,
+          thumbnailWidth
+        );
+        let triedDirectThumbnail = false;
         thumbnail.src = apiAssetUrl(thumbnailPath);
         thumbnail.loading = options.onThisDay ? "eager" : "lazy";
         thumbnail.fetchPriority = options.onThisDay ? "high" : "low";
         thumbnail.decoding = "async";
         thumbnail.alt = "";
         thumbnail.addEventListener("error", () => {
+          if (!triedDirectThumbnail) {
+            triedDirectThumbnail = true;
+            thumbnail.referrerPolicy = "no-referrer";
+            thumbnail.src = directThumbnailUrl;
+            return;
+          }
           thumbnailButton.classList.add("thumbnail-error");
           thumbnail.hidden = true;
         });

@@ -1,4 +1,4 @@
-const CACHE_NAME = "hanoi-main-map-cache-v4";
+const CACHE_NAME = "hanoi-main-map-cache-v5";
 const urlsToCache = [
   "/",
   "/index.html",
@@ -50,7 +50,14 @@ self.addEventListener("activate", (event) => {
 
 // --- 3. Fetch Handler (Cache-First & Tile Caching) ---
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   const requestUrl = new URL(event.request.url);
+  if (
+    requestUrl.origin !== self.location.origin &&
+    !urlsToCache.includes(event.request.url)
+  ) {
+    return;
+  }
 
   // Use a cache-first strategy for map tiles because historical maps never change.
   if (requestUrl.pathname.startsWith("/maps-tiles/")) {
@@ -84,7 +91,7 @@ self.addEventListener("fetch", (event) => {
             }
             return networkResponse;
           })
-          .catch(() => cachedResponse); // Fallback to cache if network fails entirely
+          .catch(() => cachedResponse || Response.error()); // Fallback to cache if network fails entirely
 
         return cachedResponse || fetchPromise;
       });
