@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/shared.css" />
+    <link rel="preload" as="image" href="gallica_thumbs/l-avenir-du-tonkin.jpg?v=1" />
+    <link rel="preconnect" href="https://gallica.bnf.fr" />
     <link rel="preconnect" href="https://gallica-rag.vercel.app" crossorigin />
     <title>Gallica Search</title>
     <style>
@@ -20,6 +22,42 @@
         width: min(100%, 680px);
         margin: 0 auto;
         padding: 32px;
+      }
+
+      .search-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .lang-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 0;
+        border: 0;
+        background: transparent;
+        color: rgb(255 255 255 / 45%);
+        font: inherit;
+        font-size: 13px;
+        line-height: 1;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .lang-toggle span {
+        color: inherit;
+        transition: color 140ms ease;
+      }
+
+      .lang-toggle span.active {
+        color: #ffffff;
+      }
+
+      .lang-toggle:hover span:not(.active),
+      .lang-toggle:focus-visible span:not(.active) {
+        color: rgb(255 255 255 / 75%);
       }
 
       h1 {
@@ -111,11 +149,109 @@
       }
 
       .intro {
-        width: min(100%, 292px);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 32px;
+        width: 100%;
         margin: clamp(32px, 7dvh, 72px) auto 0;
       }
 
+      .intro > section {
+        flex: 1;
+        min-width: 0;
+      }
+
       .intro[hidden] {
+        display: none;
+      }
+
+      .about-heading {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 34px;
+        margin: 0 0 10px;
+        color: rgb(255 255 255 / 75%);
+        font: 400 16px/1.3 ui-serif, "New York", Georgia, serif;
+      }
+
+      .about-select {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-width: 0;
+      }
+
+      .about-select select {
+        appearance: none;
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        padding: 0 17px 0 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        text-overflow: ellipsis;
+      }
+
+      .about-select select:focus,
+      .about-select select:focus-visible {
+        outline: none;
+      }
+
+      .about-select::after {
+        position: absolute;
+        right: 4px;
+        width: 6px;
+        height: 6px;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+        content: "";
+        pointer-events: none;
+      }
+
+      .about-select option {
+        color: #fff;
+        background: #262626;
+      }
+
+      .card {
+        margin: 0;
+        border-radius: 6px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .thumb {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .card-body {
+        padding: 10px 12px 12px;
+      }
+
+      .card.about-card {
+        margin: 0;
+        color: rgb(255 255 255 / 90%);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .about-card p {
+        margin: 0;
+      }
+
+      .about-thumb-wrap {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .about-thumb-wrap[hidden] {
         display: none;
       }
 
@@ -903,8 +1039,17 @@
         }
 
         .intro {
-          width: min(100%, 280px);
+          width: min(100%, 320px);
+          padding: 0 20px;
           margin: clamp(24px, 6dvh, 48px) auto 0;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 32px;
+        }
+
+        .intro > section {
+          flex: 0 0 auto;
+          width: 100%;
         }
       }
     </style>
@@ -912,24 +1057,35 @@
   </head>
   <body>
     <main class="app">
-      <a class="home-link" href="/">
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
+      <div class="search-top">
+        <a class="home-link" href="/">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M10 12 6 8l4-4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span data-i18n="home">Home</span>
+        </a>
+        <button
+          class="lang-toggle"
+          id="lang-toggle"
+          type="button"
+          aria-label="Switch language"
         >
-          <path
-            d="M10 12 6 8l4-4"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        Home
-      </a>
+          <span data-lang="en" class="active">EN</span
+          ><span aria-hidden="true">/</span><span data-lang="vi">VN</span>
+        </button>
+      </div>
       <h1>
         <a class="gallica-word gallica-word-link" href="/gallica/">Gallica</a>
         Search
@@ -974,10 +1130,17 @@
             id="search-input"
             type="text"
             placeholder="Search keywords..."
+            data-i18n-placeholder="searchPlaceholder"
             aria-label="Search Gallica"
+            data-i18n-aria-label="searchAria"
             autocomplete="off"
           />
-          <button class="search-submit" type="submit" aria-label="Search">
+          <button
+            class="search-submit"
+            type="submit"
+            aria-label="Search"
+            data-i18n-aria-label="searchButton"
+          >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-4-4" />
@@ -986,8 +1149,13 @@
         </form>
         <div class="search-filters">
           <details class="publication-filter" id="publication-filter">
-            <summary aria-label="Filter publications">
-              <span id="publication-filter-summary">Publications</span>
+            <summary
+              aria-label="Filter publications"
+              data-i18n-aria-label="filterPublications"
+            >
+              <span id="publication-filter-summary" data-i18n="publications"
+                >Publications</span
+              >
             </summary>
             <div class="publication-filter-menu">
               <div class="publication-filter-tools">
@@ -996,12 +1164,15 @@
                   id="publication-filter-search"
                   type="search"
                   placeholder="Find a publication..."
+                  data-i18n-placeholder="findPublication"
                   aria-label="Find a publication"
+                  data-i18n-aria-label="findPublication"
                 />
                 <button
                   class="publication-reset"
                   id="publication-reset"
                   type="button"
+                  data-i18n="reset"
                 >
                   Reset
                 </button>
@@ -1010,12 +1181,16 @@
                 class="publication-options"
                 id="publication-options"
                 aria-label="Filter by publication"
+                data-i18n-aria-label="filterByPublication"
               ></div>
             </div>
           </details>
           <details class="issue-year-filter" id="issue-year-filter">
-            <summary aria-label="Filter by issue year">
-              <span id="issue-year-summary">Between</span>
+            <summary
+              aria-label="Filter by issue year"
+              data-i18n-aria-label="filterByYear"
+            >
+              <span id="issue-year-summary" data-i18n="between">Between</span>
             </summary>
             <div class="issue-year-filter-menu">
               <div class="issue-year-range">
@@ -1028,8 +1203,9 @@
                   inputmode="numeric"
                   placeholder="1875"
                   aria-label="Start year"
+                  data-i18n-aria-label="startYear"
                 />
-                <span>to</span>
+                <span data-i18n="to">to</span>
                 <input
                   id="issue-year-end"
                   type="number"
@@ -1039,13 +1215,17 @@
                   inputmode="numeric"
                   placeholder="1975"
                   aria-label="End year"
+                  data-i18n-aria-label="endYear"
                 />
               </div>
             </div>
           </details>
           <details class="mode-filter" id="mode-filter">
-            <summary aria-label="Choose search mode">
-              <span id="mode-summary">Mode</span>
+            <summary
+              aria-label="Choose search mode"
+              data-i18n-aria-label="chooseSearchMode"
+            >
+              <span id="mode-summary" data-i18n="mode">Mode</span>
             </summary>
             <div class="mode-filter-menu">
               <label class="mode-option">
@@ -1055,62 +1235,93 @@
                   value="default"
                   checked
                 />
-                <span>Default</span>
+                <span data-i18n="defaultMode">Default</span>
               </label>
               <label class="mode-option">
                 <input type="radio" name="search-mode" value="exact" />
-                <span>Exact search</span>
+                <span data-i18n="exactSearch">Exact search</span>
               </label>
               <label class="mode-option">
                 <input type="radio" name="search-mode" value="ai" disabled />
-                <span>AI search (soon)</span>
+                <span data-i18n="aiSearchSoon">AI search (soon)</span>
               </label>
             </div>
           </details>
         </div>
       </div>
-      <!-- <section class="intro" id="intro" aria-labelledby="intro-title">
-        <img class="intro-banner" src="/gallica/gallica.svg" alt="" />
-        <h2 class="gallica-word" id="intro-title">
-          A smarter search for Indochina archives
-        </h2>
-        <p>
-          32 publications, 2436 issues and 252345 pages processed. Scroll for
-          in-progress issues ↓
-          <a href="https://google.com" target="_blank" rel="noopener">Donate me</a>
-        </p>
-        <ul id="publications-list"></ul>
-      </section> -->
-      <section class="intro" id="intro" aria-labelledby="on-this-day-title">
-        <div class="on-this-day-header">
-          <h2 class="on-this-day-title" id="on-this-day-title">On this day</h2>
-          <button
-            class="on-this-day-shuffle"
-            id="on-this-day-shuffle"
-            type="button"
-            aria-label="Show another page from this day"
-            title="Show another page from this day"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M16 3h5v5" />
-              <path d="M4 20 21 3" />
-              <path d="M21 16v5h-5" />
-              <path d="M15 15l6 6" />
-              <path d="M4 4l5 5" />
-            </svg>
-          </button>
-        </div>
-        <p class="on-this-day-status" id="on-this-day-status"></p>
-        <div class="on-this-day-card" id="on-this-day-card"></div>
-      </section>
+      <div class="intro" id="intro">
+        <section aria-labelledby="on-this-day-title">
+          <div class="on-this-day-header">
+            <h2
+              class="on-this-day-title"
+              id="on-this-day-title"
+              data-i18n="onThisDay"
+            >
+              On this day
+            </h2>
+            <button
+              class="on-this-day-shuffle"
+              id="on-this-day-shuffle"
+              type="button"
+              aria-label="Show another page from this day"
+              data-i18n-aria-label="shuffleGallica"
+              title="Show another page from this day"
+              data-i18n-title="shuffleGallica"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 3h5v5" />
+                <path d="M4 20 21 3" />
+                <path d="M21 16v5h-5" />
+                <path d="M15 15l6 6" />
+                <path d="M4 4l5 5" />
+              </svg>
+            </button>
+          </div>
+          <p class="on-this-day-status" id="on-this-day-status"></p>
+          <div class="on-this-day-card" id="on-this-day-card"></div>
+        </section>
+        <section aria-labelledby="about-title">
+          <h2 class="about-heading" id="about-title">
+            <span data-i18n="about">About</span>
+            <span class="about-select">
+              <select
+                id="about-pub-select"
+                aria-label="Choose a publication"
+              ></select>
+            </span>
+          </h2>
+          <article class="card about-card" aria-live="polite">
+            <div class="about-thumb-wrap" id="about-pub-thumb-wrap">
+              <img
+                class="thumb about-thumb"
+                id="about-pub-thumb"
+                alt=""
+                width="600"
+                height="400"
+                decoding="async"
+                fetchpriority="high"
+              />
+            </div>
+            <div class="card-body">
+              <p id="about-pub-description"></p>
+            </div>
+          </article>
+        </section>
+      </div>
       <p class="status" id="status"></p>
       <section class="results" id="results" aria-live="polite"></section>
-      <button class="load-more" id="load-more" type="button" hidden>
+      <button
+        class="load-more"
+        id="load-more"
+        type="button"
+        data-i18n="loadMore"
+        hidden
+      >
         Load more
       </button>
     </main>
     <footer class="footer">
-      Made by
+      <span data-i18n="madeBy">Made by</span>
       <a
         href="https://www.threads.com/@tomeyinhanoi"
         target="_blank"
@@ -1122,9 +1333,15 @@
       class="detail-panel"
       id="detail-modal"
       aria-label="Publication details"
+      data-i18n-aria-label="detailAria"
     >
       <section class="detail-media">
-        <button class="modal-close" type="button" aria-label="Close details">
+        <button
+          class="modal-close"
+          type="button"
+          aria-label="Close details"
+          data-i18n-aria-label="closeDetails"
+        >
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1135,6 +1352,7 @@
             class="zoom-button zoom-out"
             type="button"
             aria-label="Zoom out"
+            data-i18n-aria-label="zoomOut"
           >
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1144,6 +1362,7 @@
             class="zoom-button zoom-in"
             type="button"
             aria-label="Zoom in"
+            data-i18n-aria-label="zoomIn"
           >
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1152,7 +1371,8 @@
           </button>
         </div>
         <div class="pan-controls" hidden>
-          <button class="pan-button pan-up" type="button" aria-label="Pan up">
+          <button class="pan-button pan-up" type="button" aria-label="Pan up"
+            data-i18n-aria-label="panUp">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <polyline points="18 15 12 9 6 15"></polyline>
             </svg>
@@ -1161,6 +1381,7 @@
             class="pan-button pan-left"
             type="button"
             aria-label="Pan left"
+            data-i18n-aria-label="panLeft"
           >
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"></polyline>
@@ -1170,6 +1391,7 @@
             class="pan-button pan-down"
             type="button"
             aria-label="Pan down"
+            data-i18n-aria-label="panDown"
           >
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
@@ -1179,6 +1401,7 @@
             class="pan-button pan-right"
             type="button"
             aria-label="Pan right"
+            data-i18n-aria-label="panRight"
           >
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <polyline points="9 18 15 12 9 6"></polyline>
@@ -1189,6 +1412,7 @@
           class="carousel-button carousel-prev"
           type="button"
           aria-label="Previous page"
+            data-i18n-aria-label="previousPage"
         >
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
@@ -1196,12 +1420,15 @@
         </button>
         <div class="page-stage">
           <div class="image-loading" id="image-loading">
-            <span id="image-loading-text">Fetching page image...</span>
+            <span id="image-loading-text" data-i18n="fetchingPageImage"
+              >Fetching page image...</span
+            >
             <div
               class="fetch-progress indeterminate"
               id="fetch-progress"
               role="progressbar"
               aria-label="Fetching page image"
+              data-i18n-aria-label="fetchingPageImageAria"
             >
               <span></span>
             </div>
@@ -1213,6 +1440,7 @@
           class="carousel-button carousel-next"
           type="button"
           aria-label="Next page"
+            data-i18n-aria-label="nextPage"
         >
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"></polyline>
@@ -1232,7 +1460,7 @@
             aria-expanded="false"
             aria-controls="about-description"
           >
-            About
+            <span data-i18n="aboutButton">About</span>
             <svg
               class="icon about-chevron"
               viewBox="0 0 24 24"
@@ -1252,16 +1480,25 @@
             id="publication-link"
             target="_blank"
             rel="noopener"
+            data-i18n="viewPublication"
             >View publication on Gallica</a
           >
         </div>
         <p class="detail-summary">
-          <strong>Summary:</strong> <span id="detail-summary"></span>
+          <strong data-i18n="summaryLabel">Summary:</strong>
+          <span id="detail-summary"></span>
         </p>
-        <a class="page-link" id="page-link" target="_blank" rel="noopener"
+        <a
+          class="page-link"
+          id="page-link"
+          target="_blank"
+          rel="noopener"
+          data-i18n="viewPage"
           >View page on Gallica</a
         >
-        <h3 class="detail-text-title">Extracted text</h3>
+        <h3 class="detail-text-title" data-i18n="extractedText">
+          Extracted text
+        </h3>
         <p class="detail-text" id="detail-text"></p>
       </section>
       <br />
@@ -1502,6 +1739,266 @@
     </script> -->
 
     <script>
+      const STRINGS = {
+  "en": {
+    "home": "Home",
+    "searchPlaceholder": "Search keywords...",
+    "searchAria": "Search Gallica",
+    "searchButton": "Search",
+    "filterPublications": "Filter publications",
+    "publications": "Publications",
+    "publicationsCount": "Publications ({count})",
+    "findPublication": "Find a publication...",
+    "reset": "Reset",
+    "filterByPublication": "Filter by publication",
+    "filterByYear": "Filter by issue year",
+    "between": "Between",
+    "betweenRange": "Between {start} to {end}",
+    "to": "to",
+    "startYear": "Start year",
+    "endYear": "End year",
+    "chooseSearchMode": "Choose search mode",
+    "mode": "Mode",
+    "modeValue": "Mode: {value}",
+    "defaultMode": "Default",
+    "exactSearch": "Exact search",
+    "aiSearch": "AI search",
+    "aiSearchSoon": "AI search (soon)",
+    "onThisDay": "On this day",
+    "shuffleGallica": "Show another page from this day",
+    "about": "About",
+    "choosePublication": "Choose a publication",
+    "aboutMissing": "A description is not yet available for this publication.",
+    "loadMore": "Load more",
+    "loading": "Loading...",
+    "searching": "Searching...",
+    "loadingMore": "Loading more...",
+    "searchFailed": "Search failed.",
+    "unableToLoad": "Unable to load.",
+    "unableToLoadOnThisDay": "Unable to load On this day.",
+    "noArchive": "No archive found for today.",
+    "noResultsFound": "No results found.",
+    "resultsShown": "{count} results shown",
+    "openPublication": "Open {name}",
+    "viewMore": "view more",
+    "showLess": "show less",
+    "fetchingPageImage": "Fetching page image...",
+    "fetchingPageImageAria": "Fetching page image",
+    "loadingImageDirect": "Loading image from Gallica...",
+    "cannotFetchImage": "Cannot fetch image. Try \"View page on Gallica\" or check your network connection.",
+    "page": "Page {page}",
+    "pages": "Pages {start}-{end}",
+    "noExtractedText": "No extracted text for this page.",
+    "pageCounter": "Page {page} · {current} of {total}",
+    "imageAlt": "{name}, page {page}",
+    "unableLoadDetails": "Unable to load details.",
+    "detailAria": "Publication details",
+    "closeDetails": "Close details",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "panUp": "Pan up",
+    "panLeft": "Pan left",
+    "panDown": "Pan down",
+    "panRight": "Pan right",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "aboutButton": "About",
+    "viewPublication": "View publication on Gallica",
+    "summaryLabel": "Summary:",
+    "viewPage": "View page on Gallica",
+    "extractedText": "Extracted text",
+    "dbUnavailable": "Database is currently not available. Please try later.",
+    "switchLanguage": "Switch language",
+    "madeBy": "Made by"
+  },
+  "vi": {
+    "home": "Home",
+    "searchPlaceholder": "Tìm từ khoá...",
+    "searchAria": "Tìm kiếm Gallica",
+    "searchButton": "Tìm kiếm",
+    "filterPublications": "Lọc ấn phẩm",
+    "publications": "Ấn phẩm",
+    "publicationsCount": "Ấn phẩm ({count})",
+    "findPublication": "Tìm ấn phẩm...",
+    "reset": "Đặt lại",
+    "filterByPublication": "Lọc theo ấn phẩm",
+    "filterByYear": "Lọc theo năm phát hành",
+    "between": "Thời gian",
+    "betweenRange": "Từ {start} đến {end}",
+    "to": "đến",
+    "startYear": "Năm bắt đầu",
+    "endYear": "Năm kết thúc",
+    "chooseSearchMode": "Chọn chế độ tìm kiếm",
+    "mode": "Chế độ",
+    "modeValue": "Chế độ: {value}",
+    "defaultMode": "Mặc định",
+    "exactSearch": "Tìm kiếm chính xác",
+    "aiSearch": "Tìm kiếm AI",
+    "aiSearchSoon": "Tìm kiếm AI (sắp ra mắt)",
+    "onThisDay": "Ngày này năm xưa",
+    "shuffleGallica": "Hiển thị trang khác trong ngày này",
+    "about": "Về",
+    "choosePublication": "Chọn ấn phẩm",
+    "aboutMissing": "Thông tin về ấn phẩm này hiện chưa có.",
+    "loadMore": "Tải thêm",
+    "loading": "Đang tải...",
+    "searching": "Đang tìm kiếm...",
+    "loadingMore": "Đang tải thêm...",
+    "searchFailed": "Tìm kiếm thất bại.",
+    "unableToLoad": "Không thể tải.",
+    "unableToLoadOnThisDay": "Không thể tải mục Ngày này năm xưa.",
+    "noArchive": "Không tìm thấy báo lưu trữ cho ngày hôm nay.",
+    "noResultsFound": "Không tìm thấy kết quả.",
+    "resultsShown": "Đã hiển thị {count} kết quả",
+    "openPublication": "Mở {name}",
+    "viewMore": "xem thêm",
+    "showLess": "thu gọn",
+    "fetchingPageImage": "Đang tải ảnh trang...",
+    "fetchingPageImageAria": "Đang tải ảnh trang",
+    "loadingImageDirect": "Đang tải ảnh từ Gallica...",
+    "cannotFetchImage": "Không thể tải ảnh. Hãy thử \"Xem trang trên Gallica\" hoặc kiểm tra kết nối mạng.",
+    "page": "Trang {page}",
+    "pages": "Trang {start}-{end}",
+    "noExtractedText": "Trang này chưa có văn bản trích xuất.",
+    "pageCounter": "Trang {page} · {current} / {total}",
+    "imageAlt": "{name}, trang {page}",
+    "unableLoadDetails": "Không thể tải chi tiết.",
+    "detailAria": "Chi tiết ấn phẩm",
+    "closeDetails": "Đóng chi tiết",
+    "zoomOut": "Thu nhỏ",
+    "zoomIn": "Phóng to",
+    "panUp": "Di chuyển lên",
+    "panLeft": "Di chuyển sang trái",
+    "panDown": "Di chuyển xuống",
+    "panRight": "Di chuyển sang phải",
+    "previousPage": "Trang trước",
+    "nextPage": "Trang sau",
+    "aboutButton": "Về",
+    "viewPublication": "Xem ấn phẩm trên Gallica",
+    "summaryLabel": "Tóm tắt:",
+    "viewPage": "Xem trang trên Gallica",
+    "extractedText": "Văn bản trích xuất",
+    "dbUnavailable": "Cơ sở dữ liệu hiện không khả dụng. Vui lòng thử lại sau.",
+    "switchLanguage": "Chuyển ngôn ngữ",
+    "madeBy": "Thực hiện bởi"
+  }
+};
+      let currentLang = "en";
+      const t = (key, vars = {}) =>
+        (STRINGS[currentLang][key] || "").replace(
+          /\{(\w+)\}/g,
+          (_, name) => vars[name]
+        );
+      const PUB_INFO = {
+  "Achats et ventes": "A short Indochina trade sheet from 1927 to 1929, with 55 issues. It is basically a practical market notice board for buying, selling, and small commercial ads, so it belongs to the classifieds niche rather than general news.",
+  "Annuaire administratif de l'Indochine": "Official administrative directory of French Indochina published from 1926 to 1937, with 10 issues in the dataset. It is a reference annual listing government services, officials, and administrative divisions across the colony.",
+  "Annuaire de la Cochinchine Française": "Colonial directory of Cochinchina published from 1870 to 1888, with 5 issues. It records the administrations, courts, communes, and notable residents of the southern colony in an annual reference format.",
+  "Annuaire général de l'Indochine": "Annual reference published in Hanoi from 1900 to 1925, with 38 issues. It began as a merged colonial directory and later split into administrative and commercial parts, making it a useful guide to officials, firms, and residents rather than a newspaper.",
+  "Bulletin administratif de l'Annam": "Official protectorate bulletin for Annam, published from 1902 to 1944 in 471 issues. It records decrees, appointments, notices, and circulars, so it functions as a core government gazette for the colony's administrative life.",
+  "Bulletin administratif du Tonkin": "Official Tonkin bulletin from 1902 to 1944, with 195 issues. The content is mostly decrees, notices, and regulatory updates, making it a straight administrative source for the protectorate rather than a public newspaper.",
+  "Bulletin de l'Agence économique de l'Indochine": "Issued by the Agence économique de l'Indochine, founded in 1917, and published from 1928 to 1937 in 38 issues. Gallica places it in the Sarraut-era push to publicize colonial development, with trade notes, resource brochures, customs rules, and economic data for officials and investors.",
+  "Bulletin de la Chambre de commerce de Hanoï": "Bulletin of the Hanoi Chamber of Commerce, running from 1920 to 1937 in 138 issues. It tracks business conditions, prices, ports, and local commerce in the Tonkin capital, so it is a chamber bulletin for merchants and firms rather than a general paper.",
+  "Bulletin de la Société d'enseignement mutuel du Tonkin": "Bulletin of the Société d'enseignement mutuel du Tonkin, issued from 1922 to 1938 in 47 issues. It centers on education, mutual aid, and association life, giving a compact view of civic reform and school-minded networks in Tonkin.",
+  "Bulletin de la Société des études indochinoises": "Society bulletin of the Société des études indochinoises, published from 1884 to 1929 in 23 issues. It is a learned review for archaeology, history, religion, and ethnography, and its research line later continued through the Revue de la Société des études indochinoises.",
+  "Bulletin financier et économique de l'Indochine": "Short 1925 run with 49 issues. Gallica frames it as an organ defending and expanding colonial economic interests, with stock quotes, finance notes, and trade intelligence, so it reads like a specialist market sheet rather than a newspaper.",
+  "Bulletin général de l'instruction publique de l'Indochine - année": "Official education bulletin for French Indochina, issued from 1922 to 1944 in 218 issues. It covers school regulations, curricula, inspections, examinations, and teaching appointments across the colony's education service.",
+  "Bulletin officiel de l'Annam et du Tonkin": "Official gazette for Annam and Tonkin, issued from 1873 to 1900 in 279 issues. It publishes decrees, notices, and administrative acts from the early protectorate system, making it one of the key legal sources for the period.",
+  "Bulletin officiel de l'Expédition de Cochinchine": "Official bulletin of the Cochinchina expedition, running from 1861 to 1887 in 248 issues. It combines military and civil notices from the conquest period, so it is a source for early French colonial administration rather than a newspaper in the modern sense.",
+  "Bulletin officiel de l'Indochine française": "Main official bulletin of French Indochina from 1889 to 1913, with 433 issues. It carries laws, decrees, appointments, and circulars for the union, making it the central colonial gazette for the period.",
+  "Bulletin officiel du Commissariat de la République Française au Tonkin": "Postwar official bulletin of the French Republic commissariat in Tonkin, issued from 1948 to 1949 in 27 issues. It is a narrow administrative record of orders and notices from the late colonial transition, useful for tracking the shift back to French control.",
+  "Bulletin officiel du Commissariat de la République Française en Annam": "Official bulletin of the French Republic commissariat in Annam, published from 1947 to 1949 in 52 issues. The content is administrative and regulatory, reflecting the postwar colonial transition in central Vietnam.",
+  "Bulletin officiel du Commissariat de la République française dans le Centre Viet-Nam": "Official bulletin for the French Republic commissariat in Central Vietnam, running from 1949 to 1952 in 57 issues. It carries official notices, decrees, and bureaucratic updates for the region during the associated-states period.",
+  "Bulletin officiel du Haut-commissariat France Indochine": "High Commission official bulletin from 1952 to 1954, with 160 issues. It belongs to the final colonial phase and carries high-commission orders and notices right up to the end of French Indochina.",
+  "Bulletin officiel du Ministère des colonies": "Official bulletin of the Ministry of Colonies, published from 1894 to 1942 in 582 issues. It records colonial policy, legal acts, and administrative circulars, so it is one of the broadest state-level sources in the set.",
+  "Bulletin économique de l'Indochine": "Long-running economic bulletin from 1898 to 1944 in 283 issues. The BnF notes that it gathers reports and statistics scattered across colonial services, so it is especially strong on agriculture, mining, finance, weather, and trade rather than narrative news.",
+  "Chantecler": "Hanoi biweekly by C.-L. Achard, published from 1932 to 1939 in 611 issues. The title mixes literary, satirical, humorous, and political material, which makes it one of the livelier French-language magazines tied to colonial urban culture.",
+  "Chantecler revue": "Short companion title from 1934, with 29 issues. It is an illustrated weekly attached to the Chantecler circle, so it looks more like a lighter side-project than a full standalone newspaper.",
+  "Communiqué de la presse indochinoise / Agence économique de": "Press bulletin issued by the Agence économique de l'Indochine from 1919 to 1927, with 119 issues. It circulated official notices, economic news, and information for newspapers on colonial development and commerce.",
+  "Compte administratif du budget local du Tonkin": "Official fiscal account for Tonkin from 1900 to 1941, in 39 issues. It is a budget ledger rather than a newspaper, tracking revenues, spending, and public accounts, which makes it valuable for colonial finance history.",
+  "Conseil des intérêts français, économique et financiers du": "Bulletin of the Council of French Economic and Financial Interests, published from 1929 to 1938 in 8 issues. It documents meetings and positions of colonial business and finance representatives in Indochina.",
+  "En avant (Paris. 1882)": "French radical-socialist newspaper based in Paris, founded in 1882, with 1,306 issues in the collection running from 1882 to 1942. It carried republican politics, commentary, and party news connected to French Indochina and the wider empire.",
+  "Journal judiciaire de l'Indochine française": "Judicial journal for French Indochina, issued from 1890 to 1953 in 185 issues. It focuses on courts, legal notices, and procedural information, so it is the long-running legal companion to the colony's official gazettes.",
+  "Journal officiel de l'Indo-Chine française": "Main official journal of French Indochina from 1893 to 1901, spanning 937 issues. It is the central gazette for laws and decrees, and its sheer volume makes it one of the densest administrative serials in the collection.",
+  "L'Association amicale fonctionnaires Indochine": "Association bulletin for Indochina officials from 1925 to 1931, with 8 issues. It covered member news, professional solidarity, and mutual aid, and belongs to the niche world of personnel associations rather than public press.",
+  "L'Avant-garde": "Very short-lived Saigon/Cochinchina title from 1929, with only 4 issues. Gallica describes it as an organ defending exclusively Cochinchinese interests, so it sits in the politically charged local press rather than in broad news publishing.",
+  "L'Avenir du Tonkin": "Founded in Hanoi by MM. Chesnay and de Boisadam, with Gourret as editor-in-chief, this paper ran from 1884 to 1941 and reached 9,485 issues. Gallica calls it commercial, agricultural, and industrial; studies also describe it as the first French-language newspaper for Hanoi's European community, which makes it a key voice in colonial urban life.",
+  "L'Exposition de Hanoï": "Special exposition paper from 1902 to 1903, with 18 issues. It was tied to the Hanoi exposition organized under Paul Thomé and Paul Doumer, so it is promotional and event-driven, designed to document the fair, its displays, and colonial spectacle rather than daily news.",
+  "L'Extrême-Orient (Hanoï)": "Hanoi-based French title from 1894 to 1899, with 525 issues. It belongs to the early colonial press in the northern capital and reads as a broad regional newspaper covering politics and society in the French-occupied urban sphere.",
+  "L'Indochine (Paris)": "Paris-based review of Indochina affairs, published from 1928 to 1934 in 106 issues. Gallica identifies it as a revue économique d'Extrême-Orient; it was founded by Bauduin de Belleval and directed by Léon Pagès, which gives it a metropolitan policy-and-business profile rather than a local colonial paper.",
+  "L'Oeuvre": "Illustrated weekly from 1936 to 1937, with 26 issues. It was a magazine-format publication aimed at culture and commentary more than hard news, closer to review culture than to a daily newspaper.",
+  "L'Ère nouvelle": "Bi-weekly organ of the Parti travailliste annamite, issued from 1926 to 1929 in 219 issues. It is one of the more overtly political titles in the set, tied to Vietnamese labor and reform currents rather than the colonial official press.",
+  "L'Écho annamite": "Directed and owned by Vo-Van-Thom, L'Écho annamite ran from 1920 to 1944 in 3,069 issues and explicitly defended Franco-Annamite interests. It is one of the best-known hybrid colonial/Vietnamese newspapers in Saigon, and it stayed influential across the interwar years.",
+  "L'Éveil économique de l'Indochine bulletin hebdomadaire": "Weekly bulletin directed by H. Cucherousset, running from 1918 to 1935 in 625 issues. The BnF describes it as the paper that accompanied Indochina's economic growth, so its core is markets, enterprise, and colonial development rather than general news.",
+  "La Nouvelle revue indochinoise": "Review directed by Christiane Fournier, published from 1936 to 1940 in 42 issues. It reads as a literary and cultural platform, and the fact that a woman directed it gives it a useful distinction inside a press field that was otherwise overwhelmingly male.",
+  "La Plume indochinoise": "A literary and artistic review from 1912 to 1913, with 21 issues. It belongs to the small but important francophone cultural press of colonial Indochina, where writers used short-lived magazines to test ideas, publish criticism, and build a literary public.",
+  "Le Journal de Saïgon": "French-language daily of information from Saigon, published from 1945 to 1947 in 675 issues. It belongs to the immediate postwar press and shows the city moving through the Japanese surrender, the return of French authorities, and the first years of renewed conflict.",
+  "Le Nouvelliste d'Indochine": "Weekly political, economic, and literary paper from 1936 to 1942 in 314 issues. It was a general colonial news title with commentary, combining politics, business, and literature rather than acting as a specialist bulletin.",
+  "Les Affiches saïgonnaises": "Saigon advertising sheet for Cochinchina, Cambodia, and Annam, issued from 1918 to 1923 in 192 issues. Gallica calls it a journal hebdomadaire and organe de publicité, so its strength is classifieds, legal notices, and commercial postings, not editorial journalism.",
+  "Moniteur du protectorat de l'Annam et du Tonkin": "Early protectorate moniteur from 1886 to 1888, with 33 issues. It functions as the official notice board of the Annam-Tonkin protectorate, with decrees, administrative orders, and government text from the first years of French control.",
+  "Radio-Saïgon": "Bulletin hebdomadaire of the Compagnie franco-indochinoise de radiophonie, issued from 1931 to 1932 in 46 issues. It is a rare media title rather than a news newspaper, built around broadcast schedules and station-linked information from early radio Saigon.",
+  "Recueil des arrêts du Conseil d'État": "Collection of rulings by the French Conseil d'État, published from 1848 to 1954 with 79 issues. It reports administrative case law and legal decisions relevant to French governance, including colonial administration.",
+  "Saïgon républicain": "Organe of the Parti républicain-radical et radical-socialiste en Extrême-Orient, running from 1888 to 1889 in 81 issues. It is a clearly political paper, tied to the republican camp in colonial Saigon and useful for tracking factional French politics overseas.",
+  "Saïgon-potins": "Humoristic weekly from 1929, with only 6 issues. Its tiny run and gossip-friendly title make it a snapshot of Saigon social life, light commentary, and local amusement rather than serious news coverage.",
+  "Thời thế": "Vietnamese-language illustrated daily from 1940 to 1941, in 64 issues. Gallica labels it a grand quotidien d'informations illustré, and surviving pages show it as part of the wartime press climate; the title itself points to changing times and social pressure.",
+  "Tin-Điền": "Vietnamese title from 1946, with 217 issues, centered on farming and land. The niche is clear enough to place it in the postwar agrarian press, where land, production, and rural recovery mattered more than general news.",
+  "Tân-Văn": "Founded and run in Saigon by Trần Thị Hiệp, with Phan Văn Thiết as editor, Tân-Văn appeared from 1934 to 1936 in 91 issues. It sits in the modern Vietnamese weekly press and is especially notable as a woman-led publishing venture at a time when that was still unusual.",
+  "Ville de Hanoï : bulletin municipal": "Municipal bulletin of the City of Hanoi, published from 1922 to 1936 in 138 issues. It is the city administration's official voice, packed with local notices, urban regulations, and civic business, and it gives a good window into the modernization of colonial Hanoi."
+};
+      const PUB_INFO_VI = {
+  "Achats et ventes": "Tờ tin thương mại ngắn ngủi ở Đông Dương, phát hành từ 1927 đến 1929 với 55 số. Nội dung chủ yếu là bảng thông báo mua bán, rao vặt và quảng cáo nhỏ, nên thuộc dạng báo rao vặt hơn là tin tức tổng hợp.",
+  "Annuaire administratif de l'Indochine": "Niên giám hành chính chính thức của Liên bang Đông Dương, xuất bản từ 1926 đến 1937 với 10 số. Đây là tài liệu tham khảo thường niên liệt kê các cơ quan chính quyền, quan chức và đơn vị hành chính trên toàn thuộc địa.",
+  "Annuaire de la Cochinchine Française": "Niên giám thuộc địa Nam Kỳ, phát hành từ 1870 đến 1888 với 5 số. Tài liệu ghi chép các cơ quan hành chính, tòa án, làng xã và những cư dân có tiếng ở miền nam thuộc địa.",
+  "Annuaire général de l'Indochine": "Niên giám tham khảo xuất bản tại Hà Nội từ 1900 đến 1925 với 38 số. Ban đầu là danh bạ thuộc địa hợp nhất, sau tách thành phần hành chính và phần thương mại, hữu ích để tra cứu quan chức, công ty và cư dân.",
+  "Bulletin administratif de l'Annam": "Công báo hành chính của chính quyền bảo hộ Annam, phát hành từ 1902 đến 1944 với 471 số. Nội dung gồm sắc lệnh, quyết định bổ nhiệm, thông báo và thông tư, là nguồn công báo cốt lõi về đời sống hành chính thuộc địa.",
+  "Bulletin administratif du Tonkin": "Công báo chính thức của Bắc Kỳ từ 1902 đến 1944 với 195 số. Phần lớn nội dung là sắc lệnh, thông báo và quy định hành chính, nên là nguồn tư liệu trực tiếp về bộ máy bảo hộ hơn là báo chí công chúng.",
+  "Bulletin de l'Agence économique de l'Indochine": "Ấn phẩm của Phòng Kinh tế Đông Dương, thành lập năm 1917 và phát hành từ 1928 đến 1937 với 38 số. Gallica xếp tờ này vào chiến dịch thời Sarraut nhằm quảng bá phát triển thuộc địa, gồm ghi chú thương mại, tài liệu tài nguyên, quy tắc hải quan và số liệu kinh tế cho quan chức và nhà đầu tư.",
+  "Bulletin de la Chambre de commerce de Hanoï": "Tập san của Phòng Thương mại Hà Nội, phát hành từ 1920 đến 1937 với 138 số. Tờ này theo dõi tình hình kinh doanh, giá cả, cảng biển và thương mại ở Hà Nội, phục vụ giới thương nhân và doanh nghiệp Bắc Kỳ.",
+  "Bulletin de la Société d'enseignement mutuel du Tonkin": "Tập san của Hội Truyền bá học vấn Bắc Kỳ, phát hành từ 1922 đến 1938 với 47 số. Nội dung xoay quanh giáo dục, tương trợ và đời sống hội đoàn, phản ánh các phong trào cải cách dân sự và giáo dục ở Bắc Kỳ.",
+  "Bulletin de la Société des études indochinoises": "Tập san của Hội Nghiên cứu Đông Dương, phát hành từ 1884 đến 1929 với 23 số. Đây là tạp chí học thuật về khảo cổ, lịch sử, tôn giáo và dân tộc học, sau này được tiếp nối qua Revue de la Société des études indochinoises.",
+  "Bulletin financier et économique de l'Indochine": "Đợt phát hành ngắn năm 1925 với 49 số. Gallica mô tả tờ này như tiếng nói bảo vệ và mở rộng lợi ích kinh tế thuộc địa, gồm giá chứng khoán, tin tài chính và thông tin thương mại, giống một bản tin thị trường chuyên ngành hơn là báo tổng hợp.",
+  "Bulletin général de l'instruction publique de l'Indochine - année": "Công báo giáo dục chính thức của Đông Dương, phát hành từ 1922 đến 1944 với 218 số. Nội dung gồm quy định trường học, chương trình giảng dạy, thanh tra, thi cử và bổ nhiệm giáo viên trong ngành giáo dục toàn thuộc địa.",
+  "Bulletin officiel de l'Annam et du Tonkin": "Công báo chính thức của Annam và Bắc Kỳ, phát hành từ 1873 đến 1900 với 279 số. Tờ đăng sắc lệnh, thông báo và văn bản hành chính thời kỳ đầu của chế độ bảo hộ, là một trong những nguồn pháp lý quan trọng của giai đoạn này.",
+  "Bulletin officiel de l'Expédition de Cochinchine": "Công báo chính thức của Đoàn viễn chinh Nam Kỳ, phát hành từ 1861 đến 1887 với 248 số. Tờ kết hợp thông báo quân sự và dân sự thời kỳ chinh phục, là nguồn tư liệu về chính quyền thuộc địa Pháp buổi đầu.",
+  "Bulletin officiel de l'Indochine française": "Công báo chính thức chính của Đông Dương thuộc Pháp từ 1889 đến 1913 với 433 số. Tờ đăng luật, sắc lệnh, bổ nhiệm và thông tư của Liên bang Đông Dương, là công báo trung tâm của thuộc địa trong giai đoạn này.",
+  "Bulletin officiel du Commissariat de la République Française au Tonkin": "Công báo chính thức thời hậu chiến của Ủy ban Cộng hòa Pháp tại Bắc Kỳ, phát hành từ 1948 đến 1949 với 27 số. Đây là hồ sơ hành chính hẹp ghi lệnh và thông báo thời kỳ chuyển tiếp cuối thuộc địa, hữu ích để theo dõi quá trình trở lại kiểm soát của Pháp.",
+  "Bulletin officiel du Commissariat de la République Française en Annam": "Công báo chính thức của Ủy ban Cộng hòa Pháp tại Annam, phát hành từ 1947 đến 1949 với 52 số. Nội dung hành chính và quy định, phản ánh bước chuyển thuộc địa hậu chiến tại miền trung Việt Nam.",
+  "Bulletin officiel du Commissariat de la République française dans le Centre Viet-Nam": "Công báo chính thức của Ủy ban Cộng hòa Pháp tại Trung Việt, phát hành từ 1949 đến 1952 với 57 số. Tờ đăng thông báo, sắc lệnh và cập nhật hành chính cho khu vực trong thời kỳ các quốc gia liên kết.",
+  "Bulletin officiel du Haut-commissariat France Indochine": "Công báo của Cao ủy Pháp tại Đông Dương từ 1952 đến 1954 với 160 số. Tờ thuộc giai đoạn cuối của thuộc địa Pháp, đăng lệnh và thông báo của Cao ủy cho đến khi Đông Dương thuộc Pháp chấm dứt.",
+  "Bulletin officiel du Ministère des colonies": "Công báo chính thức của Bộ Thuộc địa, phát hành từ 1894 đến 1942 với 582 số. Tờ ghi chép chính sách thuộc địa, văn bản pháp lý và thông tư hành chính, là một trong những nguồn cấp nhà nước rộng nhất trong bộ sưu tập.",
+  "Bulletin économique de l'Indochine": "Bản tin kinh tế dài hơi từ 1898 đến 1944 với 283 số. BnF ghi nhận tờ này tập hợp báo cáo và thống kê từ nhiều cơ quan thuộc địa, đặc biệt mạnh về nông nghiệp, khai mỏ, tài chính, thời tiết và thương mại.",
+  "Chantecler": "Tuần báo (mỗi hai tuần) tại Hà Nội do C.-L. Achard phụ trách, phát hành từ 1932 đến 1939 với 611 số. Tờ trộn văn học, châm biếm, hài hước và chính trị, là một trong những tạp chí tiếng Pháp sôi nổi gắn với văn hóa đô thị thuộc địa.",
+  "Chantecler revue": "Ấn phẩm đồng hành ngắn năm 1934 với 29 số. Đây là tuần báo có minh họa gắn với hội Chantecler, mang tính giải trí hơn là một tờ báo độc lập.",
+  "Communiqué de la presse indochinoise / Agence économique de": "Bản tin báo chí do Phòng Kinh tế Đông Dương phát hành từ 1919 đến 1927 với 119 số. Tờ chuyển thông báo chính thức, tin kinh tế và thông tin cho báo chí về phát triển và thương mại thuộc địa.",
+  "Compte administratif du budget local du Tonkin": "Bản quyết toán ngân sách chính thức của Bắc Kỳ từ 1900 đến 1941 với 39 số. Đây là sổ ngân sách hơn là báo, theo dõi thu, chi và tài khoản công, có giá trị cho lịch sử tài chính thuộc địa.",
+  "Conseil des intérêts français, économique et financiers du": "Tập san của Hội đồng Lợi ích Pháp về kinh tế và tài chính, phát hành từ 1929 đến 1938 với 8 số. Tài liệu ghi lại các phiên họp và lập trường của đại diện doanh nghiệp, tài chính thuộc địa tại Đông Dương.",
+  "En avant (Paris. 1882)": "Báo cấp tiến - xã hội chủ nghĩa Pháp tại Paris, thành lập năm 1882, với 1.306 số trải từ 1882 đến 1942. Tờ đăng chính trị cộng hòa, bình luận và tin đảng, có liên hệ với Đông Dương thuộc Pháp và đế quốc Pháp rộng hơn.",
+  "Journal judiciaire de l'Indochine française": "Tạp chí tư pháp của Đông Dương thuộc Pháp, phát hành từ 1890 đến 1953 với 185 số. Tờ tập trung vào tòa án, thông báo pháp lý và thủ tục tố tụng, là ấn phẩm pháp lý đồng hành lâu năm với công báo thuộc địa.",
+  "Journal officiel de l'Indo-Chine française": "Công báo chính của Đông Dương thuộc Pháp từ 1893 đến 1901 với 937 số. Đây là công báo trung tâm đăng luật và sắc lệnh, khối lượng lớn khiến nó trở thành một trong những ấn phẩm hành chính dày đặc nhất trong bộ sưu tập.",
+  "L'Association amicale fonctionnaires Indochine": "Tập san nhỏ của Hội Ái hữu công chức Đông Dương từ 1925 đến 1931 với 8 số. Nội dung gồm tin hội viên, tình đoàn kết nghề nghiệp và tương trợ, thuộc dạng ấn phẩm của hội công chức hơn là báo chí công chúng.",
+  "L'Avant-garde": "Tờ báo ngắn ngủi ở Sài Gòn/Nam Kỳ năm 1929 với chỉ 4 số. Gallica mô tả đây là tiếng nói bảo vệ độc quyền lợi ích Nam Kỳ, nằm trong dòng báo chí địa phương giàu tính chính trị.",
+  "L'Avenir du Tonkin": "Do hai ông Chesnay và de Boisadam sáng lập tại Hà Nội, với Gourret làm chủ bút, tờ báo phát hành từ 1884 đến 1941 với 9.485 số. Gallica gọi đây là tờ thương mại, nông nghiệp và công nghiệp; các nghiên cứu cũng xem đây là báo tiếng Pháp đầu tiên cho cộng đồng người Pháp tại Hà Nội, tiếng nói quan trọng của đời sống đô thị thuộc địa.",
+  "L'Exposition de Hanoï": "Báo đặc biệt về Triển lãm Hà Nội từ 1902 đến 1903 với 18 số. Tờ gắn với triển lãm do Paul Thomé và Paul Doumer tổ chức, nên mang tính quảng bá và sự kiện, ghi lại gian hàng, hoạt động và quang cảnh thuộc địa.",
+  "L'Extrême-Orient (Hanoï)": "Tờ tiếng Pháp tại Hà Nội từ 1894 đến 1899 với 525 số. Tờ thuộc báo chí thuộc địa buổi đầu ở thủ đô phía bắc, đưa tin chính trị và xã hội trong phạm vi đô thị do Pháp chiếm đóng.",
+  "L'Indochine (Paris)": "Tạp chí về các vấn đề Đông Dương đặt tại Paris, phát hành từ 1928 đến 1934 với 106 số. Gallica xác định đây là tạp chí kinh tế Viễn Đông; do Bauduin de Belleval sáng lập và Léon Pagès điều hành, nên có góc nhìn chính sách và kinh doanh từ chính quốc hơn là báo địa phương.",
+  "L'Oeuvre": "Tuần báo minh họa ngắn từ 1936 đến 1937 với 26 số. Tờ theo định dạng tạp chí hướng đến văn hóa và bình luận hơn là tin nóng, nằm gần dòng tạp chí phê bình văn học.",
+  "L'Ère nouvelle": "Cơ quan xuất bản hai lần mỗi tuần của Đảng Lao động Annam, phát hành từ 1926 đến 1929 với 219 số. Đây là một trong những tờ có lập trường chính trị rõ rệt nhất trong bộ sưu tập, gắn với phong trào lao động và cải cách Việt Nam.",
+  "L'Écho annamite": "Do Võ Văn Thơm làm chủ và điều hành, L'Écho annamite phát hành từ 1920 đến 1944 với 3.069 số, bảo vệ lợi ích Pháp - Annam. Đây là một trong những tờ báo lai thuộc địa/Việt Nam nổi tiếng nhất Sài Gòn, có ảnh hưởng suốt thời kỳ giữa hai cuộc chiến.",
+  "L'Éveil économique de l'Indochine bulletin hebdomadaire": "Tuần báo do H. Cucherousset điều hành, phát hành từ 1918 đến 1935 với 625 số. BnF mô tả tờ này đồng hành với tăng trưởng kinh tế Đông Dương, nội dung cốt lõi là thị trường, doanh nghiệp và phát triển thuộc địa.",
+  "La Nouvelle revue indochinoise": "Tạp chí do Christiane Fournier điều hành, phát hành từ 1936 đến 1940 với 42 số. Đây là diễn đàn văn học và văn hóa; việc do một phụ nữ điều hành tạo nét khác biệt trong khu vực báo chí vốn chủ yếu do nam giới.",
+  "La Plume indochinoise": "Tạp chí văn học và nghệ thuật từ 1912 đến 1913 với 21 số. Tờ thuộc dòng báo chí văn hóa tiếng Pháp nhỏ nhưng quan trọng của Đông Dương thuộc địa, nơi các nhà văn dùng tạp chí ngắn ngày để thử nghiệm ý tưởng, phê bình và xây dựng công chúng văn học.",
+  "Le Journal de Saïgon": "Nhật báo tiếng Pháp tại Sài Gòn, phát hành từ 1945 đến 1947 với 675 số. Tờ thuộc báo chí hậu chiến ngay sau khi Nhật đầu hàng, phản ánh thành phố qua thời kỳ Pháp trở lại và những năm đầu xung đột.",
+  "Le Nouvelliste d'Indochine": "Tuần báo chính trị, kinh tế và văn học từ 1936 đến 1942 với 314 số. Đây là tờ tin tức thuộc địa tổng hợp có bình luận, kết hợp chính trị, kinh doanh và văn học hơn là một bản tin chuyên ngành.",
+  "Les Affiches saïgonnaises": "Tờ rao vặt Sài Gòn cho Nam Kỳ, Campuchia và Annam, phát hành từ 1918 đến 1923 với 192 số. Gallica gọi đây là tuần báo và cơ quan quảng cáo, mạnh về rao vặt, thông báo pháp lý và tin thương mại hơn là bài báo biên tập.",
+  "Moniteur du protectorat de l'Annam et du Tonkin": "Công báo thời kỳ đầu của chế độ bảo hộ Annam - Bắc Kỳ từ 1886 đến 1888 với 33 số. Tờ là bảng thông báo chính thức của bảo hộ, đăng sắc lệnh, lệnh hành chính và văn bản chính phủ những năm đầu Pháp kiểm soát.",
+  "Radio-Saïgon": "Bản tin hàng tuần của Công ty Vô tuyến Pháp - Đông Dương, phát hành từ 1931 đến 1932 với 46 số. Đây là ấn phẩm truyền thông hiếm hoi, xoay quanh lịch phát sóng và thông tin gắn với đài phát thanh Sài Gòn thời sơ khai.",
+  "Recueil des arrêts du Conseil d'État": "Tuyển tập phán quyết của Hội đồng Nhà nước Pháp, phát hành từ 1848 đến 1954 với 79 số. Tờ ghi lại án lệ hành chính và quyết định pháp lý liên quan đến quản trị Pháp, bao gồm hành chính thuộc địa.",
+  "Saïgon républicain": "Cơ quan của Đảng Cấp tiến - Cấp tiến xã hội Pháp tại Viễn Đông, phát hành từ 1888 đến 1889 với 81 số. Tờ có lập trường chính trị rõ ràng, gắn với phe cộng hòa tại Sài Gòn thuộc địa, hữu ích để theo dõi xung đột phe phái Pháp ở hải ngoại.",
+  "Saïgon-potins": "Tuần báo hài hước năm 1929 với chỉ 6 số. Số lượng nhỏ và tên gọi thiên về chuyện phiếm khiến tờ này trở thành lát cắt đời sống xã hội Sài Gòn, bình luận nhẹ và giải trí hơn là tin tức nghiêm túc.",
+  "Thời thế": "Nhật báo có minh họa bằng tiếng Việt từ 1940 đến 1941 với 64 số. Gallica xếp đây là 'đại nhật báo thông tin có minh họa', và các trang còn lại cho thấy tờ thuộc bối cảnh báo chí thời chiến; chính nhan đề gợi thời cuộc và áp lực xã hội.",
+  "Tin-Điền": "Ấn phẩm tiếng Việt năm 1946 với 217 số, tập trung vào nông nghiệp và ruộng đất. Nội dung thuộc dòng báo chí nông nghiệp hậu chiến, bàn về đất đai, sản xuất và phục hồi nông thôn.",
+  "Tân-Văn": "Do bà Trần Thị Hiệp sáng lập và điều hành tại Sài Gòn, với Phan Văn Thiết làm chủ bút, Tân-Văn phát hành từ 1934 đến 1936 với 91 số. Tờ thuộc báo chí tuần tiếng Việt hiện đại và đáng chú ý là dự án xuất bản do phụ nữ lãnh đạo ở thời điểm còn hiếm.",
+  "Ville de Hanoï : bulletin municipal": "Tập san của chính quyền thành phố Hà Nội, phát hành từ 1922 đến 1936 với 138 số. Đây là tiếng nói chính thức của bộ máy đô thị, đầy thông báo địa phương, quy định đô thị và công việc dân sự, cho thấy quá trình hiện đại hóa Hà Nội thuộc địa."
+};
       const resultsElement = document.querySelector("#results");
       const searchForm = document.querySelector("#search-form");
       const searchInput = document.querySelector("#search-input");
@@ -1557,6 +2054,12 @@
       const detailSummary = document.querySelector("#detail-summary");
       const detailText = document.querySelector("#detail-text");
       const pageLink = document.querySelector("#page-link");
+      const aboutPubSelect = document.querySelector("#about-pub-select");
+      const aboutPubThumbWrap = document.querySelector("#about-pub-thumb-wrap");
+      const aboutPubThumb = document.querySelector("#about-pub-thumb");
+      const aboutPubDescription = document.querySelector(
+        "#about-pub-description"
+      );
       let currentQuery = "";
       let searchMode = "default";
       const selectedPublications = new Set();
@@ -1566,6 +2069,59 @@
       const publicationById = new Map(
         publications.map((publication) => [publication.id, publication])
       );
+
+      const aboutPubNames = Object.keys(PUB_INFO).sort((a, b) =>
+        a.localeCompare(b)
+      );
+      for (const name of aboutPubNames) {
+        aboutPubSelect.add(new Option(name, name));
+      }
+      aboutPubSelect.value = "L'Avenir du Tonkin";
+
+      function publicationThumbUrl(name) {
+        const slug = name
+          .toLocaleLowerCase("vi")
+          .replace(/đ/g, "d")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+        return `gallica_thumbs/${slug}.jpg?v=1`;
+      }
+
+      function localizedDescription(name, fallback = "") {
+        return (
+          (currentLang === "vi" && PUB_INFO_VI[name]) ||
+          PUB_INFO[name] ||
+          fallback
+        );
+      }
+
+      function renderAbout() {
+        const name = aboutPubSelect.value;
+        aboutPubDescription.textContent = localizedDescription(
+          name,
+          t("aboutMissing")
+        );
+        const thumbUrl = publicationThumbUrl(name);
+        aboutPubThumb.alt = name;
+        if (aboutPubThumb.getAttribute("src") === thumbUrl) return;
+        aboutPubThumb.onload = () => {
+          if (aboutPubThumb.getAttribute("src") === thumbUrl) {
+            aboutPubThumbWrap.hidden = false;
+          }
+        };
+        aboutPubThumb.onerror = () => {
+          if (aboutPubThumb.getAttribute("src") === thumbUrl) {
+            aboutPubThumbWrap.hidden = true;
+            aboutPubThumb.removeAttribute("src");
+          }
+        };
+        aboutPubThumb.src = thumbUrl;
+      }
+      aboutPubSelect.addEventListener("change", renderAbout);
+      renderAbout();
+
       let offset = 0;
       let detail = null;
       let detailPageIndex = 0;
@@ -1574,6 +2130,11 @@
       let onThisDayPool = [];
       let onThisDayCurrent = null;
       let onThisDayLoading = false;
+      let statusKey = "";
+      let statusCount = 0;
+      let onThisDayStatusKey = "";
+      let detailPubName = "";
+      let detailFallbackDescription = "";
       const apiCache = new Map();
       const imageCache = new Map();
       const imageLoads = new Map();
@@ -1619,8 +2180,8 @@
       function updatePublicationFilter() {
         const count = selectedPublications.size;
         publicationFilterSummary.textContent = count
-          ? `Publications (${count})`
-          : "Publications";
+          ? t("publicationsCount", { count })
+          : t("publications");
         publicationFilter
           .querySelector("summary")
           .setAttribute("aria-label", publicationFilterSummary.textContent);
@@ -1637,10 +2198,11 @@
       function updateIssueYearFilter() {
         issueYearSummary.textContent =
           issueYearStart.value || issueYearEnd.value
-            ? `Between ${issueYearStart.value || "1875"} to ${
-                issueYearEnd.value || "1975"
-              }`
-            : "Between";
+            ? t("betweenRange", {
+                start: issueYearStart.value || "1875",
+                end: issueYearEnd.value || "1975",
+              })
+            : t("between");
       }
 
       function normalizeIssueYears(changedInput) {
@@ -1667,8 +2229,10 @@
       function updateModeFilter() {
         modeSummary.textContent =
           searchMode === "default"
-            ? "Mode"
-            : `Mode: ${searchMode === "exact" ? "Exact search" : "AI search"}`;
+            ? t("mode")
+            : t("modeValue", {
+                value: t(searchMode === "exact" ? "exactSearch" : "aiSearch"),
+              });
       }
 
       for (const { id, name } of [...publications].sort((a, b) =>
@@ -1799,7 +2363,7 @@
               data.error || `${fallbackError} (HTTP ${response.status})`;
             throw new Error(
               /blocked|hrana|upgrade your plan/i.test(message)
-                ? "Database is currently not available. Please try later."
+                ? t("dbUnavailable")
                 : message
             );
           }
@@ -1908,8 +2472,11 @@
 
       function pageLabel(sequence) {
         return sequence.page_start === sequence.page_end
-          ? `Page ${sequence.page_start}`
-          : `Pages ${sequence.page_start}-${sequence.page_end}`;
+          ? t("page", { page: sequence.page_start })
+          : t("pages", {
+              start: sequence.page_start,
+              end: sequence.page_end,
+            });
       }
 
       function scaleBoxLabels() {
@@ -2152,7 +2719,7 @@
         detailImage.hidden = true;
         detailImage.removeAttribute("src");
         boxOverlay.replaceChildren();
-        imageLoadingText.textContent = "Fetching page image...";
+        imageLoadingText.textContent = t("fetchingPageImage");
         imageLoading.hidden = false;
         fetchProgress.hidden = false;
         fetchProgress.classList.add("indeterminate");
@@ -2161,13 +2728,12 @@
 
         const showDetailError = () => {
           if (request !== imageRequest) return;
-          imageLoadingText.textContent =
-            'Cannot fetch image. Try "View page on Gallica" or check your network connection.';
+          imageLoadingText.textContent = t("cannotFetchImage");
           fetchProgress.hidden = true;
         };
         const loadDirectImage = () => {
           if (request !== imageRequest) return;
-          imageLoadingText.textContent = "Loading image from Gallica...";
+          imageLoadingText.textContent = t("loadingImageDirect");
           fetchProgress.hidden = true;
           detailImage.referrerPolicy = "no-referrer";
           detailImage.onload = () => {
@@ -2189,10 +2755,10 @@
             page.image_url,
             (loaded, total) => {
               imageLoadingText.textContent = total
-                ? `Fetching page image... ${Math.round(
+                ? `${t("fetchingPageImage")} ${Math.round(
                     (loaded / total) * 100
                   )}%`
-                : `Fetching page image... ${Math.round(loaded / 1024)} KB`;
+                : `${t("fetchingPageImage")} ${Math.round(loaded / 1024)} KB`;
               if (total) {
                 const percentage = Math.min(100, (loaded / total) * 100);
                 fetchProgress.classList.remove("indeterminate");
@@ -2227,12 +2793,17 @@
           ? page.boxes
               .map((box) => `[${box.reading_order}] ${box.text}`)
               .join("\n\n")
-          : "No extracted text for this page.";
-        pageCounter.textContent = `Page ${page.page} · ${
-          detailPageIndex + 1
-        } of ${detail.pages.length}`;
+          : t("noExtractedText");
+        pageCounter.textContent = t("pageCounter", {
+          page: page.page,
+          current: detailPageIndex + 1,
+          total: detail.pages.length,
+        });
         pageLink.href = pageGallicaUrl(page);
-        detailImage.alt = `${detail.publication.name}, page ${page.page}`;
+        detailImage.alt = t("imageAlt", {
+          name: detail.publication.name,
+          page: page.page,
+        });
         loadDetailImage(page);
         previousPageButton.hidden = detail.pages.length === 1;
         nextPageButton.hidden = detail.pages.length === 1;
@@ -2253,16 +2824,20 @@
         detailDate.textContent = result.issue.date;
         aboutPublication.setAttribute("aria-expanded", "false");
         aboutDescription.hidden = true;
-        publicationDescription.textContent =
-          result.publication.description || "";
+        detailPubName = result.publication.name;
+        detailFallbackDescription = result.publication.description || "";
+        publicationDescription.textContent = localizedDescription(
+          detailPubName,
+          detailFallbackDescription
+        );
         publicationLink.href = `https://gallica.bnf.fr/ark:/12148/${result.publication.ark}`;
         detailSummary.textContent = result.sequence.summary;
-        detailText.textContent = "Loading...";
+        detailText.textContent = t("loading");
         imageRequest += 1;
         detailImage.hidden = true;
         detailImage.removeAttribute("src");
         boxOverlay.replaceChildren();
-        imageLoadingText.textContent = "Fetching page image...";
+        imageLoadingText.textContent = t("fetchingPageImage");
         fetchProgress.hidden = false;
         fetchProgress.classList.add("indeterminate");
         fetchProgress.firstElementChild.style.width = "";
@@ -2278,13 +2853,17 @@
         try {
           const data = await fetchJson(
             `/api/unit?id=${encodeURIComponent(result.sequence.id)}`,
-            "Unable to load details."
+            t("unableLoadDetails")
           );
           if (request !== detailRequest) return;
           detail = data;
           detailPageIndex = 0;
-          publicationDescription.textContent =
-            data.publication.description || "";
+          detailPubName = data.publication.name;
+          detailFallbackDescription = data.publication.description || "";
+          publicationDescription.textContent = localizedDescription(
+            detailPubName,
+            detailFallbackDescription
+          );
           renderDetailPage();
         } catch (error) {
           if (request !== detailRequest) return;
@@ -2313,7 +2892,7 @@
         try {
           const data = await fetchJson(
             `/api/unit?id=${encodeURIComponent(sequenceId)}`,
-            "Unable to load details."
+            t("unableLoadDetails")
           );
           if (request !== detailRequest) return;
           const result = {
@@ -2343,25 +2922,35 @@
         const thumbnailButton = document.createElement("button");
         thumbnailButton.className = "thumbnail-button";
         thumbnailButton.type = "button";
+        thumbnailButton.dataset.publicationName = result.publication.name;
         thumbnailButton.setAttribute(
           "aria-label",
-          `Open ${result.publication.name}`
+          t("openPublication", { name: result.publication.name })
         );
         thumbnailButton.addEventListener("click", () => openModal(result));
 
         const thumbnail = document.createElement("img");
         thumbnail.className = "thumbnail";
-        const thumbnailWidth = options.onThisDay ? 480 : 160;
-        const thumbnailPath = `/api/image?ark=${encodeURIComponent(
+        const smallPath = `/api/image?ark=${encodeURIComponent(
           result.issue.ark
-        )}&page=1&width=${thumbnailWidth}`;
+        )}&page=1&width=160`;
+        const largePath = `/api/image?ark=${encodeURIComponent(
+          result.issue.ark
+        )}&page=1&width=480`;
+        const thumbnailWidth = options.onThisDay ? 480 : 160;
         const directThumbnailUrl = directGallicaImageUrl(
           result.issue.ark,
           1,
           thumbnailWidth
         );
         let triedDirectThumbnail = false;
-        thumbnail.src = apiAssetUrl(thumbnailPath);
+        thumbnail.src = apiAssetUrl(options.onThisDay ? largePath : smallPath);
+        thumbnail.srcset = `${apiAssetUrl(smallPath)} 160w, ${apiAssetUrl(
+          largePath
+        )} 480w`;
+        thumbnail.sizes = options.onThisDay
+          ? "(max-width: 768px) 280px, 292px"
+          : "50px";
         thumbnail.loading = options.onThisDay ? "eager" : "lazy";
         thumbnail.fetchPriority = options.onThisDay ? "high" : "low";
         thumbnail.decoding = "async";
@@ -2370,6 +2959,8 @@
           if (!triedDirectThumbnail) {
             triedDirectThumbnail = true;
             thumbnail.referrerPolicy = "no-referrer";
+            thumbnail.removeAttribute("srcset");
+            thumbnail.removeAttribute("sizes");
             thumbnail.src = directThumbnailUrl;
             return;
           }
@@ -2407,7 +2998,7 @@
         const toggle = document.createElement("button");
         toggle.className = "summary-toggle";
         toggle.type = "button";
-        toggle.textContent = "view more";
+        toggle.textContent = t("viewMore");
         toggle.hidden = true;
         toggle.setAttribute("aria-expanded", "false");
 
@@ -2423,7 +3014,7 @@
         toggle.addEventListener("click", () => {
           const isExpanded = summary.classList.toggle("expanded");
           summaryText.classList.toggle("collapsed", !isExpanded);
-          toggle.textContent = isExpanded ? "show less" : "view more";
+          toggle.textContent = isExpanded ? t("showLess") : t("viewMore");
           toggle.setAttribute("aria-expanded", String(isExpanded));
           requestAnimationFrame(updateToggle);
         });
@@ -2459,6 +3050,24 @@
         return onThisDayPool.shift();
       }
 
+      function preloadOnThisDayImage(item) {
+        if (!item) return;
+        const ark = encodeURIComponent(item.issue.ark);
+        const img = new Image();
+        img.srcset = `${apiAssetUrl(
+          `/api/image?ark=${ark}&page=1&width=160`
+        )} 160w, ${apiAssetUrl(
+          `/api/image?ark=${ark}&page=1&width=480`
+        )} 480w`;
+        img.sizes = "(max-width: 768px) 280px, 292px";
+        img.src = apiAssetUrl(`/api/image?ark=${ark}&page=1&width=480`);
+      }
+
+      function setOnThisDayStatus(key) {
+        onThisDayStatusKey = key;
+        onThisDayStatus.textContent = key ? t(key) : "";
+      }
+
       function createOnThisDaySkeleton() {
         const card = document.createElement("article");
         card.className = "result-card";
@@ -2482,13 +3091,13 @@
           onThisDayLoading = true;
           onThisDayShuffle.disabled = true;
           if (!onThisDayCurrent) {
-            onThisDayStatus.textContent = "Loading...";
+            setOnThisDayStatus("loading");
             onThisDayCard.replaceChildren(createOnThisDaySkeleton());
           }
           try {
             const payload = await fetchJson(
               `/api/search?on_this_day=${todayMmDd()}`,
-              "Unable to load On this day."
+              t("unableToLoadOnThisDay")
             );
             const fetched = (payload.results || []).filter(
               (item) =>
@@ -2500,7 +3109,7 @@
               : payload.results || [];
           } catch (error) {
             if (!onThisDayCurrent) {
-              onThisDayStatus.textContent = "Unable to load.";
+              setOnThisDayStatus("unableToLoad");
               onThisDayCard.replaceChildren();
             }
             return;
@@ -2512,16 +3121,35 @@
         const nextItem = pickNextOnThisDayItem();
         if (!nextItem) {
           if (!onThisDayCurrent) {
-            onThisDayStatus.textContent = "No archive found for today.";
+            setOnThisDayStatus("noArchive");
             onThisDayCard.replaceChildren();
           }
           return;
         }
         onThisDayCurrent = nextItem;
-        onThisDayStatus.textContent = "";
+        setOnThisDayStatus("");
         onThisDayCard.replaceChildren(
           createResultCard(nextItem, { onThisDay: true })
         );
+        const current = onThisDayCurrent;
+        preloadOnThisDayImage(
+          onThisDayPool.find(
+            (item) =>
+              item.publication.ark !== current.publication.ark ||
+              (item.issue.date || "").slice(0, 4) !==
+                (current.issue.date || "").slice(0, 4)
+          ) || onThisDayPool[0]
+        );
+      }
+
+      function formatStatus(key, count) {
+        return t(key, { count });
+      }
+
+      function setStatus(key, count = 0) {
+        statusKey = key;
+        statusCount = count;
+        statusElement.textContent = key ? formatStatus(key, count) : "";
       }
 
       async function search(append = false) {
@@ -2529,6 +3157,7 @@
           resultsElement.replaceChildren();
           offset = 0;
           loadMoreButton.hidden = true;
+          statusKey = "";
           statusElement.textContent = "";
           intro.hidden = false;
           if (!onThisDayCurrent) showNextOnThisDay();
@@ -2536,7 +3165,8 @@
         }
         intro.hidden = true;
         loadMoreButton.disabled = true;
-        statusElement.textContent = append ? "Loading more..." : "Searching...";
+        loadMoreButton.textContent = t("loadingMore");
+        setStatus(append ? "loadingMore" : "searching");
         if (!append) {
           offset = 0;
           resultsElement.replaceChildren();
@@ -2553,24 +3183,102 @@
           );
           const data = await fetchJson(
             `/api/search?${params}`,
-            "Search failed."
+            t("searchFailed")
           );
 
           data.results.forEach((result) =>
             resultsElement.append(createResultCard(result))
           );
           offset += data.results.length;
-          statusElement.textContent = resultsElement.children.length
-            ? `${resultsElement.children.length} results shown`
-            : "No results found.";
+          if (resultsElement.children.length) {
+            setStatus("resultsShown", resultsElement.children.length);
+          } else {
+            setStatus("noResultsFound");
+          }
           loadMoreButton.hidden = !data.has_more;
         } catch (error) {
+          statusKey = "";
           statusElement.textContent = error.message;
           loadMoreButton.hidden = true;
         } finally {
           loadMoreButton.disabled = false;
+          loadMoreButton.textContent = t("loadMore");
         }
       }
+
+      function applyLanguage() {
+        document.documentElement.lang = currentLang;
+        document.querySelectorAll("[data-lang]").forEach((span) => {
+          span.classList.toggle("active", span.dataset.lang === currentLang);
+        });
+        document
+          .getElementById("lang-toggle")
+          .setAttribute("aria-label", t("switchLanguage"));
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          el.placeholder = t(el.dataset.i18nPlaceholder);
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
+          el.setAttribute("aria-label", t(el.dataset.i18nAriaLabel));
+        });
+        document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+          el.title = t(el.dataset.i18nTitle);
+        });
+        aboutPubSelect.setAttribute("aria-label", t("choosePublication"));
+        updatePublicationFilter();
+        updateIssueYearFilter();
+        updateModeFilter();
+        renderAbout();
+        loadMoreButton.textContent = t(
+          loadMoreButton.disabled ? "loading" : "loadMore"
+        );
+        if (statusKey)
+          statusElement.textContent = formatStatus(statusKey, statusCount);
+        if (onThisDayStatusKey)
+          onThisDayStatus.textContent = t(onThisDayStatusKey);
+        document.querySelectorAll(".summary-toggle").forEach((toggle) => {
+          const expanded = toggle
+            .closest(".summary")
+            ?.classList.contains("expanded");
+          toggle.textContent = t(expanded ? "showLess" : "viewMore");
+        });
+        document.querySelectorAll(".thumbnail-button").forEach((button) => {
+          const name = button.dataset.publicationName;
+          if (name)
+            button.setAttribute(
+              "aria-label",
+              t("openPublication", { name })
+            );
+        });
+        if (detailPubName) {
+          publicationDescription.textContent = localizedDescription(
+            detailPubName,
+            detailFallbackDescription
+          );
+        }
+        if (detail && detail.pages && detail.pages[detailPageIndex]) {
+          const page = detail.pages[detailPageIndex];
+          pageCounter.textContent = t("pageCounter", {
+            page: page.page,
+            current: detailPageIndex + 1,
+            total: detail.pages.length,
+          });
+          detailImage.alt = t("imageAlt", {
+            name: detail.publication.name,
+            page: page.page,
+          });
+          if (!page.boxes.length) detailText.textContent = t("noExtractedText");
+        }
+      }
+
+      document.getElementById("lang-toggle").addEventListener("click", () => {
+        currentLang = currentLang === "en" ? "vi" : "en";
+        applyLanguage();
+      });
+
+      applyLanguage();
 
       searchForm.addEventListener("submit", (event) => {
         event.preventDefault();
