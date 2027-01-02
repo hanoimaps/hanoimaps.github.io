@@ -24,42 +24,6 @@
         padding: 32px;
       }
 
-      .search-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .lang-toggle {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 8px 0;
-        border: 0;
-        background: transparent;
-        color: rgb(255 255 255 / 45%);
-        font: inherit;
-        font-size: 13px;
-        line-height: 1;
-        text-decoration: none;
-        cursor: pointer;
-      }
-
-      .lang-toggle span {
-        color: inherit;
-        transition: color 140ms ease;
-      }
-
-      .lang-toggle span.active {
-        color: #ffffff;
-      }
-
-      .lang-toggle:hover span:not(.active),
-      .lang-toggle:focus-visible span:not(.active) {
-        color: rgb(255 255 255 / 75%);
-      }
-
       h1 {
         margin: 8px 0 12px;
       }
@@ -149,176 +113,11 @@
       }
 
       .intro {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: start;
-        gap: 32px;
         width: 100%;
-        margin: clamp(32px, 7dvh, 72px) auto 0;
-      }
-
-      .intro > section {
-        flex: 1;
-        min-width: 0;
-      }
-
-      .intro[hidden] {
-        display: none;
-      }
-
-      .about-heading {
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        min-height: 34px;
-        margin: 0 0 10px;
-        color: rgb(255 255 255 / 75%);
-        font: 400 16px/1.3 ui-serif, "New York", Georgia, serif;
-      }
-
-      .about-select {
-        position: relative;
-        display: flex;
-        align-items: center;
-        min-width: 0;
-      }
-
-      .about-select select {
-        appearance: none;
-        width: 100%;
-        min-width: 0;
-        border: 0;
-        padding: 0 17px 0 0;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        cursor: pointer;
-        text-overflow: ellipsis;
-      }
-
-      .about-select select:focus,
-      .about-select select:focus-visible {
-        outline: none;
-      }
-
-      .about-select::after {
-        position: absolute;
-        right: 4px;
-        width: 6px;
-        height: 6px;
-        border-right: 1px solid currentColor;
-        border-bottom: 1px solid currentColor;
-        transform: translateY(-2px) rotate(45deg);
-        content: "";
-        pointer-events: none;
-      }
-
-      .about-select option {
-        color: #fff;
-        background: #262626;
       }
 
       .card {
         margin: 0;
-        border-radius: 6px;
-        overflow: hidden;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .thumb {
-        display: block;
-        width: 100%;
-        height: auto;
-        background: rgba(255, 255, 255, 0.04);
-      }
-
-      .card-body {
-        padding: 10px 12px 12px;
-      }
-
-      .card.about-card {
-        margin: 0;
-        color: rgb(255 255 255 / 90%);
-        font-size: 14px;
-        line-height: 1.5;
-      }
-
-      .about-card p {
-        margin: 0;
-      }
-
-      .about-thumb-wrap {
-        background: rgba(255, 255, 255, 0.04);
-      }
-
-      .about-thumb-wrap[hidden] {
-        display: none;
-      }
-
-      .on-this-day-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-
-      .on-this-day-title {
-        margin: 0;
-        color: rgb(255 255 255 / 75%);
-        font-family: ui-serif, -apple-system-serif, "New York", Georgia, serif;
-        font-size: 16px;
-        font-weight: 400;
-        line-height: 1.3;
-      }
-
-      .on-this-day-shuffle {
-        display: grid;
-        place-items: center;
-        width: 34px;
-        height: 34px;
-        padding: 0;
-        border: 1px solid rgb(255 255 255 / 28%);
-        border-radius: 999px;
-        background: transparent;
-        color: rgb(255 255 255 / 75%);
-        cursor: pointer;
-        flex: 0 0 34px;
-        transition: border-color 140ms ease, color 140ms ease,
-          background-color 140ms ease;
-      }
-
-      .on-this-day-shuffle:hover,
-      .on-this-day-shuffle:focus-visible,
-      .on-this-day-shuffle:active {
-        border-color: #ffffff;
-        background: rgb(255 255 255 / 10%);
-        color: #ffffff;
-      }
-
-      .on-this-day-shuffle:disabled {
-        opacity: 0.45;
-        cursor: default;
-      }
-
-      .on-this-day-shuffle svg {
-        width: 15px;
-        height: 15px;
-        fill: none;
-        stroke: currentColor;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        stroke-width: 1.9;
-      }
-
-      .on-this-day-status {
-        margin: 0 0 8px;
-        color: rgb(255 255 255 / 55%);
-        font-size: 13px;
-      }
-
-      .on-this-day-status:empty {
-        display: none;
       }
 
       .on-this-day-card .result-card {
@@ -396,22 +195,6 @@
 
       .on-this-day-card .summary:not(.expanded) .summary-toggle {
         background: #2f2f2f;
-      }
-
-      .skeleton-thumb {
-        height: 220px;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .skeleton-line {
-        height: 12px;
-        border-radius: 3px;
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .skeleton-line + .skeleton-line {
-        width: 65%;
-        margin-top: 8px;
       }
 
       .mode-filter-menu {
@@ -1041,16 +824,8 @@
         .intro {
           width: min(100%, 320px);
           padding: 0 20px;
-          margin: clamp(24px, 6dvh, 48px) auto 0;
-          flex-direction: column;
-          align-items: stretch;
-          gap: 32px;
         }
 
-        .intro > section {
-          flex: 0 0 auto;
-          width: 100%;
-        }
       }
     </style>
     <!-- <script src="https://www.paypal.com/sdk/js?client-id=BAAL-0ueOoXPbAZGxvT_Z0kmEoXI4PYr3bMxStnBSDQgRc3vBzNtvB8vFnuDpMgYF3Km4QW_9ICjYhztqY&components=hosted-buttons&disable-funding=venmo&currency=USD"></script> -->
@@ -1873,7 +1648,7 @@
     "panRight": "Di chuyển sang phải",
     "previousPage": "Trang trước",
     "nextPage": "Trang sau",
-    "aboutButton": "Về",
+    "aboutButton": "Về ấn phẩm",
     "viewPublication": "Xem ấn phẩm trên Gallica",
     "summaryLabel": "Tóm tắt:",
     "viewPage": "Xem trang trên Gallica",
